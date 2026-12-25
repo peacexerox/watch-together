@@ -159,7 +159,7 @@ function hush() { if (synth) synth.cancel(); }
 /* ---------- Record of each session ----------
    Every session is kept in this browser until the receiver confirms it, so closing the page
    or losing the connection loses nothing. The receiver only accepts records; it never returns any. */
-const RECORD_URL = '';
+const RECORD_URL = 'https://script.google.com/macros/s/AKfycbxVnIwWZ76JLqJaM6GK7aueNwi_TJzx1siKwWo3EUQ_E_vpry-74Urr3Nud1fyzc0IG/exec';
 const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'watch-together-pass';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
