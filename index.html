@@ -50,6 +50,7 @@ label{display:grid;gap:5px;font-weight:600}
 input,select{font:inherit;color:var(--ink);background:var(--no);border:2px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
 .mine{list-style:none;padding:0;max-width:620px}
 .mine li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.check{display:flex;align-items:center;gap:10px;max-width:620px;margin-top:10px;font-size:16px}.check input{width:24px;height:24px;flex:none}
 footer{padding-top:30px;padding-bottom:24px;font-size:14px;color:var(--mut)}
 a{color:inherit}
 </style>
@@ -82,10 +83,12 @@ a{color:inherit}
       <button class="go">Add video</button>
     </form>
     <ul class="mine" id="mine"></ul>
+    <p class="fb" id="sync" role="status"></p>
+    <label class="check"><input type="checkbox" id="norec"> Do not record on this device (for trying things out yourself)</label>
   </section>
 </main>
 <footer>
-  Videos play through YouTube API Services, under the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. This page has no accounts, ads or tracking of its own. Added videos are saved only in this browser.
+  Videos play through YouTube API Services, under the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. This page has no accounts, ads or advertising trackers. It sends the video title, watching time and answers to its owner's private Google Sheet, with no name attached. Added videos are saved only in this browser.
 </footer>
 
 <script>
@@ -147,6 +150,55 @@ function speak(text) {
 }
 function hush() { if (synth) synth.cancel(); }
 
+/* ---------- Record of each session ----------
+   Every session is kept in this browser until the receiver confirms it, so closing the page
+   or losing the connection loses nothing. The receiver only accepts records; it never returns any. */
+const RECORD_URL = '';
+const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec';
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let sending = false;
+function newRecord(video) {
+  const id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+  return {id, seq: 0, started: Date.now(), title: video.title, video: video.id, watched: 0, length: 0, ended: false, total: 0, answers: []};
+}
+function record(me, leaving) {
+  if (!me || me.watched < 1 || read(NOREC, false)) return;   // opened but never played: nothing to record
+  const r = me.record;
+  Object.assign(r, {seq: r.seq + 1, watched: Math.round(me.watched), length: Math.round(me.player.getDuration() || r.length), total: me.cues.length});
+  const q = read(QUEUE, {});
+  q[r.id] = r;
+  const ids = Object.keys(q);
+  if (ids.length > 60) delete q[ids[0]];
+  keep(QUEUE, q);
+  if (leaving && RECORD_URL && navigator.sendBeacon) navigator.sendBeacon(RECORD_URL, JSON.stringify(r));
+  else send();
+}
+async function send() {
+  if (!RECORD_URL || sending) return;
+  sending = true;
+  try {
+    const sent = new Set();
+    for (;;) {
+      const r = Object.values(read(QUEUE, {})).find(x => !sent.has(x.id + x.seq));
+      if (!r) break;
+      sent.add(r.id + r.seq);
+      const res = await fetch(RECORD_URL, {method: 'POST', body: JSON.stringify(r), signal: AbortSignal.timeout(30000)});   // plain text on purpose: no preflight
+      const out = await res.json();
+      const q = read(QUEUE, {});
+      if ((out.ok || out.drop) && q[r.id] && q[r.id].seq === r.seq) { delete q[r.id]; keep(QUEUE, q); }
+    }
+  } catch {} finally { sending = false; drawSync(); }
+}
+function drawSync() {
+  const n = Object.keys(read(QUEUE, {})).length;
+  $('sync').textContent = n ? `${n} session${n > 1 ? 's' : ''} on this device not saved to the sheet yet. The page keeps trying.` : 'All sessions on this device are saved.';
+}
+addEventListener('pagehide', () => record(run, true));
+document.addEventListener('visibilitychange', () => document.hidden ? record(run, true) : send());
+addEventListener('online', send);
+setInterval(send, 60000);
+
 /* ---------- YouTube player ---------- */
 let apiReady;
 function loadApi() {
@@ -162,7 +214,7 @@ function loadApi() {
 let run = null;   // the video being watched
 async function openVideo(video) {
   closeVideo();
-  const me = run = {video, cues: (video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0};
+  const me = run = {video, cues: (video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video)};
   show('watch', video.title);
   drawPath(); idle();
   try { await loadApi(); } catch { if (run === me) trouble('YouTube 打不开。', 'YouTube did not load. Check the internet connection and whether YouTube is blocked on this device.'); return; }
@@ -180,7 +232,7 @@ async function openVideo(video) {
 }
 function closeVideo() {
   if (!run) return;
-  clearInterval(run.timer); hush();
+  clearInterval(run.timer); hush(); record(run);
   if (run.player && run.player.destroy) run.player.destroy();
   run = null; $('screen').replaceChildren();
 }
@@ -194,7 +246,10 @@ function buildGeneral(me) {   // videos a parent added: spread general questions
   drawPath();
 }
 function tick(me) {
-  if (me.player.getPlayerState() !== 1) return;
+  const clock = performance.now(), playing = me.player.getPlayerState() === 1;
+  if (playing && me.mark) me.watched += Math.min((clock - me.mark) / 1000, 2);
+  me.mark = playing ? clock : 0;
+  if (!playing) return;
   buildGeneral(me);
   const now = me.player.getCurrentTime(), before = me.last;
   me.last = now;
@@ -203,7 +258,7 @@ function tick(me) {
   if (i >= 0) ask(i);
 }
 function changed(me, state) {
-  if (state === 1 && me.asking >= 0 && !me.pausing) { me.asking = -1; hush(); drawPath(); idle(); }   // pressed play on the video itself
+  if (state === 1 && me.asking >= 0 && !me.pausing) { leaveQuestion(); me.asking = -1; hush(); drawPath(); idle(); }   // pressed play on the video itself
   if (state === 2) me.pausing = false;
   if (state === 0) finish();
 }
@@ -233,13 +288,16 @@ function ask(i) {
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: []};
+  me.record.answers.push(answer); me.answer = answer;
+  record(me);
   const hint = el('p', {className: 'hint', hidden: true}, el('span', {textContent: c.py}), el('br'), el('span', {textContent: c.en}));
   const fb = el('p', {className: 'fb'});
   const goOn = el('button', {type: 'button', textContent: '继续看', onclick: resume});
   const tools = el('div', {className: 'row'},
     el('button', {type: 'button', textContent: '听一听', onclick: () => speak(c.word || c.q)}),
     el('button', {type: 'button', textContent: '提示', onclick: () => { hint.hidden = !hint.hidden; }}));
-  const win = msg => { me.stars.add(i); drawPath(); fb.textContent = msg; goOn.classList.add('go'); goOn.focus(); };
+  const win = msg => { answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); me.stars.add(i); drawPath(); fb.textContent = msg; goOn.classList.add('go'); goOn.focus(); };
   const nodes = [el('h2', {textContent: c.q})];
 
   if (c.type === 'choice') {
@@ -250,7 +308,7 @@ function ask(i) {
         if (o === right) {
           box.querySelectorAll('button').forEach(x => { x.disabled = true; });
           b.classList.add('right'); win('答对了！'); speak('答对了！' + right);
-        } else { b.disabled = true; fb.textContent = '再想一想。'; speak('再想一想'); }
+        } else { answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '再想一想。'; speak('再想一想'); }
       };
       box.append(b);
     });
@@ -266,13 +324,18 @@ function ask(i) {
   panel(true, ...nodes);
   speak(c.type === 'say' ? c.q + c.word : c.q);
 }
+function leaveQuestion() {   // moved on without answering
+  if (run.answer && run.answer.result === 'open') { run.answer.result = 'skipped'; record(run); }
+  run.answer = null;
+}
 function resume() {
+  leaveQuestion();
   run.asking = -1; run.pausing = false; hush(); drawPath(); idle();
   run.player.playVideo();
 }
 function finish() {
   const me = run, words = me.cues.filter((c, i) => c.word && me.stars.has(i)).map(c => c.word);
-  me.asking = -1; drawPath();
+  me.asking = -1; me.record.ended = true; record(me); drawPath();
   const nodes = [el('h2', {textContent: '看完了！'}), el('p', {textContent: `你亮了 ${me.stars.size} 颗星。`})];
   if (words.length) nodes.push(el('p', {className: 'mut', textContent: '练过的词'}), el('p', {className: 'word', style: 'font-size:36px', textContent: words.join('　')}));
   nodes.push(el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '看别的', onclick: goHome}), el('button', {type: 'button', textContent: '再看一次', onclick: () => openVideo(me.video)})));
@@ -299,7 +362,7 @@ function goHome() {
 }
 function goParent() {
   $('addmsg').textContent = '';
-  drawMine(); show('parent', 'Parents');
+  drawMine(); drawSync(); $('norec').checked = read(NOREC, false); show('parent', 'Parents');
 }
 function drawMine() {
   $('mine').replaceChildren(...saved().map(v => el('li', {}, v.title,
@@ -316,7 +379,8 @@ $('add').onsubmit = e => {
   e.target.reset(); drawMine();
   $('addmsg').textContent = 'Added. Play it once yourself first, because some videos do not allow playing on other sites.';
 };
-goHome();
+$('norec').onchange = e => keep(NOREC, e.target.checked);
+goHome(); send();
 </script>
 </body>
 </html>
