@@ -45,7 +45,10 @@ button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .pic svg{width:58px;height:58px;display:block}
 .pick.right{background:var(--glow);border-color:var(--gold)}
 .pick:disabled:not(.right){opacity:.4;cursor:default}
-.ear{min-height:44px;padding:4px 10px;font-size:16px}
+.ear{min-height:44px;padding:4px 10px;font-size:16px;white-space:nowrap}
+.opt .ear{padding:4px 2px;font-size:15px}
+.pair{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.line+.line,.line+p{margin-top:10px}
 .idea{min-height:88px;font-size:17px}
 .qpic{font-size:52px;line-height:1.1}
 .q{display:flex;gap:12px;align-items:center}
@@ -149,6 +152,34 @@ const GENERAL = [
   {type:'talk', pic:'❤️', q:'你最喜欢哪里？为什么？', py:'Nǐ zuì xǐhuan nǎlǐ? Wèishénme?', en:'Which part do you like best? Why?', words:{'最喜欢':'zuì xǐhuan · like best','哪里':'nǎlǐ · which part','为什么':'wèishénme · why'},
    easy:'哪个地方最好看？', tip:'可以这样说：我最喜欢……，因为……', ideas:[['😂','很好笑','我喜欢，因为很好笑。'],['🎨','很漂亮','我喜欢，因为很漂亮。'],['🎵','很好听','我喜欢，因为很好听。']]}
 ];
+/* English for every line that can be replayed. A cue with test:true hides the English of its choices
+   until it is answered; use that when the question tests what a word means. */
+const EN = {
+  '森林':'forest','学校':'school','海边':'the seaside','长长的':'long','方方的':'square','没有耳朵':'no ears','兔子':'rabbit','松鼠':'squirrel',
+  '兔子在什么地方？是有很多树，还是有很多水？':'Where is the rabbit? Are there lots of trees, or lots of water?',
+  '看看四周，有很多很多树。':'Look around. There are lots and lots of trees.',
+  '森林就是有很多树的地方。':'A forest is a place with many trees.',
+  '先听一听，再大声说：兔子。':'Listen first, then say it out loud: tùzi.',
+  '可以这样用：兔子跑得很快。':'You can use it like this: The rabbit runs very fast.',
+  '看看兔子的头。它的耳朵长不长？':"Look at the rabbit's head. Are its ears long?",
+  '想一想，兔子头上高高的是什么？':"Think: what is tall on top of the rabbit's head?",
+  '兔子的耳朵长长的，听得很清楚。':"The rabbit's ears are long, so it hears very well.",
+  '猜一猜，等一下兔子要做什么？':'Take a guess: what will the rabbit do in a moment?',
+  '可以这样说：我觉得兔子会……':'You can say: I think the rabbit will…',
+  '我觉得兔子会跑走。':'I think the rabbit will run away.','我觉得兔子会吃苹果。':'I think the rabbit will eat an apple.','我觉得兔子会生气。':'I think the rabbit will get angry.',
+  '先听一听，再大声说：松鼠。':'Listen first, then say it out loud: sōngshǔ.',
+  '可以这样用：松鼠喜欢爬树。':'You can use it like this: Squirrels like to climb trees.',
+  '你刚刚看到他们在做什么？':'What did you just see them doing?','可以这样说：我看到有人……':'You can say: I saw someone…',
+  '我看到有人说话。':'I saw someone talking.','我看到有人跑。':'I saw someone running.','我看到有人笑。':'I saw someone laughing.',
+  '里面有人吗？有动物吗？':'Are there people in it? Are there animals?','可以这样说：我看到了……':'You can say: I saw…',
+  '我看到了小朋友。':'I saw children.','我看到了大人。':'I saw grown-ups.','我看到了动物。':'I saw animals.',
+  '猜一猜，后面是开心的，还是难过的？':'Take a guess: will the next part be happy or sad?','可以这样说：我觉得会……':'You can say: I think it will be…',
+  '我觉得会很开心。':'I think it will be happy.','我觉得会很难过。':'I think it will be sad.','我觉得会很好笑。':'I think it will be funny.',
+  '有红色吗？有蓝色吗？':'Is there red? Is there blue?',
+  '我看到了红色。':'I saw red.','我看到了蓝色。':'I saw blue.','我看到了绿色。':'I saw green.',
+  '哪个地方最好看？':'Which part was the nicest to watch?','可以这样说：我最喜欢……，因为……':'You can say: I like … best, because …',
+  '我喜欢，因为很好笑。':'I like it because it is funny.','我喜欢，因为很漂亮。':'I like it because it is pretty.','我喜欢，因为很好听。':'I like it because it sounds nice.'
+};
 const PRAISE = {
   first: ['一次就答对，看得真仔细！', '答对了！你听懂了。', '答对了，真专心！'],
   again: ['再试一次就对了，没有放弃，真好！', '找到了！多想一想就会了。'],
@@ -189,6 +220,18 @@ function speak(text, rate = .85, lang = 'zh-CN', after = false) {
   if (v) u.voice = v;
   synth.speak(u);
 }
+function sayEn(text) { speak(text.replace('tùzi', 'too-dzuh').replace('sōngshǔ', 'song-shoo'), .85, 'en-US'); }
+function replay(zh, en, used = () => {}) {   // a pair of replay buttons, usable as often as wanted
+  let n = 0;
+  const b = (label, name, fn) => el('button', {type: 'button', className: 'ear', textContent: '▶ ' + label, ariaLabel: `${name}：${zh}`, onclick: fn});
+  const out = [b('中文', '听中文', () => { used('zh'); speak(zh, n++ ? .55 : .7); })];
+  if (en) out.push(b('English', '听英文', () => { used('en'); sayEn(en); }));
+  return out;
+}
+function line(zh) {   // a sentence with its replay buttons; the English appears once it is asked for
+  const sub = el('p', {className: 'mut', hidden: true, textContent: EN[zh] || ''});
+  return el('div', {className: 'line'}, el('p', {textContent: zh}), sub, el('div', {className: 'pair'}, ...replay(zh, EN[zh], k => { if (k === 'en') sub.hidden = false; })));
+}
 function hush() { if (synth) synth.cancel(); }
 
 /* ---------- Record of each session ----------
@@ -203,7 +246,7 @@ let sending = false, badPass = false;
 // The passcode is added only when sending, never stored with a record.
 // Wrong choices, time, replays, rewinds, help used and words looked up travel as one line of text in the "wrong" field.
 const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, wrong: [[
-  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
+  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.english && `听英文：${a.english} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
 ].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
   const id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
@@ -377,7 +420,7 @@ function ask(i) {
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
-  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, help: 0, words: [], rewinds: me.early || 0};
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, english: 0, help: 0, words: [], rewinds: me.early || 0};
   me.early = 0;
   const asked = Date.now(), timed = () => { answer.secs = Math.min(Math.max(Math.round((Date.now() - asked) / 1000), 1), 600); };
   me.timed = timed;
@@ -386,12 +429,12 @@ function ask(i) {
   const live = () => answer.result === 'open' || answer.result === 'wrong';   // help after answering is not counted
   const hint = el('div', {className: 'hint', hidden: true}), box = el('div', {className: 'opts'});
   const fb = el('p', {className: 'fb'});
-  const more = el('p', {className: 'hint', hidden: true});
-  const explain = t => { more.hidden = !t; more.textContent = t || ''; };
+  const more = el('div', {className: 'hint', hidden: true});
+  const explain = t => { more.hidden = !t; more.replaceChildren(...(t ? [line(t)] : [])); };
   const goOn = el('button', {type: 'button', textContent: '继续看', onclick: resume});
   const steps = [
-    () => { hint.append(el('p', {textContent: c.easy})); speak(c.easy, .7); },
-    () => { hint.append(el('p', {textContent: c.py}), el('p', {textContent: c.en})); speak(c.en, .9, 'en-US'); }
+    () => { hint.append(line(c.easy)); speak(c.easy, .7); },
+    () => { hint.append(el('p', {textContent: c.py}), el('p', {textContent: c.en})); sayEn(c.en); }
   ];
   if (c.type === 'choice') steps.push(() => {
     const wrong = [...box.querySelectorAll('.pick:not(:disabled)')].filter(b => b.dataset.o !== c.options[0]);
@@ -405,8 +448,8 @@ function ask(i) {
     if (step < steps.length) help.textContent = NAMES[step]; else help.remove();
   }});
   const tools = el('div', {className: 'row'},
-    el('button', {type: 'button', textContent: '慢慢听', onclick: () => { if (live()) answer.replays++; speak(c.word || c.q, .55); }}), help);
-  const win = msg => { timed(); answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); me.stars.add(i); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus(); };
+    ...replay(c.word || c.q, c.word ? EN[c.word] : c.en, k => { if (live()) k === 'en' ? answer.english++ : answer.replays++; }), help);
+  const win = msg => { timed(); answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); box.querySelectorAll('.later').forEach(b => { b.hidden = false; }); me.stars.add(i); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus(); };
   const gloss = el('p', {className: 'gloss', textContent: '点有虚线的词，听一听是什么意思。'});
   const heading = el('h2');
   let rest = c.q;
@@ -414,7 +457,7 @@ function ask(i) {
     const w = Object.keys(c.words).filter(k => rest.includes(k)).sort((a, b) => rest.indexOf(a) - rest.indexOf(b))[0];
     if (!w) { heading.append(rest); break; }
     heading.append(rest.slice(0, rest.indexOf(w)), el('button', {type: 'button', className: 'gl', textContent: w, onclick: () => {
-      gloss.textContent = `${w}  ${c.words[w]}`; speak(w, .6);
+      gloss.textContent = `${w}  ${c.words[w]}`; speak(w, .6); speak(c.words[w].split(' · ')[1], .85, 'en-US', true);
       if (live() && !answer.words.includes(w)) answer.words.push(w);
     }}));
     rest = rest.slice(rest.indexOf(w) + w.length);
@@ -433,7 +476,9 @@ function ask(i) {
           b.classList.add('right'); win(praise); explain(c.why); speak(praise + right + '。' + (c.why || ''));
         } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '差一点，再想一想。'; explain(c.tip); speak('差一点，再想一想。' + (c.tip || '')); }
       };
-      box.append(el('div', {className: 'opt'}, b, el('button', {type: 'button', className: 'ear', textContent: '听', ariaLabel: '听：' + o, onclick: () => speak(o, .6)})));
+      const listen = replay(o, EN[o], k => { if (live() && k === 'en') answer.english++; });
+      if (c.test && listen[1]) { listen[1].hidden = true; listen[1].classList.add('later'); }
+      box.append(el('div', {className: 'opt'}, b, ...listen));
     });
     nodes.push(tools, hint, box);
   } else {
