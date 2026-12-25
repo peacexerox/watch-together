@@ -164,7 +164,11 @@ const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'wa
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 let sending = false, badPass = false;
-const packed = r => JSON.stringify({...r, pass: read(PASS, '')});   // added only when sending, never stored with a record
+// The passcode is added only when sending, never stored with a record.
+// Wrong choices, time, replays and hints travel as one line of text in the "wrong" field.
+const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, wrong: [[
+  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.hint && '看了提示'
+].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
   const id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
   return {id, seq: 0, started: Date.now(), title: video.title, video: video.id, watched: 0, length: 0, ended: false, total: 0, answers: []};
@@ -312,16 +316,18 @@ function ask(i) {
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
-  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: []};
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, hint: false};
+  const asked = Date.now(), timed = () => { answer.secs = Math.min(Math.max(Math.round((Date.now() - asked) / 1000), 1), 600); };
+  me.timed = timed;
   me.record.answers.push(answer); me.answer = answer;
   record(me);
   const hint = el('p', {className: 'hint', hidden: true}, el('span', {textContent: c.py}), el('br'), el('span', {textContent: c.en}));
   const fb = el('p', {className: 'fb'});
   const goOn = el('button', {type: 'button', textContent: '继续看', onclick: resume});
   const tools = el('div', {className: 'row'},
-    el('button', {type: 'button', textContent: '听一听', onclick: () => speak(c.word || c.q)}),
-    el('button', {type: 'button', textContent: '提示', onclick: () => { hint.hidden = !hint.hidden; }}));
-  const win = msg => { answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); me.stars.add(i); drawPath(); fb.textContent = msg; goOn.classList.add('go'); goOn.focus(); };
+    el('button', {type: 'button', textContent: '听一听', onclick: () => { if (answer.result === 'open' || answer.result === 'wrong') answer.replays++; speak(c.word || c.q); }}),
+    el('button', {type: 'button', textContent: '提示', onclick: () => { hint.hidden = !hint.hidden; if (answer.result === 'open' || answer.result === 'wrong') answer.hint = true; }}));
+  const win = msg => { timed(); answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); me.stars.add(i); drawPath(); fb.textContent = msg; goOn.classList.add('go'); goOn.focus(); };
   const nodes = [el('h2', {textContent: c.q})];
 
   if (c.type === 'choice') {
@@ -332,7 +338,7 @@ function ask(i) {
         if (o === right) {
           box.querySelectorAll('button').forEach(x => { x.disabled = true; });
           b.classList.add('right'); win('答对了！'); speak('答对了！' + right);
-        } else { answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '再想一想。'; speak('再想一想'); }
+        } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '再想一想。'; speak('再想一想'); }
       };
       box.append(b);
     });
@@ -349,7 +355,7 @@ function ask(i) {
   speak(c.type === 'say' ? c.q + c.word : c.q);
 }
 function leaveQuestion() {   // moved on without answering
-  if (run.answer && run.answer.result === 'open') { run.answer.result = 'skipped'; record(run); }
+  if (run.answer && run.answer.result === 'open') { run.timed(); run.answer.result = 'skipped'; record(run); }
   run.answer = null;
 }
 function resume() {
