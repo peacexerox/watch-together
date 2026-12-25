@@ -61,7 +61,7 @@ a{color:inherit}
   <button id="nav" type="button">家长 Parents</button>
 </header>
 <main>
-  <section id="home"><div class="shelf" id="shelf"></div></section>
+  <section id="home"><div class="shelf" id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
 
   <section id="watch" class="watch" hidden>
     <div class="screen" id="screen"></div>
@@ -83,7 +83,13 @@ a{color:inherit}
       <button class="go">Add video</button>
     </form>
     <ul class="mine" id="mine"></ul>
-    <p class="fb" id="sync" role="status"></p>
+    <form id="passform">
+      <h2>Family passcode</h2>
+      <p class="mut">Type the passcode from the 口令 tab of the record sheet, once on each device. Without it, sessions wait on this device.</p>
+      <label>Passcode<input id="pass" required minlength="8" maxlength="100" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      <p class="fb" id="sync" role="status"></p>
+      <button class="go">Save passcode</button>
+    </form>
     <label class="check"><input type="checkbox" id="norec"> Do not record on this device (for trying things out yourself)</label>
   </section>
 </main>
@@ -154,10 +160,11 @@ function hush() { if (synth) synth.cancel(); }
    Every session is kept in this browser until the receiver confirms it, so closing the page
    or losing the connection loses nothing. The receiver only accepts records; it never returns any. */
 const RECORD_URL = '';
-const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec';
+const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'watch-together-pass';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-let sending = false;
+let sending = false, badPass = false;
+const packed = r => JSON.stringify({...r, pass: read(PASS, '')});   // added only when sending, never stored with a record
 function newRecord(video) {
   const id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
   return {id, seq: 0, started: Date.now(), title: video.title, video: video.id, watched: 0, length: 0, ended: false, total: 0, answers: []};
@@ -171,11 +178,11 @@ function record(me, leaving) {
   const ids = Object.keys(q);
   if (ids.length > 60) delete q[ids[0]];
   keep(QUEUE, q);
-  if (leaving && RECORD_URL && navigator.sendBeacon) navigator.sendBeacon(RECORD_URL, JSON.stringify(r));
+  if (leaving && RECORD_URL && read(PASS, '') && !badPass && navigator.sendBeacon) navigator.sendBeacon(RECORD_URL, packed(r));
   else send();
 }
 async function send() {
-  if (!RECORD_URL || sending) return;
+  if (!RECORD_URL || sending || badPass || !read(PASS, '')) { drawSync(); return; }
   sending = true;
   try {
     const sent = new Set();
@@ -183,16 +190,33 @@ async function send() {
       const r = Object.values(read(QUEUE, {})).find(x => !sent.has(x.id + x.seq));
       if (!r) break;
       sent.add(r.id + r.seq);
-      const res = await fetch(RECORD_URL, {method: 'POST', body: JSON.stringify(r), signal: AbortSignal.timeout(30000)});   // plain text on purpose: no preflight
+      const res = await fetch(RECORD_URL, {method: 'POST', body: packed(r), signal: AbortSignal.timeout(30000)});   // plain text on purpose: no preflight
       const out = await res.json();
+      if (out.pass === false) { badPass = true; break; }   // keep everything until a parent fixes the passcode
       const q = read(QUEUE, {});
       if ((out.ok || out.drop) && q[r.id] && q[r.id].seq === r.seq) { delete q[r.id]; keep(QUEUE, q); }
     }
   } catch {} finally { sending = false; drawSync(); }
 }
 function drawSync() {
-  const n = Object.keys(read(QUEUE, {})).length;
-  $('sync').textContent = n ? `${n} session${n > 1 ? 's' : ''} on this device not saved to the sheet yet. The page keeps trying.` : 'All sessions on this device are saved.';
+  const n = Object.keys(read(QUEUE, {})).length, waiting = n ? ` ${n} session${n > 1 ? 's are' : ' is'} waiting on this device.` : '';
+  const need = badPass || !read(PASS, '');
+  $('sync').textContent = !RECORD_URL ? 'The record sheet is not connected yet.' + waiting
+    : badPass ? 'That passcode is not the one in the sheet.' + waiting
+    : need ? 'No passcode on this device yet.' + waiting
+    : n ? waiting.trim() + ' The page keeps trying.' : 'All sessions on this device are saved.';
+  $('needpass').hidden = !RECORD_URL || !need || read(NOREC, false);
+}
+async function savePass(value) {
+  keep(PASS, value); badPass = false;
+  if (!RECORD_URL) { drawSync(); $('sync').textContent = 'Passcode kept on this device. ' + $('sync').textContent; return; }
+  $('sync').textContent = 'Checking…';
+  try {
+    const res = await fetch(RECORD_URL, {method: 'POST', body: JSON.stringify({check: true, pass: value}), signal: AbortSignal.timeout(30000)});
+    badPass = (await res.json()).pass === false;
+  } catch { drawSync(); $('sync').textContent = 'Could not reach the sheet to check the passcode. The page keeps trying.'; return; }
+  drawSync();
+  if (!badPass) { $('pass').value = ''; send(); }
 }
 addEventListener('pagehide', () => record(run, true));
 document.addEventListener('visibilitychange', () => document.hidden ? record(run, true) : send());
@@ -379,7 +403,8 @@ $('add').onsubmit = e => {
   e.target.reset(); drawMine();
   $('addmsg').textContent = 'Added. Play it once yourself first, because some videos do not allow playing on other sites.';
 };
-$('norec').onchange = e => keep(NOREC, e.target.checked);
+$('norec').onchange = e => { keep(NOREC, e.target.checked); drawSync(); };
+$('passform').onsubmit = e => { e.preventDefault(); savePass($('pass').value.trim()); };
 goHome(); send();
 </script>
 </body>
