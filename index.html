@@ -103,23 +103,33 @@ a{color:inherit}
    choice: q, options (the first one is correct; the page shuffles them)
    say:    q, word (practise saying it aloud)
    talk:   q (open question, answered aloud)
+   tip:  a nudge after a wrong choice, or a sentence starter for talk questions
+   why:  a short explanation after answering
    py and en are the pinyin and English shown by the hint button. */
 const VIDEOS = [
   {id:'aqz-KE-bpKQ', title:'大兔子 Big Buck Bunny', cues:[
-    {at:60,  type:'choice', q:'这个故事发生在哪里？', py:'Zhège gùshi fāshēng zài nǎlǐ?', en:'Where does this story happen?', options:['森林','学校','海边']},
-    {at:150, type:'say',    q:'跟我说这个词。', py:'tùzi', en:'Say this word with me: rabbit', word:'兔子'},
-    {at:270, type:'choice', q:'兔子的耳朵是什么样的？', py:'Tùzi de ěrduo shì shénme yàng de?', en:"What are the rabbit's ears like?", options:['长长的','方方的','没有耳朵']},
-    {at:390, type:'talk',   q:'你觉得兔子接下来会做什么？', py:'Nǐ juéde tùzi jiē xiàlái huì zuò shénme?', en:'What do you think the rabbit will do next?'},
-    {at:480, type:'say',    q:'跟我说这个词。', py:'sōngshǔ', en:'Say this word with me: squirrel', word:'松鼠'}
+    {at:60,  type:'choice', q:'这个故事发生在哪里？', py:'Zhège gùshi fāshēng zài nǎlǐ?', en:'Where does this story happen?', options:['森林','学校','海边'],
+     tip:'看看四周，有很多很多树。', why:'森林就是有很多树的地方。'},
+    {at:150, type:'say',    q:'跟我说这个词。', py:'tùzi', en:'Say this word with me: rabbit', word:'兔子', why:'可以这样用：兔子跑得很快。'},
+    {at:270, type:'choice', q:'兔子的耳朵是什么样的？', py:'Tùzi de ěrduo shì shénme yàng de?', en:"What are the rabbit's ears like?", options:['长长的','方方的','没有耳朵'],
+     tip:'想一想，兔子头上高高的是什么？', why:'兔子的耳朵长长的，听得很清楚。'},
+    {at:390, type:'talk',   q:'你觉得兔子接下来会做什么？', py:'Nǐ juéde tùzi jiē xiàlái huì zuò shénme?', en:'What do you think the rabbit will do next?', tip:'可以这样说：我觉得兔子会……'},
+    {at:480, type:'say',    q:'跟我说这个词。', py:'sōngshǔ', en:'Say this word with me: squirrel', word:'松鼠', why:'可以这样用：松鼠喜欢爬树。'}
   ]}
 ];
 const GENERAL = [
-  {type:'talk', q:'刚才发生了什么？', py:'Gāngcái fāshēngle shénme?', en:'What just happened?'},
-  {type:'talk', q:'你看到了谁？', py:'Nǐ kàndàole shéi?', en:'Who did you see?'},
-  {type:'talk', q:'你觉得接下来会怎么样？', py:'Nǐ juéde jiē xiàlái huì zěnmeyàng?', en:'What do you think will happen next?'},
-  {type:'talk', q:'你看到了什么颜色？', py:'Nǐ kàndàole shénme yánsè?', en:'What colors did you see?'},
-  {type:'talk', q:'你最喜欢哪里？为什么？', py:'Nǐ zuì xǐhuan nǎlǐ? Wèishénme?', en:'Which part do you like best? Why?'}
+  {type:'talk', q:'刚才发生了什么？', py:'Gāngcái fāshēngle shénme?', en:'What just happened?', tip:'可以这样说：刚才……，然后……'},
+  {type:'talk', q:'你看到了谁？', py:'Nǐ kàndàole shéi?', en:'Who did you see?', tip:'可以这样说：我看到了……'},
+  {type:'talk', q:'你觉得接下来会怎么样？', py:'Nǐ juéde jiē xiàlái huì zěnmeyàng?', en:'What do you think will happen next?', tip:'可以这样说：我觉得……，因为……'},
+  {type:'talk', q:'你看到了什么颜色？', py:'Nǐ kàndàole shénme yánsè?', en:'What colors did you see?', tip:'可以这样说：我看到了……色的……'},
+  {type:'talk', q:'你最喜欢哪里？为什么？', py:'Nǐ zuì xǐhuan nǎlǐ? Wèishénme?', en:'Which part do you like best? Why?', tip:'可以这样说：我最喜欢……，因为……'}
 ];
+const PRAISE = {
+  first: ['一次就答对，看得真仔细！', '答对了！你听懂了。', '答对了，真专心！'],
+  again: ['再试一次就对了，没有放弃，真好！', '找到了！多想一想就会了。'],
+  said: ['谢谢你大声说出来！', '说中文越来越勇敢了！', '你说了，这就是练习！']
+};
+const pick = a => a[Math.floor(Math.random() * a.length)];
 const MAX_CUES = 12;
 
 const $ = id => document.getElementById(id);
@@ -163,11 +173,12 @@ const RECORD_URL = 'https://script.google.com/macros/s/AKfycbxVnIwWZ76JLqJaM6GK7
 const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'watch-together-pass';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const giveUp = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
 let sending = false, badPass = false;
 // The passcode is added only when sending, never stored with a record.
-// Wrong choices, time, replays and hints travel as one line of text in the "wrong" field.
+// Wrong choices, time, replays, rewinds and hints travel as one line of text in the "wrong" field.
 const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, wrong: [[
-  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.hint && '看了提示'
+  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.hint && '看了提示'
 ].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
   const id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
@@ -194,7 +205,7 @@ async function send() {
       const r = Object.values(read(QUEUE, {})).find(x => !sent.has(x.id + x.seq));
       if (!r) break;
       sent.add(r.id + r.seq);
-      const res = await fetch(RECORD_URL, {method: 'POST', body: packed(r), signal: AbortSignal.timeout(30000)});   // plain text on purpose: no preflight
+      const res = await fetch(RECORD_URL, {method: 'POST', body: packed(r), signal: giveUp(30000)});   // plain text on purpose: no preflight
       const out = await res.json();
       if (out.pass === false) { badPass = true; break; }   // keep everything until a parent fixes the passcode
       const q = read(QUEUE, {});
@@ -216,7 +227,7 @@ async function savePass(value) {
   if (!RECORD_URL) { drawSync(); $('sync').textContent = 'Passcode kept on this device. ' + $('sync').textContent; return; }
   $('sync').textContent = 'Checking…';
   try {
-    const res = await fetch(RECORD_URL, {method: 'POST', body: JSON.stringify({check: true, pass: value}), signal: AbortSignal.timeout(30000)});
+    const res = await fetch(RECORD_URL, {method: 'POST', body: JSON.stringify({check: true, pass: value}), signal: giveUp(30000)});
     badPass = (await res.json()).pass === false;
   } catch { drawSync(); $('sync').textContent = 'Could not reach the sheet to check the passcode. The page keeps trying.'; return; }
   drawSync();
@@ -229,14 +240,36 @@ setInterval(send, 60000);
 
 /* ---------- YouTube player ---------- */
 let apiReady;
-function loadApi() {
-  return apiReady ||= new Promise((resolve, reject) => {
+function loadOnce(ms) {
+  return new Promise((resolve, reject) => {
     if (window.YT && YT.Player) return resolve();
-    const fail = () => { apiReady = null; reject(); };
-    const timer = setTimeout(fail, 15000);
+    try { delete window.YT; delete window.YTConfig; } catch { window.YT = window.YTConfig = undefined; }   // a half-loaded copy would block every retry
+    document.querySelectorAll('script[src*="youtube.com"]').forEach(x => x.remove());
+    const timer = setTimeout(() => reject(window.YT ? 'half' : 'slow'), ms);
     window.onYouTubeIframeAPIReady = () => { clearTimeout(timer); resolve(); };
-    document.head.append(el('script', {src: 'https://www.youtube.com/iframe_api', onerror: () => { clearTimeout(timer); fail(); }}));
+    // the API inserts its own script before the first one on the page, so keep this in the head
+    document.head.append(el('script', {src: 'https://www.youtube.com/iframe_api', onerror: () => { clearTimeout(timer); reject(navigator.onLine ? 'refused' : 'offline'); }}));
   });
+}
+function loadApi() {   // three tries: 10, 20 and 30 seconds at most
+  return apiReady ||= (async () => {
+    for (let n = 1; ; n++) {
+      try { return await loadOnce(n * LOAD_MS); }
+      catch (why) { if (n === 3) { apiReady = null; throw why; } await new Promise(r => setTimeout(r, 1000)); }
+    }
+  })();
+}
+const LOAD_MS = 10000;
+const WHY = {
+  offline: 'This device is offline. Connect to Wi-Fi, then try again.',
+  refused: 'This device or its network refused youtube.com. Check: Screen Time limits for YouTube, a content blocker in Safari, a VPN or private DNS, and the Wi-Fi router\'s parental controls.',
+  half: 'youtube.com answered, but part of the player was blocked. A content blocker in Safari is the usual reason.',
+  slow: 'youtube.com did not answer in time. The connection may be slow, or the network may be blocking YouTube.'
+};
+function noYouTube(why, video) {
+  panel(false, el('h2', {textContent: 'YouTube 打不开，请叫家长来看看。'}), el('p', {textContent: WHY[why] || WHY.slow}),
+    el('p', {className: 'mut', textContent: 'Code: ' + (why || 'unknown')}),
+    el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '再试一次', onclick: () => openVideo(video)})));
 }
 
 let run = null;   // the video being watched
@@ -245,8 +278,10 @@ async function openVideo(video) {
   const me = run = {video, cues: (video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video)};
   show('watch', video.title);
   drawPath(); idle();
-  try { await loadApi(); } catch { if (run === me) trouble('YouTube 打不开。', 'YouTube did not load. Check the internet connection and whether YouTube is blocked on this device.'); return; }
+  panel(false, el('h2', {textContent: '正在打开视频…'}));
+  try { await loadApi(); } catch (why) { if (run === me) noYouTube(why, video); return; }
   if (run !== me) return;
+  idle();
   const holder = el('div'); $('screen').replaceChildren(holder);
   me.player = new YT.Player(holder, {
     host: 'https://www.youtube-nocookie.com', videoId: video.id, width: '100%', height: '100%',
@@ -281,6 +316,7 @@ function tick(me) {
   buildGeneral(me);
   const now = me.player.getCurrentTime(), before = me.last;
   me.last = now;
+  if (now < before - 3) { const a = me.record.answers[me.record.answers.length - 1]; if (a) a.rewinds = (a.rewinds || 0) + 1; else me.early = (me.early || 0) + 1; }
   if (me.asking >= 0 || now < before || now - before > 3) return;   // a jump in the video asks nothing
   const i = me.cues.findIndex((c, n) => !me.done.has(n) && c.at > before && c.at <= now);
   if (i >= 0) ask(i);
@@ -316,13 +352,16 @@ function ask(i) {
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
-  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, hint: false};
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, hint: false, rewinds: me.early || 0};
+  me.early = 0;
   const asked = Date.now(), timed = () => { answer.secs = Math.min(Math.max(Math.round((Date.now() - asked) / 1000), 1), 600); };
   me.timed = timed;
   me.record.answers.push(answer); me.answer = answer;
   record(me);
   const hint = el('p', {className: 'hint', hidden: true}, el('span', {textContent: c.py}), el('br'), el('span', {textContent: c.en}));
   const fb = el('p', {className: 'fb'});
+  const more = el('p', {className: 'hint', hidden: true});
+  const explain = t => { more.hidden = !t; more.textContent = t || ''; };
   const goOn = el('button', {type: 'button', textContent: '继续看', onclick: resume});
   const tools = el('div', {className: 'row'},
     el('button', {type: 'button', textContent: '听一听', onclick: () => { if (answer.result === 'open' || answer.result === 'wrong') answer.replays++; speak(c.word || c.q); }}),
@@ -337,8 +376,9 @@ function ask(i) {
       b.onclick = () => {
         if (o === right) {
           box.querySelectorAll('button').forEach(x => { x.disabled = true; });
-          b.classList.add('right'); win('答对了！'); speak('答对了！' + right);
-        } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '再想一想。'; speak('再想一想'); }
+          const praise = pick(answer.tries ? PRAISE.again : PRAISE.first);
+          b.classList.add('right'); win(praise); explain(c.why); speak(praise + right + '。' + (c.why || ''));
+        } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '差一点，再想一想。'; explain(c.tip); speak('差一点，再想一想。' + (c.tip || '')); }
       };
       box.append(b);
     });
@@ -346,11 +386,12 @@ function ask(i) {
   } else {
     if (c.type === 'say') nodes.push(el('p', {className: 'word', textContent: c.word}));
     const said = el('button', {type: 'button', className: 'go', textContent: '我说好了'});
-    said.onclick = () => { said.remove(); win('说得好！'); };
+    said.onclick = () => { said.remove(); const praise = pick(PRAISE.said); win(praise); explain(c.why); speak(praise + (c.why || '')); };
+    if (c.type === 'talk') explain(c.tip);
     tools.append(said);
     nodes.push(tools, hint);
   }
-  nodes.push(fb, el('div', {className: 'row'}, goOn));
+  nodes.push(fb, more, el('div', {className: 'row'}, goOn));
   panel(true, ...nodes);
   speak(c.type === 'say' ? c.q + c.word : c.q);
 }
@@ -366,7 +407,8 @@ function resume() {
 function finish() {
   const me = run, words = me.cues.filter((c, i) => c.word && me.stars.has(i)).map(c => c.word);
   me.asking = -1; me.record.ended = true; record(me); drawPath();
-  const nodes = [el('h2', {textContent: '看完了！'}), el('p', {textContent: `你亮了 ${me.stars.size} 颗星。`})];
+  const got = me.stars.size, cheer = !got ? '下次也来答一答吧！' : got === me.cues.length ? '每颗星都亮了，太棒了！' : '每答一题，中文就更棒一点！';
+  const nodes = [el('h2', {textContent: '看完了！'}), el('p', {textContent: `你亮了 ${got} 颗星。${cheer}`})];
   if (words.length) nodes.push(el('p', {className: 'mut', textContent: '练过的词'}), el('p', {className: 'word', style: 'font-size:36px', textContent: words.join('　')}));
   nodes.push(el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '看别的', onclick: goHome}), el('button', {type: 'button', textContent: '再看一次', onclick: () => openVideo(me.video)})));
   panel(false, ...nodes);
