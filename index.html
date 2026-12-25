@@ -69,6 +69,29 @@ input,select{font:inherit;color:var(--ink);background:var(--no);border:2px solid
 .check{display:flex;align-items:center;gap:10px;max-width:620px;margin-top:10px;font-size:16px}.check input{width:24px;height:24px;flex:none}
 footer{padding-top:30px;padding-bottom:24px;font-size:14px;color:var(--mut)}
 a{color:inherit}
+.sub{margin:22px 0 10px;font-size:22px}
+.lands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.land{display:grid;justify-items:center;gap:2px;padding:14px 8px;border-radius:20px}
+.land small{color:var(--mut);font-weight:400;font-size:15px}
+.land .ball{width:88px;height:88px;display:block}
+.screen.quest{background:var(--card);aspect-ratio:auto;border-radius:20px}
+.post{height:auto!important;display:grid;justify-items:center;gap:4px;padding:18px;text-align:center}
+.face .ball{width:min(210px,34vw);display:block}
+.ball.happy{animation:hop .5s ease-out 2}
+@keyframes hop{50%{transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.ball.happy{animation:none}}
+.streak{font-weight:700;min-height:1.5em}
+.post ul{list-style:none;padding:0;margin:4px 0 0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.post li{background:var(--glow);border-radius:12px;padding:8px 10px;font-weight:600;font-size:16px}
+.post li small{display:block;font-weight:400;font-size:14px}
+.post li.shut{background:var(--no);color:var(--mut);font-weight:400}
+.read{background:var(--no);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:20px;line-height:1.7}
+.read .mut{line-height:1.45}
+.art{display:block;width:100%;max-width:300px;margin:8px 0}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;max-width:380px}
+.pad button{font-size:24px;padding:6px;min-height:52px}
+.pad .go{font-size:20px}
+.typed{grid-column:1/-1;font-size:34px;font-weight:700;text-align:center;background:var(--no);border-radius:12px;padding:4px;min-height:54px}
 </style>
 </head>
 <body>
@@ -77,7 +100,7 @@ a{color:inherit}
   <button id="nav" type="button">家长 Parents</button>
 </header>
 <main>
-  <section id="home"><div class="shelf" id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
+  <section id="home"><h2 class="sub">环球任务：选一个国家</h2><div class="lands" id="lands"></div><h2 class="sub">看视频</h2><div class="shelf" id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
 
   <section id="watch" class="watch" hidden>
     <div class="screen" id="screen"></div>
@@ -102,6 +125,7 @@ a{color:inherit}
     <form id="levelform">
       <label>Question level on this device
         <select id="level"><option value="standard">Standard: compare, explain, join ideas, retell</option><option value="easier">Easier: simple words and choices</option></select></label>
+      <p class="mut" id="now"></p>
     </form>
     <form id="passform">
       <h2>Family passcode</h2>
@@ -114,9 +138,12 @@ a{color:inherit}
   </section>
 </main>
 <footer>
-  Videos play through YouTube API Services, under the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. This page has no accounts, ads or advertising trackers. It sends the video title, watching time and answers to its owner's private Google Sheet, with no name attached. Added videos are saved only in this browser.
+  Videos play through YouTube API Services, under the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. This page has no accounts, ads or advertising trackers. It sends the video or quest title, watching time and answers to its owner's private Google Sheet, with no name attached. Added videos and question levels are saved only in this browser.
 </footer>
 
+<script src="pinyin.js"></script>
+<script src="bank.js"></script>
+<script src="quest.js"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -128,6 +155,7 @@ a{color:inherit}
    why:  a short explanation after answering
    easy: the question again in simpler words; words: tap a word in the question for its meaning
    pic, pics, ideas: pictures for the question, the options, and things the child could say
+   auto: 'zh' or 'math' picks a question at the child's own level when the moment comes (see quest.js)
    py and en are the pinyin and English shown by the help button. */
 const bunny = ears => `<svg viewBox="0 0 64 64" fill="#d9c7b8" stroke="#6b5344" stroke-width="2.5">${ears}<circle cx="32" cy="44" r="16"/><g fill="#3b2c22" stroke="none"><circle cx="26" cy="42" r="2.5"/><circle cx="38" cy="42" r="2.5"/><circle cx="32" cy="49" r="2"/></g></svg>`;
 const VIDEOS = [
@@ -135,17 +163,20 @@ const VIDEOS = [
     {at:60, type:'choice', test:true, pic:'🐰', q:'和真的兔子比，这只兔子怎么样？', py:'Hé zhēn de tùzi bǐ, zhè zhī tùzi zěnmeyàng?', en:'Compared with a real rabbit, what is this rabbit like?',
      words:{'真的':'zhēn de · real','比':'bǐ · compare','怎么样':'zěnmeyàng · what is it like'}, easy:'真的兔子很小。这只兔子呢？',
      options:['大得多','小得多','一样大'], pics:['🐘','🐭','⚖️'], tip:'真的兔子可以抱在手里。这只呢？', why:'“大得多”就是大很多。可以说：它比真的兔子大得多。'},
+    {at:105, auto:'math'},
     {at:150, type:'choice', test:true, pic:'🤫', q:'“安静”的反义词是什么？', py:'“Ānjìng” de fǎnyìcí shì shénme?', en:'What is the opposite of “ānjìng”?',
      words:{'安静':'ānjìng · quiet','反义词':'fǎnyìcí · opposite word'}, easy:'没有声音，叫安静。有很多很大的声音，叫什么？',
      options:['吵闹','快乐','干净'], pics:['📢','😀','🧼'], tip:'反义词的意思正好相反，像“大”和“小”。', why:'“吵闹”就是声音很大、很乱。森林早上很安静，后来变得吵闹。'},
     {at:240, type:'talk', pic:'💭', q:'兔子现在心情怎么样？用“因为……所以……”说一说。', py:'Tùzi xiànzài xīnqíng zěnmeyàng? Yòng “yīnwèi… suǒyǐ…” shuō yì shuō.', en:'How does the rabbit feel now? Answer with “because… so…”.',
      words:{'现在':'xiànzài · now','心情':'xīnqíng · mood','因为':'yīnwèi · because','所以':'suǒyǐ · so'}, easy:'兔子开心吗？为什么？',
      tip:'可以这样说：因为……，所以兔子很……', ideas:[['😊','开心','因为天气很好，所以兔子很开心。'],['😠','生气','因为有人欺负它，所以兔子很生气。'],['😢','难过','因为朋友受伤了，所以兔子很难过。']]},
+    {at:285, auto:'math'},
     {at:330, type:'choice', test:true, pic:'🧩', q:'兔子很大，（　）很温柔。哪个词最合适？', py:'Tùzi hěn dà, (   ) hěn wēnróu. Nǎge cí zuì héshì?', en:'The rabbit is big, (   ) very gentle. Which word fits best?',
      words:{'温柔':'wēnróu · gentle','词':'cí · word','合适':'héshì · fitting'}, easy:'很大的动物常常有点可怕。这只兔子不可怕。中间放哪个词？',
      options:['但是','因为','所以'], tip:'前面和后面的意思不一样，像转了一个弯。', why:'意思转弯的时候，用“但是”。'},
     {at:420, type:'say', pic:'🐰', q:'听一听，再读这个句子。', py:'Tùzi búdàn hěn dà, érqiě hěn cōngming.', en:'Listen, then read this sentence aloud.', word:'兔子不但很大，而且很聪明。',
      words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：兔子不但很大……而且很聪明。', why:'“不但……而且……”是说两件事都对。你也可以用它说一说自己。'},
+    {at:465, auto:'math'},
     {at:510, type:'talk', pic:'📖', q:'用三句话讲一讲这个故事：先……，然后……，最后……', py:'Yòng sān jù huà jiǎng yì jiǎng zhège gùshi: xiān…, ránhòu…, zuìhòu…', en:'Tell this story in three sentences: first…, then…, finally…',
      words:{'三句话':'sān jù huà · three sentences','故事':'gùshi · story','然后':'ránhòu · then','最后':'zuìhòu · finally'}, easy:'一开始怎么样？后来呢？现在呢？',
      tip:'可以这样说：先，兔子……。然后，……。最后，……。', ideas:[['1️⃣','先','先，兔子走出来看花和蝴蝶。'],['2️⃣','然后','然后，有几只小动物欺负它。'],['3️⃣','最后','最后，兔子想了一个办法。']]}
@@ -155,6 +186,7 @@ const VIDEOS = [
      options:['森林','学校','海边'], pics:['🌳','🏫','🏖️'], tip:'看看四周，有很多很多树。', why:'森林就是有很多树的地方。'},
     {at:150, type:'say', pic:'🐰', q:'跟我说这个词。', py:'tùzi', en:'Say this word with me: rabbit', word:'兔子', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'},
      easy:'先听一听，再大声说：兔子。', why:'可以这样用：兔子跑得很快。'},
+    {at:210, auto:'math'},
     {at:270, type:'choice', pic:'👂', q:'兔子的耳朵是什么样的？', py:'Tùzi de ěrduo shì shénme yàng de?', en:"What are the rabbit's ears like?",
      words:{'兔子':'tùzi · rabbit','耳朵':'ěrduo · ears','什么样':'shénme yàng · what kind'}, easy:'看看兔子的头。它的耳朵长不长？',
      options:['长长的','方方的','没有耳朵'], pics:[bunny('<ellipse cx="24" cy="17" rx="5" ry="15"/><ellipse cx="40" cy="17" rx="5" ry="15"/>'), bunny('<path d="M15 17h12v13H15zM37 17h12v13H37z"/>'), bunny('')],
@@ -162,6 +194,7 @@ const VIDEOS = [
     {at:390, type:'talk', pic:'💭', q:'你觉得兔子接下来会做什么？', py:'Nǐ juéde tùzi jiē xiàlái huì zuò shénme?', en:'What do you think the rabbit will do next?',
      words:{'觉得':'juéde · think','接下来':'jiē xiàlái · next','做什么':'zuò shénme · do what'}, easy:'猜一猜，等一下兔子要做什么？',
      tip:'可以这样说：我觉得兔子会……', ideas:[['🏃','跑走','我觉得兔子会跑走。'],['🍎','吃苹果','我觉得兔子会吃苹果。'],['😠','生气','我觉得兔子会生气。']]},
+    {at:435, auto:'math'},
     {at:480, type:'say', pic:'🐿️', q:'跟我说这个词。', py:'sōngshǔ', en:'Say this word with me: squirrel', word:'松鼠', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'},
      easy:'先听一听，再大声说：松鼠。', why:'可以这样用：松鼠喜欢爬树。'}
   ]}
@@ -300,10 +333,14 @@ function videoId(text) {
 
 /* ---------- Voice ---------- */
 const synth = window.speechSynthesis;
+function aloud(text, lang) {   // signs and fractions as words
+  const zh = lang === 'zh-CN';
+  return text.replace(/(\d+)\/(\d+)/g, zh ? '$2分之$1' : '$1 over $2').replace(/×/g, zh ? '乘' : ' times ').replace(/÷/g, zh ? '除以' : ' divided by ').replace(/−/g, zh ? '减' : ' minus ').replace(/\+/g, zh ? '加' : ' plus ').replace(/ = /g, zh ? '等于' : ' equals ');
+}
 function speak(text, rate = .85, lang = 'zh-CN', after = false) {
   if (!synth) return;
   if (!after) synth.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace('（　）', '什么'));
+  const u = new SpeechSynthesisUtterance(aloud(text.replace('（　）', '什么'), lang));
   u.lang = lang; u.rate = rate;
   const v = lang === 'zh-CN' && synth.getVoices().find(v => /^(zh|cmn)[-_]?(CN|Hans)/i.test(v.lang));
   if (v) u.voice = v;
@@ -335,8 +372,9 @@ const giveUp = ms => { const c = new AbortController(); setTimeout(() => c.abort
 let sending = false, badPass = false;
 // The passcode is added only when sending, never stored with a record.
 // Wrong choices, time, replays, rewinds, help used and words looked up travel as one line of text in the "wrong" field.
-const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, wrong: [[
-  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.english && `听英文：${a.english} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
+const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, type: a.type === 'num' ? 'choice' : a.type, wrong: [[
+  a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`,
+    a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.english && `听英文：${a.english} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
 ].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
   const id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
@@ -455,7 +493,7 @@ function closeVideo() {
   if (!run) return;
   clearInterval(run.timer); hush(); record(run);
   if (run.player && run.player.destroy) run.player.destroy();
-  run = null; $('screen').replaceChildren();
+  run = null; $('screen').classList.remove('quest'); $('screen').replaceChildren();
 }
 function buildGeneral(me) {   // videos a parent added: spread general questions over the length
   if (me.video.cues || me.cues.length) return;
@@ -463,7 +501,7 @@ function buildGeneral(me) {   // videos a parent added: spread general questions
   if (!len) return;
   const gap = Math.max(me.video.gap || 120, len / (MAX_CUES + 1));
   const set = easierLevel() ? GENERAL_EASIER : GENERAL;
-  for (let t = gap, i = 0; t < len - 10; t += gap, i++) me.cues.push({...set[i % set.length], at: t});
+  for (let t = gap, i = 0; t < len - 10; t += gap, i++) me.cues.push(i % 2 ? {auto: i % 4 === 1 ? 'math' : 'zh', at: t} : {...set[(i / 2) % set.length], at: t});
   if (!me.cues.length && len > 20) me.cues.push({...set[0], at: len - 10});
   drawPath();
 }
@@ -507,11 +545,14 @@ function idle() {
 function trouble(zh, en) { panel(false, el('h2', {textContent: zh}), el('p', {textContent: en})); }
 
 function ask(i) {
-  const me = run, c = me.cues[i];
+  const me = run;
+  if (me.cues[i].auto) me.cues[i] = {...nextQuestion(me.cues[i].auto, oneOf(Object.keys(LANDS)), me.keys || []), at: me.cues[i].at};
+  const c = me.cues[i];
+  if (c.key && !me.quest) me.keys = [...(me.keys || []), c.key];
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
-  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, english: 0, help: 0, words: [], rewinds: me.early || 0};
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, english: 0, help: 0, words: [], rewinds: me.early || 0, sub: c.sub || '', sk: c.sk || '', lv: c.lv || 0};
   me.early = 0;
   const asked = Date.now(), timed = () => { answer.secs = Math.min(Math.max(Math.round((Date.now() - asked) / 1000), 1), 600); };
   me.timed = timed;
@@ -522,17 +563,18 @@ function ask(i) {
   const fb = el('p', {className: 'fb'});
   const more = el('div', {className: 'hint', hidden: true});
   const explain = t => { more.hidden = !t; more.replaceChildren(...(t ? [line(t)] : [])); };
-  const goOn = el('button', {type: 'button', textContent: '继续看', onclick: resume});
+  const goOn = el('button', {type: 'button', textContent: me.quest ? '下一题' : '继续看', onclick: resume});
   const steps = [
-    () => { hint.append(line(c.easy)); speak(c.easy, .7); },
+    () => { hint.append(line(c.easy)); if (c.aid) hint.append(el('div', {innerHTML: c.aid})); speak(c.easy, .7); },
     () => { hint.append(el('p', {textContent: c.py}), el('p', {textContent: c.en})); sayEn(c.en); }
   ];
   if (c.type === 'choice') steps.push(() => {
     const wrong = [...box.querySelectorAll('.pick:not(:disabled)')].filter(b => b.dataset.o !== c.options[0]);
     if (wrong.length > 1) { wrong[0].disabled = true; speak('去掉一个，再选一选。'); } else speak(c.tip);
   });
+  if (c.type === 'num') steps.push(() => { explain(c.tip); speak(c.tip); });
   let step = 0;
-  const NAMES = ['我不懂', '还是不懂', '去掉一个'];
+  const NAMES = ['我不懂', '还是不懂', c.type === 'num' ? '给我提示' : '去掉一个'];
   const help = el('button', {type: 'button', className: 'need', textContent: NAMES[0], onclick: () => {
     hint.hidden = false; steps[step++]();
     if (live()) answer.help = step;
@@ -540,7 +582,7 @@ function ask(i) {
   }});
   const tools = el('div', {className: 'row'},
     ...replay(c.word || c.q, c.word ? EN[c.word] : c.en, k => { if (live()) k === 'en' ? answer.english++ : answer.replays++; }), help);
-  const win = msg => { timed(); answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); box.querySelectorAll('.later').forEach(b => { b.hidden = false; }); me.stars.add(i); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus(); };
+  const win = msg => { timed(); answer.result = c.type === 'choice' || c.type === 'num' ? 'right' : 'said'; answer.tries++; me.stars.add(i); settle(c, answer); record(me); box.querySelectorAll('.later').forEach(b => { b.hidden = false; }); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus(); };
   const gloss = el('p', {className: 'gloss', textContent: '点有虚线的词，听一听是什么意思。'});
   const heading = el('h2');
   let rest = c.q;
@@ -554,7 +596,14 @@ function ask(i) {
     rest = rest.slice(rest.indexOf(w) + w.length);
   }
   if (!c.pics) box.classList.add('plain');
-  const nodes = [el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), gloss];
+  const passage = [];
+  if (c.passage) {   // a text to read first; its English waits until the question is answered
+    const [zh, en] = c.passage, sub = el('p', {className: 'mut later', hidden: true, textContent: en}), pair = replay(zh, en, k => { if (live() && k === 'zh') answer.replays++; });
+    pair[1].hidden = true; pair[1].classList.add('later');
+    passage.push(el('div', {className: 'read'}, el('p', {textContent: zh}), sub, el('div', {className: 'pair'}, ...pair)));
+  }
+  const nodes = [...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
+  gloss.hidden = !Object.keys(c.words).length;
 
   if (c.type === 'choice') {
     const right = c.options[0];
@@ -566,13 +615,23 @@ function ask(i) {
           box.querySelectorAll('.pick').forEach(x => { x.disabled = true; });
           const praise = pick(answer.tries ? PRAISE.again : PRAISE.first);
           b.classList.add('right'); win(praise); explain(c.why); speak(praise + right + '。' + (c.why || ''));
-        } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '差一点，再想一想。'; explain(c.tip); speak('差一点，再想一想。' + (c.tip || '')); }
+        } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); settle(c, answer); record(me); b.disabled = true; fb.textContent = '差一点，再想一想。'; explain(c.tip); speak('差一点，再想一想。' + (c.tip || '')); }
       };
       const listen = replay(o, EN[o], k => { if (live() && k === 'en') answer.english++; });
+      if (c.mute) { listen[0].hidden = true; listen[0].classList.add('later'); }
       if (c.test && listen[1]) { listen[1].hidden = true; listen[1].classList.add('later'); }
       box.append(el('div', {className: 'opt'}, b, ...listen));
     });
+    if (!c.test && c.sub) box.classList.add('sums');
     nodes.push(tools, hint, box);
+  } else if (c.type === 'num') {
+    nodes.push(tools, hint, keypad(n => {
+      if (n === c.num) { const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); return true; }
+      timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(String(n)); settle(c, answer); record(me);
+      if (answer.tries < 3) { fb.textContent = '差一点，再算一算。'; explain(c.tip); speak('差一点，再算一算。' + c.tip); return false; }
+      fb.textContent = `答案是 ${c.num}。看一看怎么算，等一下再试。`; explain(c.why); speak(`答案是 ${c.num}。` + c.why); help.remove(); goOn.classList.add('go');
+      return true;
+    }));
   } else {
     if (c.type === 'say') nodes.push(el('p', {className: 'word' + (c.word.length > 5 ? ' long' : ''), textContent: c.word}));
     const said = el('button', {type: 'button', className: 'go', textContent: '我说好了'});
@@ -586,10 +645,10 @@ function ask(i) {
   nodes.push(fb, more, el('div', {className: 'row'}, goOn));
   panel(true, ...nodes);
   speak(c.type === 'say' ? c.q + c.word : c.q, .75);
-  if (c.type === 'choice') speak([...box.querySelectorAll('.pick')].map(b => b.dataset.o + '？').join(''), .7, 'zh-CN', true);
+  if (c.type === 'choice' && !c.mute) speak([...box.querySelectorAll('.pick')].map(b => b.dataset.o + '？').join(''), .7, 'zh-CN', true);
 }
 function leaveQuestion() {   // moved on without answering
-  if (run.answer && run.answer.result === 'open') { run.timed(); run.answer.result = 'skipped'; record(run); }
+  if (run.answer && run.answer.result === 'open') { run.timed(); run.answer.result = 'skipped'; if (run.quest) settle(run.cues[run.asking], run.answer); record(run); }
   run.answer = null;
 }
 function resume() {
@@ -623,10 +682,13 @@ function goHome() {
     el('button', {type: 'button', className: 'vid', onclick: () => openVideo(v)},
       el('img', {src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: ''}),
       el('span', {}, v.title, el('small', {textContent: v.cues ? `${((easierLevel() && v.easier) || v.cues).length} 个问题` : '边看边说'})))));
+  $('lands').replaceChildren(...questShelf());
   show('home', '一起看');
 }
 function goParent() {
   $('addmsg').textContent = '';
+  const p = progress();
+  $('now').textContent = `The country quest finds its own level. On this device now: Chinese ${p.zh} of ${TOP}, math ${p.math} of ${TOP}, ${p.again.length} missed questions waiting to come back.`;
   drawMine(); drawSync(); $('norec').checked = read(NOREC, false); $('level').value = read(LEVEL, 'standard'); show('parent', 'Parents');
 }
 function drawMine() {
@@ -644,7 +706,7 @@ $('add').onsubmit = e => {
   e.target.reset(); drawMine();
   $('addmsg').textContent = 'Added. Play it once yourself first, because some videos do not allow playing on other sites.';
 };
-$('level').onchange = e => keep(LEVEL, e.target.value);
+$('level').onchange = e => { keep(LEVEL, e.target.value); const p = progress(); p.zh = p.math = easierLevel() ? 2 : 3; keep(QKEY, p); goParent(); };
 $('norec').onchange = e => { keep(NOREC, e.target.checked); drawSync(); };
 $('passform').onsubmit = e => { e.preventDefault(); savePass($('pass').value.trim()); };
 goHome(); send();
