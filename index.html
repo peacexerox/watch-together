@@ -92,6 +92,13 @@ a{color:inherit}
 .pad button{font-size:24px;padding:6px;min-height:52px}
 .pad .go{font-size:20px}
 .typed{grid-column:1/-1;font-size:34px;font-weight:700;text-align:center;background:var(--no);border-radius:12px;padding:4px;min-height:54px}
+.both{font-size:18px;margin-top:6px}
+.eq{font-size:32px;font-weight:700;margin:10px 0}
+.pick.big{font-size:52px}
+.pad small{grid-column:1/-1}
+.hint .hint{background:var(--card);margin:0 0 10px}
+.demo>*+*{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
+.demo{margin-top:10px}
 </style>
 </head>
 <body>
@@ -123,9 +130,10 @@ a{color:inherit}
     </form>
     <ul class="mine" id="mine"></ul>
     <form id="levelform">
-      <label>Question level on this device
-        <select id="level"><option value="standard">Standard: compare, explain, join ideas, retell</option><option value="easier">Easier: simple words and choices</option></select></label>
+      <label>Question level in videos
+        <select id="level"><option value="auto">Automatic: follows the Chinese level below</option><option value="standard">Standard: compare, explain, join ideas, retell</option><option value="easier">Easier: simple words and choices</option></select></label>
       <p class="mut" id="now"></p>
+      <button type="button" id="recheck">Start the level check again</button>
     </form>
     <form id="passform">
       <h2>Family passcode</h2>
@@ -365,7 +373,7 @@ function hush() { if (synth) synth.cancel(); }
    or losing the connection loses nothing. The receiver only accepts records; it never returns any. */
 const RECORD_URL = 'https://script.google.com/macros/s/AKfycbxVnIwWZ76JLqJaM6GK7aueNwi_TJzx1siKwWo3EUQ_E_vpry-74Urr3Nud1fyzc0IG/exec';
 const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'watch-together-pass', LEVEL = 'watch-together-level';
-const easierLevel = () => read(LEVEL, 'standard') === 'easier';
+const easierLevel = () => { const l = read(LEVEL, 'auto'); return l === 'easier' || l === 'auto' && progress().zh < 3; };
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const giveUp = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
@@ -373,7 +381,7 @@ let sending = false, badPass = false;
 // The passcode is added only when sending, never stored with a record.
 // Wrong choices, time, replays, rewinds, help used and words looked up travel as one line of text in the "wrong" field.
 const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, type: a.type === 'num' ? 'choice' : a.type, wrong: [[
-  a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`,
+  a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`, a.probe && '热身', a.eq && `看算式后：${a.eq}`, a.auto && '自动帮忙', a.shown && '先看了示范', a.joint && `一起做：${a.joint}`,
     a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.english && `听英文：${a.english} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
 ].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
@@ -492,6 +500,7 @@ async function openVideo(video) {
 function closeVideo() {
   if (!run) return;
   clearInterval(run.timer); hush(); record(run);
+  if (run.quest && run.asking >= 0 && run.answer && run.answer.result === 'open') settle(run.cues[run.asking], run.answer);   // left in the middle: next time starts easier
   if (run.player && run.player.destroy) run.player.destroy();
   run = null; $('screen').classList.remove('quest'); $('screen').replaceChildren();
 }
@@ -552,7 +561,8 @@ function ask(i) {
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
-  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, english: 0, help: 0, words: [], rewinds: me.early || 0, sub: c.sub || '', sk: c.sk || '', lv: c.lv || 0};
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, english: 0, help: 0, words: [], rewinds: me.early || 0, sub: c.sub || '', sk: c.sk || '', lv: c.lv || 0, probe: !!(c.sub && progress().probe[c.sub]), eq: '', auto: false, shown: !!me.shown, joint: me.joint || ''};
+  me.shown = false; me.joint = '';
   me.early = 0;
   const asked = Date.now(), timed = () => { answer.secs = Math.min(Math.max(Math.round((Date.now() - asked) / 1000), 1), 600); };
   me.timed = timed;
@@ -595,6 +605,17 @@ function ask(i) {
     }}));
     rest = rest.slice(rest.indexOf(w) + w.length);
   }
+  if (c.sub) {   // nobody has touched anything for a while: open the first help by itself
+    let quiet = 0;
+    const wait = c.passage ? 50 : 25;
+    const t = setInterval(() => {
+      if (run !== me || me.answer !== answer || !live() || step) { clearInterval(t); return; }
+      if (document.hidden || synth && synth.speaking || ++quiet < wait) return;
+      clearInterval(t); answer.auto = true;
+      hint.hidden = false; steps[step++](); help.textContent = NAMES[step];
+    }, 1000);
+    $('panel').onpointerdown = () => { quiet = 0; };
+  }
   if (!c.pics) box.classList.add('plain');
   const passage = [];
   if (c.passage) {   // a text to read first; its English waits until the question is answered
@@ -602,7 +623,7 @@ function ask(i) {
     pair[1].hidden = true; pair[1].classList.add('later');
     passage.push(el('div', {className: 'read'}, el('p', {textContent: zh}), sub, el('div', {className: 'pair'}, ...pair)));
   }
-  const nodes = [...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
+  const nodes = [...(c.sub && !me.quest && !progress().knows[c.sub + c.sk] ? [example(c)] : []), ...(answer.shown ? [el('p', {className: 'mut', textContent: '⭐ 轮到你了！'})] : []), ...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), ...(c.sub === 'math' ? [el('p', {className: 'both', textContent: c.en})] : []), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
   gloss.hidden = !Object.keys(c.words).length;
 
   if (c.type === 'choice') {
@@ -614,9 +635,10 @@ function ask(i) {
         if (o === right) {
           box.querySelectorAll('.pick').forEach(x => { x.disabled = true; });
           const praise = pick(answer.tries ? PRAISE.again : PRAISE.first);
-          b.classList.add('right'); win(praise); explain(c.why); speak(praise + right + '。' + (c.why || ''));
-        } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); settle(c, answer); record(me); b.disabled = true; fb.textContent = '差一点，再想一想。'; explain(c.tip); speak('差一点，再想一想。' + (c.tip || '')); }
+          b.classList.add('right'); win(praise); explain(c.why); speak(praise + (c.pictures ? '' : right + '。') + (c.why || ''));
+        } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); settle(c, answer); record(me); b.disabled = true; fb.textContent = '没关系，再想一想。'; explain(c.tip); if (c.sub && answer.tries === 1) more.append(example(c)); speak('没关系，再想一想。' + (c.tip || '')); }
       };
+      if (c.pictures) { b.classList.add('big'); box.append(el('div', {className: 'opt'}, b)); return; }
       const listen = replay(o, EN[o], k => { if (live() && k === 'en') answer.english++; });
       if (c.mute) { listen[0].hidden = true; listen[0].classList.add('later'); }
       if (c.test && listen[1]) { listen[1].hidden = true; listen[1].classList.add('later'); }
@@ -626,10 +648,18 @@ function ask(i) {
     nodes.push(tools, hint, box);
   } else if (c.type === 'num') {
     nodes.push(tools, hint, keypad(n => {
-      if (n === c.num) { const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); return true; }
-      timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(String(n)); settle(c, answer); record(me);
-      if (answer.tries < 3) { fb.textContent = '差一点，再算一算。'; explain(c.tip); speak('差一点，再算一算。' + c.tip); return false; }
-      fb.textContent = `答案是 ${c.num}。看一看怎么算，等一下再试。`; explain(c.why); speak(`答案是 ${c.num}。` + c.why); help.remove(); goOn.classList.add('go');
+      if (n === c.num) { if (answer.tries && c.eq) answer.eq = '会'; const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); return true; }
+      timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(String(n));
+      if (answer.tries > 1 && c.eq) answer.eq = '不会';
+      settle(c, answer); record(me);
+      if (answer.tries < 2) {   // show how, then ask the same thing as a bare sum: this tells reading trouble from math trouble
+        fb.textContent = '没关系，我们一起看。'; more.hidden = false; more.replaceChildren();
+        more.append(example(c), ...(c.eq ? [el('p', {textContent: '现在再试一次，只看算式：'}), el('p', {className: 'eq', textContent: c.eq + ' = ?'})] : []));
+        const pad = $('panel').querySelector('.pad'); pad.before(fb, more);
+        speak('没关系，我们一起看一个例子。'); return false;
+      }
+      fb.textContent = `答案是 ${c.num}。下一题会容易一点。`; explain(c.why); speak(`答案是 ${c.num}。` + c.why); help.remove();
+      goOn.textContent = '我看懂了'; goOn.classList.add('go'); me.stars.add(i); drawPath();   // a star for looking at how it works
       return true;
     }));
   } else {
@@ -645,7 +675,7 @@ function ask(i) {
   nodes.push(fb, more, el('div', {className: 'row'}, goOn));
   panel(true, ...nodes);
   speak(c.type === 'say' ? c.q + c.word : c.q, .75);
-  if (c.type === 'choice' && !c.mute) speak([...box.querySelectorAll('.pick')].map(b => b.dataset.o + '？').join(''), .7, 'zh-CN', true);
+  if (c.type === 'choice' && !c.mute && !c.pictures) speak([...box.querySelectorAll('.pick')].map(b => b.dataset.o + '？').join(''), .7, 'zh-CN', true);
 }
 function leaveQuestion() {   // moved on without answering
   if (run.answer && run.answer.result === 'open') { run.timed(); run.answer.result = 'skipped'; if (run.quest) settle(run.cues[run.asking], run.answer); record(run); }
@@ -688,8 +718,8 @@ function goHome() {
 function goParent() {
   $('addmsg').textContent = '';
   const p = progress();
-  $('now').textContent = `The country quest finds its own level. On this device now: Chinese ${p.zh} of ${TOP}, math ${p.math} of ${TOP}, ${p.again.length} missed questions waiting to come back.`;
-  drawMine(); drawSync(); $('norec').checked = read(NOREC, false); $('level').value = read(LEVEL, 'standard'); show('parent', 'Parents');
+  $('now').textContent = `The country quest starts easy and finds the level itself. On this device now: Chinese ${p.zh} of ${TOP}${p.probe.zh ? ' (still checking)' : ''}, math ${p.math} of ${TOP}${p.probe.math ? ' (still checking)' : ''}, ${p.again.length} missed questions waiting to come back.`;
+  drawMine(); drawSync(); $('norec').checked = read(NOREC, false); $('level').value = read(LEVEL, 'auto'); show('parent', 'Parents');
 }
 function drawMine() {
   $('mine').replaceChildren(...saved().map(v => el('li', {}, v.title,
@@ -706,7 +736,8 @@ $('add').onsubmit = e => {
   e.target.reset(); drawMine();
   $('addmsg').textContent = 'Added. Play it once yourself first, because some videos do not allow playing on other sites.';
 };
-$('level').onchange = e => { keep(LEVEL, e.target.value); const p = progress(); p.zh = p.math = easierLevel() ? 2 : 3; keep(QKEY, p); goParent(); };
+$('level').onchange = e => keep(LEVEL, e.target.value);
+$('recheck').onclick = () => { keep(QKEY, {v: 2, stamps: progress().stamps}); goParent(); };
 $('norec').onchange = e => { keep(NOREC, e.target.checked); drawSync(); };
 $('passform').onsubmit = e => { e.preventDefault(); savePass($('pass').value.trim()); };
 goHome(); send();

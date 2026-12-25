@@ -1,7 +1,8 @@
 /* Country quest: Chinese and math questions that get harder or easier after each answer.
+   It opens with an easy check: each subject starts at level 1 and climbs until the first miss.
    Everything it knows about progress stays in this browser (key: watch-together-quest).
    Country figures: CIA World Factbook data (2024 and 2025 estimates), rounded where the question says so. */
-const QKEY = 'watch-together-quest', TOP = 6, QUEST_LEN = 8;
+const QKEY = 'watch-together-quest', TOP = 6;
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const oneOf = a => a[Math.floor(Math.random() * a.length)];
 
@@ -47,6 +48,7 @@ function ball(k, mood = 'calm') {   // a country as a ball with eyes; mood: calm
 
 /* ---------- Words that can be tapped in any question ---------- */
 const GLOSS = {
+  '朋友':'friends','苹果':'apples','小船':'small boats','饼干':'cookies','吃了':'ate','上午':'morning','下午':'afternoon','飞机':'airplane','汽车':'bus, car','买':'buy','付':'pay',
   '平方公里':'square kilometers','平方米':'square meters','四舍五入':'round to the nearest','百位':'hundreds place','万位':'ten-thousands place','面积':'area','周长':'distance all around','最高的山':'highest mountain','相差':'differ by','时差':'time difference','现在':'now','一共':'in total','还剩':'are left','每人':'each person','每天':'every day','每条船':'each boat','至少':'at least','平均分':'share equally','分数':'fraction','小数':'decimal','等于':'equals','一样大':'the same size','质数':'prime number','门票':'ticket','明信片':'postcard','游客':'visitors','长方形':'rectangle','宽':'width','倍':'times as much','快':'ahead','慢':'behind','公里':'kilometers','找回':'get back as change','短文':'short text','句子':'sentence','意思':'meaning','反义词':'opposite word','比喻句':'a sentence comparing two things','首都':'capital city','危险':'dangerous','顺序':'order','比赛':'game, match','博物馆':'museum','适合':'suitable for','形状':'shape','季节':'season','以前':'in the past','富有':'rich','介绍':'introduce','企鹅':'penguin','不但':'not only','而且':'but also','古老':'very old','沙漠':'desert','虽然':'although','不管':'no matter'
 };
 
@@ -57,40 +59,54 @@ const frac = (n, d, color = '#2457c5') => `<svg viewBox="0 0 240 34" class="art"
 const rect = (w, h, top, side) => `<svg viewBox="0 0 260 130" class="art"><rect x="60" y="30" width="${Math.min(180, 60 + w * 3)}" height="85" fill="#cfe6d0" stroke="#1b2350" stroke-width="2.5"/><g fill="currentColor" font-size="17" font-weight="700"><text x="${60 + Math.min(180, 60 + w * 3) / 2}" y="21" text-anchor="middle">${top}</text><text x="52" y="78" text-anchor="end">${side}</text></g></svg>`;
 const peaks = (a, b) => { const m = Math.max(a.hi[2], b.hi[2]), y = v => 105 - 90 * v / m; return `<svg viewBox="0 0 260 130" class="art">${[[a, 70], [b, 190]].map(([c, x]) => `<path d="M${x - 50} 105L${x} ${y(c.hi[2])}L${x + 50} 105z" fill="#7d93b8"/><text x="${x}" y="124" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">${c.zh} ${c.hi[2]}</text>`).join('')}</svg>`; };
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const dots = (rows, n, color = '#e07a3f', extra = 0) => {   // rows of n dots; extra more in a second color, or crossed out when negative
+  const all = rows * n + Math.max(extra, 0), per = rows > 1 ? n : 10, lines = Math.ceil(all / per);
+  return `<svg viewBox="0 0 ${per * 24 + 4} ${lines * 24 + 4}" class="art dots" style="max-width:${per * 28}px">${Array.from({length: all}, (_, i) => { const x = 14 + i % per * 24, y = 14 + Math.floor(i / per) * 24, off = extra < 0 && i >= all + extra; return `<circle cx="${x}" cy="${y}" r="9" fill="${i >= rows * n ? '#2457c5' : color}" opacity="${off ? .3 : 1}"/>${off ? `<path d="M${x - 8} ${y - 8}l16 16" stroke="#1b2350" stroke-width="3"/>` : ''}`; }).join('')}</svg>`;
+};
 const MATH = {
-  add3:{lv:1, sk:'加法', make(c) { const a = R(125, 480), b = R(118, 460); return {pic:'🏷️', q:`${c.zh}的一家商店，上午卖出 ${a} 张明信片，下午卖出 ${b} 张。一共卖出多少张？`, en:`A shop in ${c.en} sold ${a} postcards in the morning and ${b} in the afternoon. How many in total?`, num:a + b,
+  add20:{lv:1, sk:'20 以内加法', make(c) { const a = R(3, 9), b = R(2, 9); return {pic:'🐧', q:`${c.zh}球有 ${a} 个朋友，又来了 ${b} 个。一共有几个朋友？`, en:`The ${c.en} ball has ${a} friends, and ${b} more come. How many friends in total?`, num:a + b, eq:`${a} + ${b}`, art:dots(1, a, undefined, b),
+    t:['把两种颜色的圆点都数一数。','Count the dots of both colors.'], w:[`${a} + ${b} = ${a + b}`, `${a} + ${b} = ${a + b}`], e:[`先有 ${a} 个，再加 ${b} 个。`, `Start with ${a}, then add ${b}.`]}; }},
+  take20:{lv:1, sk:'20 以内减法', make(c) { const n = R(8, 18), b = R(2, 7); return {pic:'🍎', q:`${c.zh}球有 ${n} 个苹果，吃了 ${b} 个。还剩几个？`, en:`The ${c.en} ball has ${n} apples and eats ${b}. How many are left?`, num:n - b, eq:`${n} − ${b}`, art:dots(1, n, undefined, -b),
+    t:['画了线的是吃掉的。数一数没有画线的。','The crossed-out dots were eaten. Count the others.'], w:[`${n} − ${b} = ${n - b}`, `${n} − ${b} = ${n - b}`], e:[`从 ${n} 个里拿走 ${b} 个。`, `Take ${b} away from ${n}.`]}; }},
+  groups:{lv:1, sk:'几个几', make(c) { const k = R(2, 5), n = oneOf([2, 3, 5]); return {pic:'⛵', q:`${c.zh}有 ${k} 条小船，每条坐 ${n} 个人。一共有几个人？`, en:`There are ${k} small boats in ${c.en}, with ${n} people in each. How many people in total?`, num:k * n, eq:`${k} × ${n}`, art:dots(k, n),
+    t:['一行是一条船。一行一行加起来。','One row is one boat. Add up the rows.'], w:[`${Array(k).fill(n).join(' + ')} = ${k * n}，也就是 ${k} × ${n} = ${k * n}`, `${Array(k).fill(n).join(' + ')} = ${k * n}, the same as ${k} × ${n} = ${k * n}`], e:[`${k} 个 ${n} 是多少？`, `What do ${k} groups of ${n} make?`]}; }},
+  add2:{lv:2, sk:'两位数加法', make(c) { const a = R(14, 55), b = R(12, 40), t = b - b % 10, o = b % 10; return {pic:'🧳', q:`上午有 ${a} 个人去${c.zh}，下午有 ${b} 个人去。一共有多少人？`, en:`${a} people go to ${c.en} in the morning and ${b} in the afternoon. How many people in total?`, num:a + b, eq:`${a} + ${b}`,
+    t:[`先加 ${t}，再加 ${o}。`, `Add ${t} first, then add ${o}.`], w:[`${a} + ${t} = ${a + t}，${a + t} + ${o} = ${a + b}`, `${a} + ${t} = ${a + t}, then ${a + t} + ${o} = ${a + b}`], e:['把上午和下午的人加起来。','Add the morning people and the afternoon people.']}; }},
+  share:{lv:2, sk:'平均分', make(c) { const s = R(2, 5), k = R(3, 6), n = s * k; return {pic:'🍪', q:`${c.zh}球有 ${n} 块饼干，平均分给 ${s} 个朋友。每人几块？`, en:`The ${c.en} ball shares ${n} cookies equally among ${s} friends. How many does each get?`, num:k, eq:`${n} ÷ ${s}`, art:dots(s, k),
+    t:['一行是一个朋友的。数一行有几个。','One row is for one friend. Count one row.'], w:[`${n} ÷ ${s} = ${k}，因为 ${s} × ${k} = ${n}`, `${n} ÷ ${s} = ${k}, because ${s} × ${k} = ${n}`], e:[`把 ${n} 块分成一样多的 ${s} 份。`, `Split ${n} into ${s} equal parts.`]}; }},
+  add3:{lv:2, sk:'加法', make(c) { const a = R(125, 480), b = R(118, 460); return {pic:'🏷️', q:`${c.zh}的一家商店，上午卖出 ${a} 张明信片，下午卖出 ${b} 张。一共卖出多少张？`, en:`A shop in ${c.en} sold ${a} postcards in the morning and ${b} in the afternoon. How many in total?`, num:a + b, eq:`${a} + ${b}`,
     t:['“一共”就是把两个数加起来。','“In total” means add the two numbers.'], w:[`${a} + ${b} = ${a + b}`, `${a} + ${b} = ${a + b}`], e:[`先卖 ${a} 张，又卖 ${b} 张。加起来是多少？`, `First ${a}, then ${b} more. What do they add up to?`]}; }},
-  mul1:{lv:1, sk:'乘法', make(c) { const a = R(6, 9), b = R(4, 9); return {pic:'🚙', q:`在${c.zh}，每条船坐 ${a} 个人，${b} 条船可以坐多少人？`, en:`In ${c.en}, each boat seats ${a} people. How many can ${b} boats seat?`, num:a * b,
+  mul1:{lv:2, sk:'乘法口诀', make(c) { const a = R(3, 9), b = R(2, 6); return {pic:'🚙', q:`在${c.zh}，每条船坐 ${a} 个人，${b} 条船可以坐多少人？`, en:`In ${c.en}, each boat seats ${a} people. How many can ${b} boats seat?`, num:a * b, eq:`${a} × ${b}`,
     t:[`想一想，${b} 个 ${a} 是多少。`, `Think: ${b} groups of ${a}.`], w:[`${a} × ${b} = ${a * b}`, `${a} × ${b} = ${a * b}`], e:[`一条船 ${a} 个人，有 ${b} 条船。`, `One boat holds ${a}, and there are ${b} boats.`]}; }},
-  mul2:{lv:2, sk:'乘法', make(c) { const a = R(13, 49), b = R(3, 8); return {pic:'🎫', q:`去${c.zh}的博物馆，一张门票 ${a} 元，${b} 张门票一共多少元？`, en:`One museum ticket in ${c.en} costs ${a} yuan. How much do ${b} tickets cost in total?`, num:a * b,
+  mul2:{lv:3, sk:'乘法', make(c) { const a = R(13, 49), b = R(3, 8); return {pic:'🎫', q:`去${c.zh}的博物馆，一张门票 ${a} 元，${b} 张门票一共多少元？`, en:`One museum ticket in ${c.en} costs ${a} yuan. How much do ${b} tickets cost in total?`, num:a * b, eq:`${a} × ${b}`,
     t:[`把 ${a} 分成 ${a - a % 10} 和 ${a % 10}，分别乘 ${b}。`, `Split ${a} into ${a - a % 10} and ${a % 10}, and multiply each by ${b}.`], w:[`${a - a % 10} × ${b} = ${(a - a % 10) * b}，${a % 10} × ${b} = ${a % 10 * b}，加起来是 ${a * b}。`, `${a - a % 10} × ${b} = ${(a - a % 10) * b} and ${a % 10} × ${b} = ${a % 10 * b}. Together that is ${a * b}.`], e:[`每张 ${a} 元，买 ${b} 张，要付多少？`, `Each is ${a} yuan and you buy ${b}. How much do you pay?`]}; }},
-  sub3:{lv:2, sk:'减法', make(c) { const a = R(500, 940), b = R(130, 480); return {pic:'🚆', q:`从机场到${c.cap[0]}旁边的小城有 ${a} 公里，已经走了 ${b} 公里，还剩多少公里？`, en:`It is ${a} kilometers from the airport to a small town near ${c.cap[1]}. We have gone ${b}. How many are left?`, num:a - b,
+  sub3:{lv:3, sk:'减法', make(c) { const a = R(500, 940), b = R(130, 480); return {pic:'🚆', q:`从机场到${c.cap[0]}旁边的小城有 ${a} 公里，已经走了 ${b} 公里，还剩多少公里？`, en:`It is ${a} kilometers from the airport to a small town near ${c.cap[1]}. We have gone ${b}. How many are left?`, num:a - b, eq:`${a} − ${b}`,
     t:['“还剩”要用减法。','“Left” means subtract.'], w:[`${a} − ${b} = ${a - b}`, `${a} − ${b} = ${a - b}`], e:[`一共 ${a}，走掉 ${b}。`, `${a} altogether, take away ${b}.`]}; }},
-  zone:{lv:2, sk:'时差', make(c) { const L = Object.values(LANDS).filter(x => x.utc !== undefined); let a, b; do { a = oneOf(L); b = oneOf(L); } while (a.utc >= b.utc); const d = b.utc - a.utc, h = R(6, 23 - d); return {pic:'🕐', q:`${b.zh}的时间比${a.zh}快 ${d} 个小时。${a.zh}现在是 ${h} 点，${b.zh}现在是几点？（用 24 小时）`, en:`${b.en} is ${d} hours ahead of ${a.en}. It is ${h}:00 in ${a.en}. What time is it in ${b.en}, on a 24-hour clock?`, num:h + d,
+  zone:{lv:3, sk:'时差', make(c) { const L = Object.values(LANDS).filter(x => x.utc !== undefined); let a, b; do { a = oneOf(L); b = oneOf(L); } while (a.utc >= b.utc); const d = b.utc - a.utc, h = R(6, 23 - d); return {pic:'🕐', q:`${b.zh}的时间比${a.zh}快 ${d} 个小时。${a.zh}现在是 ${h} 点，${b.zh}现在是几点？（用 24 小时）`, en:`${b.en} is ${d} hours ahead of ${a.en}. It is ${h}:00 in ${a.en}. What time is it in ${b.en}, on a 24-hour clock?`, num:h + d, eq:`${h} + ${d}`,
     t:['“快”就是时间更晚，要加。','“Ahead” means later, so add.'], w:[`${h} + ${d} = ${h + d}，所以是 ${h + d} 点。`, `${h} + ${d} = ${h + d}, so it is ${h + d}:00.`], e:[`从 ${h} 点往后数 ${d} 个小时。`, `Count ${d} hours on from ${h}:00.`]}; }},
-  peak:{lv:3, sk:'大数减法', make(c) { let b; do b = two(); while (b === c); const [x, y] = c.hi[2] > b.hi[2] ? [c, b] : [b, c], d = x.hi[2] - y.hi[2]; return {pic:'⛰️', q:`${x.zh}最高的山高 ${x.hi[2]} 米，${y.zh}最高的山高 ${y.hi[2]} 米。两座山相差多少米？`, en:`The highest mountain in ${x.en} is ${x.hi[2]} meters, and in ${y.en} ${y.hi[2]} meters. How many meters do they differ by?`, num:d, art:peaks(x, y),
+  peak:{lv:4, sk:'大数减法', make(c) { let b; do b = two(); while (b === c); const [x, y] = c.hi[2] > b.hi[2] ? [c, b] : [b, c], d = x.hi[2] - y.hi[2]; return {pic:'⛰️', q:`${x.zh}最高的山高 ${x.hi[2]} 米，${y.zh}最高的山高 ${y.hi[2]} 米。两座山相差多少米？`, en:`The highest mountain in ${x.en} is ${x.hi[2]} meters, and in ${y.en} ${y.hi[2]} meters. How many meters do they differ by?`, num:d, eq:`${x.hi[2]} − ${y.hi[2]}`, art:peaks(x, y),
     t:['大的数减小的数，个位对齐个位。','Take the smaller from the larger. Line up the ones.'], w:[`${x.hi[2]} − ${y.hi[2]} = ${d}`, `${x.hi[2]} − ${y.hi[2]} = ${d}`], e:['高的山比矮的山高多少？','How much higher is the high one than the low one?']}; }},
-  times:{lv:3, sk:'倍数', make(c) { const a = R(24, 85), k = R(3, 6); return {pic:'🚡', q:`在${c.zh}，坐汽车要 ${a} 元，坐飞机的钱是坐汽车的 ${k} 倍。坐飞机要多少元？`, en:`In ${c.en}, the bus costs ${a} yuan. The plane costs ${k} times as much. How much is the plane?`, num:a * k,
+  times:{lv:4, sk:'倍数', make(c) { const a = R(24, 85), k = R(3, 6); return {pic:'🚡', q:`在${c.zh}，坐汽车要 ${a} 元，坐飞机的钱是坐汽车的 ${k} 倍。坐飞机要多少元？`, en:`In ${c.en}, the bus costs ${a} yuan. The plane costs ${k} times as much. How much is the plane?`, num:a * k, eq:`${a} × ${k}`,
     t:[`${k} 倍就是 ${k} 个 ${a}。`, `${k} times as much means ${k} lots of ${a}.`], w:[`${a} × ${k} = ${a * k}`, `${a} × ${k} = ${a * k}`], e:[`飞机票等于 ${k} 张汽车票的钱。`, `One plane ticket costs the same as ${k} bus tickets.`]}; }},
-  area:{lv:3, sk:'面积', make(c) { const w = R(12, 38), h = R(4, 9); return {pic:'🌾', q:`${c.zh}有一块长方形的田，长 ${w} 米，宽 ${h} 米。面积是多少平方米？`, en:`A rectangle-shaped field in ${c.en} is ${w} meters long and ${h} meters wide. What is its area in square meters?`, num:w * h, art:rect(w, h, w + ' 米', h + ' 米'),
+  area:{lv:3, sk:'面积', make(c) { const w = R(12, 38), h = R(4, 9); return {pic:'🌾', q:`${c.zh}有一块长方形的田，长 ${w} 米，宽 ${h} 米。面积是多少平方米？`, en:`A rectangle-shaped field in ${c.en} is ${w} meters long and ${h} meters wide. What is its area in square meters?`, num:w * h, eq:`${w} × ${h}`, art:rect(w, h, w + ' 米', h + ' 米'),
     t:['面积 = 长 × 宽。','Area = length × width.'], w:[`${w} × ${h} = ${w * h} 平方米`, `${w} × ${h} = ${w * h} square meters`], e:['田里面一共有多大？长乘宽。','How much space is inside? Multiply length by width.']}; }},
-  equal:{lv:3, sk:'分数', make() { const [n, d] = oneOf([[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5]]), k = R(2, 3); return {pic:'🍕', q:`哪个分数和 ${n}/${d} 一样大？`, en:`Which fraction is the same size as ${n}/${d}?`, o:[[`${n * k}/${d * k}`],[`${n + k}/${d + k}`],[`${n}/${d * k}`]], aid:frac(n, d) + frac(n * k, d * k, '#2f8f5b'),
+  equal:{lv:4, sk:'分数', make() { const [n, d] = oneOf([[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5]]), k = R(2, 3); return {pic:'🍕', q:`哪个分数和 ${n}/${d} 一样大？`, en:`Which fraction is the same size as ${n}/${d}?`, o:[[`${n * k}/${d * k}`],[`${n + k}/${d + k}`],[`${n}/${d * k}`]], aid:frac(n, d) + frac(n * k, d * k, '#2f8f5b'),
     t:['上面和下面要乘同一个数。','Multiply the top and the bottom by the same number.'], w:[`${n} × ${k} = ${n * k}，${d} × ${k} = ${d * k}，所以 ${n}/${d} = ${n * k}/${d * k}。`, `${n} × ${k} = ${n * k} and ${d} × ${k} = ${d * k}, so ${n}/${d} = ${n * k}/${d * k}.`], e:['看图，哪两条涂了颜色的部分一样长？','Look at the bars. Which colored parts are the same length?']}; }},
-  mul22:{lv:4, sk:'两位数乘法', make(c) { const a = R(13, 48), b = R(12, 36), t = b - b % 10, o = b % 10; return {pic:'🚌', q:`${b} 辆大车去${c.cap[0]}，每辆车坐 ${a} 个人。一共有多少人？`, en:`${b} coaches go to ${c.cap[1]}, with ${a} people in each. How many people in total?`, num:a * b,
+  mul22:{lv:5, sk:'两位数乘法', make(c) { const a = R(13, 48), b = R(12, 36), t = b - b % 10, o = b % 10; return {pic:'🚌', q:`${b} 辆大车去${c.cap[0]}，每辆车坐 ${a} 个人。一共有多少人？`, en:`${b} coaches go to ${c.cap[1]}, with ${a} people in each. How many people in total?`, num:a * b, eq:`${a} × ${b}`,
     t:[o ? `先算 ${a} × ${t}，再算 ${a} × ${o}，最后加起来。` : `先算 ${a} × ${t / 10}，再乘 10。`, o ? `Work out ${a} × ${t}, then ${a} × ${o}, and add.` : `Work out ${a} × ${t / 10}, then multiply by 10.`], w:[o ? `${a} × ${t} = ${a * t}，${a} × ${o} = ${a * o}，加起来是 ${a * b}。` : `${a} × ${b} = ${a * b}`, o ? `${a} × ${t} = ${a * t} and ${a} × ${o} = ${a * o}. Together that is ${a * b}.` : `${a} × ${b} = ${a * b}`], e:[`有 ${b} 个 ${a}。用乘法。`, `There are ${b} lots of ${a}. Multiply.`]}; }},
   boats:{lv:4, sk:'除法和余数', make(c) { const s = R(4, 8), k = R(9, 24), r = R(1, s - 1), n = s * k + r; return {pic:'🛶', q:`${n} 个游客在${c.zh}坐船，每条船最多坐 ${s} 个人。至少要几条船？`, en:`${n} visitors in ${c.en} are taking boats. Each boat holds at most ${s}. What is the smallest number of boats?`, num:k + 1,
     t:['除一除。剩下的人也要坐船！','Divide. The people left over need a boat too!'], w:[`${n} ÷ ${s} = ${k}，还剩 ${r} 个人，再加一条船，所以是 ${k + 1} 条。`, `${n} ÷ ${s} = ${k} with ${r} people left over, so one more boat makes ${k + 1}.`], e:[`每 ${s} 个人坐一条船，不能留下一个人。`, `Every ${s} people share a boat, and nobody stays behind.`]}; }},
-  round:{lv:4, sk:'大数和四舍五入', make(c) { const x = c.area > 1e6 ? two('ar') : c, n = Math.round(x.area / 1e4), k = Math.floor(x.area / 1000) % 10; return {pic:'🗺️', q:`${x.zh}的面积是 ${x.area} 平方公里。四舍五入到万位，大约是多少平方公里？`, en:`${x.en} has an area of ${x.area} square kilometers. Round it to the nearest ten thousand. About how many square kilometers is it?`, num:n * 1e4,
+  round:{lv:5, sk:'大数和四舍五入', make(c) { const x = c.area > 1e6 ? two('ar') : c, n = Math.round(x.area / 1e4), k = Math.floor(x.area / 1000) % 10; return {pic:'🗺️', q:`${x.zh}的面积是 ${x.area} 平方公里。四舍五入到万位，大约是多少平方公里？`, en:`${x.en} has an area of ${x.area} square kilometers. Round it to the nearest ten thousand. About how many square kilometers is it?`, num:n * 1e4,
     t:[`看千位上的数，是 ${k}。五或更大就进一。`, `Look at the thousands digit, ${k}. Five or more rounds up.`], w:[`千位是 ${k}，${k >= 5 ? '进一' : '不进'}，所以大约是 ${n * 1e4}。`, `The thousands digit is ${k}, so round ${k >= 5 ? 'up' : 'down'}: about ${n * 1e4}.`], e:['找离它最近的整万数，像 10000、20000、30000。','Find the nearest count of ten thousands, such as 10000, 20000 or 30000.']}; }},
-  cmp:{lv:4, sk:'比较分数', make() { let a, b, c, d; do { b = oneOf([3,4,5,6,8]); d = oneOf([3,4,5,6,8]); a = R(1, b - 1); c = R(1, d - 1); } while (b === d || a * d === b * c || Math.abs(a / b - c / d) > .3); const big = a * d > b * c; return {pic:'🥧', q:`${a}/${b} 和 ${c}/${d}，哪个大？`, en:`Which is bigger, ${a}/${b} or ${c}/${d}?`, o:[big ? [`${a}/${b}`] : [`${c}/${d}`], big ? [`${c}/${d}`] : [`${a}/${b}`], ['一样大','the same size']], aid:frac(a, b) + frac(c, d, '#2f8f5b'),
+  cmp:{lv:5, sk:'比较分数', make() { let a, b, c, d; do { b = oneOf([3,4,5,6,8]); d = oneOf([3,4,5,6,8]); a = R(1, b - 1); c = R(1, d - 1); } while (b === d || a * d === b * c || Math.abs(a / b - c / d) > .3); const big = a * d > b * c; return {pic:'🥧', q:`${a}/${b} 和 ${c}/${d}，哪个大？`, en:`Which is bigger, ${a}/${b} or ${c}/${d}?`, o:[big ? [`${a}/${b}`] : [`${c}/${d}`], big ? [`${c}/${d}`] : [`${a}/${b}`], ['一样大','the same size']], aid:frac(a, b) + frac(c, d, '#2f8f5b'),
     t:[`把下面的数都变成 ${b * d}，再比上面的数。`, `Make both bottoms ${b * d}, then compare the tops.`], w:[`${a}/${b} = ${a * d}/${b * d}，${c}/${d} = ${c * b}/${b * d}，所以 ${big ? `${a}/${b}` : `${c}/${d}`} 大。`, `${a}/${b} = ${a * d}/${b * d} and ${c}/${d} = ${c * b}/${b * d}, so ${big ? `${a}/${b}` : `${c}/${d}`} is bigger.`], e:['看图，哪一条涂了颜色的部分更长？','Look at the bars. Which colored part is longer?']}; }},
-  unit:{lv:4, sk:'单位换算', make(c) { const a = R(3, 28), b = R(2, 95) * 10; return {pic:'🥾', q:`在${c.zh}爬山，走了 ${a} 公里 ${b} 米。一共是多少米？`, en:`On a hike in ${c.en} we walked ${a} kilometers and ${b} meters. How many meters is that in total?`, num:a * 1000 + b,
+  unit:{lv:4, sk:'单位换算', make(c) { const a = R(3, 28), b = R(2, 95) * 10; return {pic:'🥾', q:`在${c.zh}爬山，走了 ${a} 公里 ${b} 米。一共是多少米？`, en:`On a hike in ${c.en} we walked ${a} kilometers and ${b} meters. How many meters is that in total?`, num:a * 1000 + b, eq:`${a} × 1000 + ${b}`,
     t:['1 公里 = 1000 米。','1 kilometer = 1000 meters.'], w:[`${a} × 1000 = ${a * 1000}，再加 ${b}，是 ${a * 1000 + b} 米。`, `${a} × 1000 = ${a * 1000}, plus ${b} makes ${a * 1000 + b} meters.`], e:['先把公里变成米，再加上后面的米。','Turn the kilometers into meters, then add the extra meters.']}; }},
-  trip:{lv:5, sk:'两步应用题', make(c) { const d = R(4, 9), a = R(36, 95), left = R(45, 380), all = a * d + left; return {pic:'🐪', q:`在${c.zh}旅行，全程 ${all} 公里。每天走 ${a} 公里，走了 ${d} 天，还剩多少公里？`, en:`A trip across ${c.en} is ${all} kilometers. We travel ${a} kilometers every day. How many are left after ${d} days?`, num:left,
+  trip:{lv:5, sk:'两步应用题', make(c) { const d = R(4, 9), a = R(36, 95), left = R(45, 380), all = a * d + left; return {pic:'🐪', q:`在${c.zh}旅行，全程 ${all} 公里。每天走 ${a} 公里，走了 ${d} 天，还剩多少公里？`, en:`A trip across ${c.en} is ${all} kilometers. We travel ${a} kilometers every day. How many are left after ${d} days?`, num:left, eq:`${all} − ${a} × ${d}`,
     t:['第一步：走了多少？第二步：还剩多少？','Step 1: how far have we gone? Step 2: how far is left?'], w:[`${a} × ${d} = ${a * d}，${all} − ${a * d} = ${left}`, `${a} × ${d} = ${a * d}, then ${all} − ${a * d} = ${left}`], e:['先乘，再减。','Multiply first, then subtract.']}; }},
   back:{lv:5, sk:'时差', make() { const L = Object.values(LANDS).filter(x => x.utc !== undefined); let a, b; do { a = oneOf(L); b = oneOf(L); } while (b.utc - a.utc < 3); const d = b.utc - a.utc, h = R(1, d - 1), n = h - d + 24; return {pic:'🌏', q:`${a.zh}的时间比${b.zh}慢 ${d} 个小时。${b.zh}现在是早上 ${h} 点，${a.zh}现在是昨天的几点？（用 24 小时）`, en:`${a.en} is ${d} hours behind ${b.en}. It is ${h}:00 in the morning in ${b.en}. What time is it in ${a.en}, still yesterday, on a 24-hour clock?`, num:n,
     t:[`先退 ${h} 个小时到半夜 0 点，再接着退。`, `Go back ${h} to midnight first, then keep going back.`], w:[`退 ${h} 个小时到 0 点，还要退 ${d - h} 个小时：24 − ${d - h} = ${n}。`, `Go back ${h} to midnight, then ${d - h} more: 24 − ${d - h} = ${n}.`], e:[`从早上 ${h} 点往前数 ${d} 个小时。`, `Count ${d} hours back from ${h}:00 in the morning.`]}; }},
-  side:{lv:5, sk:'面积', make(c) { const h = R(6, 9), w = R(14, 65), a = w * h; return {pic:'🏖️', q:`${c.zh}有一个长方形的公园，面积是 ${a} 平方米，宽 ${h} 米。长是多少米？`, en:`A rectangle-shaped park in ${c.en} has an area of ${a} square meters and a width of ${h} meters. How long is it?`, num:w, art:rect(w, h, '?', h + ' 米'),
+  side:{lv:5, sk:'面积', make(c) { const h = R(6, 9), w = R(14, 65), a = w * h; return {pic:'🏖️', q:`${c.zh}有一个长方形的公园，面积是 ${a} 平方米，宽 ${h} 米。长是多少米？`, en:`A rectangle-shaped park in ${c.en} has an area of ${a} square meters and a width of ${h} meters. How long is it?`, num:w, eq:`${a} ÷ ${h}`, art:rect(w, h, '?', h + ' 米'),
     t:['长 × 宽 = 面积，所以长 = 面积 ÷ 宽。','Length × width = area, so length = area ÷ width.'], w:[`${a} ÷ ${h} = ${w} 米`, `${a} ÷ ${h} = ${w} meters`], e:[`什么数乘 ${h} 等于 ${a}？`, `What number times ${h} equals ${a}?`]}; }},
   deci:{lv:5, sk:'小数', make() { const n = R(2, 8), x = R(1, 8); const a = `${n}.${x + 1}`, b = `${n}.${x}${R(5, 9)}`, c = `${n}.0${R(5, 9)}`; return {pic:'📏', q:`哪个小数最大：${[a, b, c].sort(() => Math.random() - .5).join('、')}？`, en:`Which of these decimals is the largest?`, o:[[a],[b],[c]],
     t:['先比小数点后面第一位，不是看谁的数字多。','Compare the first digit after the point. More digits does not mean bigger.'], w:[`${a} 就是 ${a}0，比 ${b} 大。`, `${a} is the same as ${a}0, which is more than ${b}.`], e:['想成钱：哪个钱最多？','Think of it as money. Which is the most?']}; }},
@@ -98,9 +114,9 @@ const MATH = {
     t:['下面的数一样，只加上面的数。','The bottoms match, so add only the tops.'], w:[`${a} + ${b} = ${a + b}，下面还是 ${d}，所以是 ${a + b}/${d}。`, `${a} + ${b} = ${a + b} and the bottom stays ${d}, so it is ${a + b}/${d}.`], e:['看图，把两条涂了颜色的格子加起来。','Look at the bars and count the colored boxes together.']}; }},
   wall:{lv:6, sk:'面积和周长', make(c) { const w = R(16, 45), h = R(8, 15), p = 2 * (w + h); return {pic:'🏰', q:`${c.zh}有一个长方形的花园，周长是 ${p} 米，长 ${w} 米。面积是多少平方米？`, en:`A rectangle-shaped garden in ${c.en} is ${p} meters all the way around and ${w} meters long. What is its area in square meters?`, num:w * h, art:rect(w, h, w + ' 米', '?'),
     t:['先用周长找到宽：周长的一半，减去长。','Find the width first: half the distance around, minus the length.'], w:[`${p} ÷ 2 = ${p / 2}，${p / 2} − ${w} = ${h}，${w} × ${h} = ${w * h}`, `${p} ÷ 2 = ${p / 2}, ${p / 2} − ${w} = ${h}, ${w} × ${h} = ${w * h}`], e:['先找宽，再用长乘宽。','Find the width, then multiply length by width.']}; }},
-  part:{lv:6, sk:'分数乘整数', make(c) { const [n, d] = oneOf([[2,3],[3,4],[2,5],[3,5],[5,6],[3,8]]), u = R(12, 45), all = u * d; return {pic:'🧳', q:`${all} 个游客去${c.zh}，其中 ${n}/${d} 坐飞机。坐飞机的有多少人？`, en:`${all} visitors go to ${c.en}, and ${n}/${d} of them fly. How many fly?`, num:u * n, aid:frac(n, d),
+  part:{lv:6, sk:'分数乘整数', make(c) { const [n, d] = oneOf([[2,3],[3,4],[2,5],[3,5],[5,6],[3,8]]), u = R(12, 45), all = u * d; return {pic:'🧳', q:`${all} 个游客去${c.zh}，其中 ${n}/${d} 坐飞机。坐飞机的有多少人？`, en:`${all} visitors go to ${c.en}, and ${n}/${d} of them fly. How many fly?`, num:u * n, eq:`${all} ÷ ${d} × ${n}`, aid:frac(n, d),
     t:[`先平均分成 ${d} 份，再拿 ${n} 份。`, `Share equally into ${d} parts, then take ${n}.`], w:[`${all} ÷ ${d} = ${u}，${u} × ${n} = ${u * n}`, `${all} ÷ ${d} = ${u}, then ${u} × ${n} = ${u * n}`], e:[`把 ${all} 分成 ${d} 份，一份是多少？${n} 份呢？`, `Split ${all} into ${d} parts. How much is one part? And ${n} parts?`]}; }},
-  shop:{lv:6, sk:'多步应用题', make(c) { const a = R(12, 28), n = R(3, 6), b = R(35, 78), pay = Math.ceil((a * n + b + 5) / 50) * 50; return {pic:'🛍️', q:`在${c.zh}的商店，一张地图 ${a} 元，一个背包 ${b} 元。买 ${n} 张地图和一个背包，付 ${pay} 元，找回多少元？`, en:`In a shop in ${c.en} a map costs ${a} yuan and a backpack ${b}. You buy ${n} maps and one backpack and pay ${pay}. How much do you get back?`, num:pay - a * n - b,
+  shop:{lv:6, sk:'多步应用题', make(c) { const a = R(12, 28), n = R(3, 6), b = R(35, 78), pay = Math.ceil((a * n + b + 5) / 50) * 50; return {pic:'🛍️', q:`在${c.zh}的商店，一张地图 ${a} 元，一个背包 ${b} 元。买 ${n} 张地图和一个背包，付 ${pay} 元，找回多少元？`, en:`In a shop in ${c.en} a map costs ${a} yuan and a backpack ${b}. You buy ${n} maps and one backpack and pay ${pay}. How much do you get back?`, num:pay - a * n - b, eq:`${pay} − ${a} × ${n} − ${b}`,
     t:['先算地图，再加背包，最后用付的钱减。','Maps first, then add the backpack, then take it from what you paid.'], w:[`${a} × ${n} = ${a * n}，${a * n} + ${b} = ${a * n + b}，${pay} − ${a * n + b} = ${pay - a * n - b}`, `${a} × ${n} = ${a * n}, ${a * n} + ${b} = ${a * n + b}, ${pay} − ${a * n + b} = ${pay - a * n - b}`], e:['一共要多少钱？付的钱多了多少？','What is the total? How much extra did you pay?']}; }},
   prime:{lv:6, sk:'质数', make() { const p = oneOf([29,31,37,41,43,47,53,59,61,67]); const bad = [[39,3],[51,3],[57,3],[49,7],[77,7],[63,3],[55,5],[69,3]].sort(() => Math.random() - .5).slice(0, 2); return {pic:'🔢', q:'哪个数是质数？', en:'Which of these is a prime number?', o:[[String(p)], ...bad.map(b => [String(b[0])])],
     t:['质数只能被 1 和它自己整除。试一试除以 3、5、7。','A prime can only be divided by 1 and itself. Try dividing by 3, 5 and 7.'], w:[`${bad[0][0]} = ${bad[0][1]} × ${bad[0][0] / bad[0][1]}，${bad[1][0]} = ${bad[1][1]} × ${bad[1][0] / bad[1][1]}，只有 ${p} 分不开。`, `${bad[0][0]} = ${bad[0][1]} × ${bad[0][0] / bad[0][1]} and ${bad[1][0]} = ${bad[1][1]} × ${bad[1][0] / bad[1][1]}. Only ${p} cannot be split.`], e:['哪个数不能分成几个一样多的组？','Which number cannot be split into equal groups?']}; }}
@@ -122,16 +138,15 @@ function pinyin(text) {
 /* ---------- Progress and picking the next question ---------- */
 const today = () => new Date().toLocaleDateString('en-CA');
 function progress() {
-  const p = read(QKEY, null) || {};
-  const start = easierLevel() ? 2 : 3;
-  return {zh: start, math: start, run: {zh: 0, math: 0}, seen: {}, again: [], stamps: {}, last: [], ...p};
+  const p = read(QKEY, null) || {}, fresh = {v: 2, zh: 1, math: 1, probe: {zh: true, math: true}, run: {zh: 0, math: 0}, miss: {zh: 0, math: 0}, seen: {}, again: [], stamps: {}, last: [], knows: {}};
+  return p.v === 2 ? {...fresh, ...p} : {...fresh, stamps: p.stamps || {}};
 }
 const clamp = n => Math.min(Math.max(n, 1), TOP);
 function fill(c) {   // turn a bank item or a math maker into a question the page can ask
   for (const p of [c.t, c.w, c.e, c.p, ...(c.o || [])]) if (p && p[1]) EN[p[0]] = p[1];
   const words = {...(c.words || {})};
   for (const w in GLOSS) if (c.q.includes(w) && !Object.keys(words).some(k => k.includes(w))) words[w] = pinyin(w) + ' · ' + GLOSS[w];
-  return {type: c.num === undefined ? 'choice' : 'num', test: c.sub === 'zh', mute: !!c.m, pic: c.pic, q: c.q, en: c.en, py: pinyin(c.q), words, easy: c.e[0], tip: c.t[0], why: c.w[0], options: c.o && c.o.map(o => o[0]), num: c.num, passage: c.p, art: c.art, aid: c.aid, sub: c.sub, sk: c.sk, lv: c.lv, key: c.key, isReview: !!c.isReview};
+  return {type: c.num === undefined ? 'choice' : 'num', test: c.sub === 'zh', mute: !!c.m, pic: c.pic, q: c.q, en: c.en, py: pinyin(c.q), words, easy: c.e[0], tip: c.t[0], why: c.w[0], options: c.o && c.o.map(o => o[0]), num: c.num, eq: c.eq, pictures: !!c.pictures, passage: c.p, art: c.art, aid: c.aid, sub: c.sub, sk: c.sk, lv: c.lv, key: c.key, isReview: !!c.isReview};
 }
 function build(key, land) {
   const [sub, id] = key.split(':');
@@ -141,40 +156,44 @@ function build(key, land) {
 }
 function nextQuestion(sub, land, avoid = []) {   // an old miss first, then something new at the current level
   const p = progress(), fits = k => !avoid.includes(k) && (sub === 'math' || !(BANK.find(b => b.id === k.split(':')[1]) || {}).c || k.includes(':' + land));
-  const due = p.again.find(r => r.key.startsWith(sub + ':') && r.day !== today() && fits(r.key) && build(r.key, land));
+  const due = !p.probe[sub] && p.again.find(r => { const q = r.key.startsWith(sub + ':') && r.day !== today() && fits(r.key) && build(r.key, land); return q && q.lv <= p[sub] + 1; });   // it waits until it is within reach
   if (due) return fill({...build(due.key, land), isReview: true});
   const all = sub === 'math' ? Object.keys(MATH).map(k => ({key: 'math:' + k, lv: MATH[k].lv})) : BANK.map(b => ({key: 'zh:' + b.id, lv: b.lv, c: b.c}));
-  const score = x => Math.abs(x.lv - p[sub]) * 10 + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c ? 4 : 0) + Math.random() * 4;
+  const score = x => (x.lv > p[sub] ? 14 : 10) * Math.abs(x.lv - p[sub]) + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c ? 4 : 0) + Math.random() * 4 + (run && !run.quest && !p.knows[sub + (sub === 'math' ? MATH[x.key.slice(5)].sk : BANK.find(b => 'zh:' + b.id === x.key).sk)] ? 9 : 0);   // videos prefer what was already shown
   const pool = all.filter(x => fits(x.key));
+  // while checking the level, ask exactly at that level
   const best = (pool.length ? pool : all.filter(x => sub === 'math' || !x.c)).map(x => [score(x), x.key]).sort((a, b) => a[0] - b[0])[0][1];
   return fill(build(best, land));
 }
 function settle(c, a) {   // called once, when a question is over: move the level and remember misses
   if (!c.sub || a.settled) return;
   a.settled = true;
-  const p = progress(), clean = a.result === 'right' && a.tries === 1, alone = clean && a.help < (c.sub === 'zh' ? 1 : 3);
+  const p = progress(), clean = a.result === 'right' && a.tries === 1, alone = clean && !a.auto && a.help < (c.sub === 'zh' ? 1 : 3);
   p.seen[c.key] = (p.seen[c.key] || 0) + 1;
   p.last = [c.key, ...p.last.filter(k => k !== c.key)].slice(0, 6);
   const old = p.again.find(r => r.key === c.key);
   if (!clean) {
-    p[c.sub] = clamp(p[c.sub] - 1); p.run[c.sub] = 0;
+    p.miss[c.sub]++; delete p.knows[c.sub + c.sk];   // show how again next time
+    p[c.sub] = clamp(p[c.sub] - (p.miss[c.sub] > 1 ? 2 : 1)); p.run[c.sub] = 0; p.probe[c.sub] = false;   // a second miss in a row drops two levels
     if (old) old.day = today(); else p.again.push({key: c.key, day: today()});
     p.again = p.again.slice(-40);
   } else {
     if (old && old.day !== today()) p.again = p.again.filter(r => r !== old);   // right again on a later day: learned
-    if (alone && ++p.run[c.sub] >= 2) { p[c.sub] = clamp(p[c.sub] + 1); p.run[c.sub] = 0; }
+    p.miss[c.sub] = 0; if (alone) p.knows[c.sub + c.sk] = 1;
+    if (alone && (++p.run[c.sub] >= 2 || p.probe[c.sub])) { if (p[c.sub] === TOP) p.probe[c.sub] = false; p[c.sub] = clamp(p[c.sub] + 1); p.run[c.sub] = 0; }
   }
   keep(QKEY, p);
-  if (run && run.quest) questSettled(clean, c);
+  if (run && run.quest) questSettled(clean);
 }
 
 /* ---------- The quest screen ---------- */
-const PLAN = ['zh', 'math', 'zh', 'math', 'zh', 'math', 'talk', 'math'];
+const PLAN = ['zh', 'math', 'zh', 'math'];   // each new kind of question adds a demonstration, and in math one done together
 function openQuest(k) {
   closeVideo();
   const L = LANDS[k];
-  const me = run = {quest: k, video: {id: 'quest-' + k, title: '环球任务：' + L.zh}, cues: PLAN.map(() => ({at: 0})), plan: [...PLAN], done: new Set(), stars: new Set(), asking: -1, i: -1, streak: 0, best: 0, again: [], extra: 0, keys: [], watched: 0, timer: 0,
+  const me = run = {quest: k, video: {id: 'quest-' + k, title: '环球任务：' + L.zh}, cues: [], plan: PLAN.concat(progress().probe.zh ? [] : 'talk'), done: new Set(), stars: new Set(), asking: -1, i: -1, streak: 0, best: 0, keys: [], watched: 0, timer: 0,
     player: {pauseVideo() {}, playVideo: () => questNext(), getDuration: () => 0, destroy() {}}, record: null};
+  me.cues = me.plan.map(() => ({at: 0}));
   me.record = newRecord(me.video);
   me.touched = Date.now();
   me.timer = setInterval(() => { if (!document.hidden && Date.now() - me.touched < 120000) me.watched++; }, 1000);
@@ -182,7 +201,7 @@ function openQuest(k) {
   drawPath(); drawCard('calm');
   EN[L.zh] = L.en;
   panel(false, el('h2', {textContent: `欢迎来到${L.zh}！`}), el('p', {className: 'mut', textContent: `${pinyin(L.zh)} · ${L.en}`}), el('div', {className: 'pair'}, ...replay(L.zh, L.en)),
-    el('p', {style: 'margin-top:14px', textContent: '语文题和数学题轮流来。答对变难，答错会再见面。'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '出发！', onclick: questNext})));
+    el('p', {style: 'margin-top:14px', textContent: '我先做给你看，然后你来试一试。'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '出发！', onclick: questNext})));
   speak(`欢迎来到${L.zh}！`);
 }
 function drawCard(mood) {
@@ -191,7 +210,7 @@ function drawCard(mood) {
   const box = el('div', {className: 'post'});
   box.append(el('div', {className: 'face', innerHTML: ball(me.quest, mood)}), el('h2', {textContent: `${L.zh} ${L.en}`}),
     el('p', {className: 'streak', textContent: me.streak > 1 ? `🔥 连对 ${me.streak} 题` : ' '}),
-    el('ul', {}, ...facts.map(([a, b], i) => el('li', {className: n > i * 2 ? '' : 'shut'}, el('small', {textContent: a}), n > i * 2 ? b : '🔒 答对题就打开'))));
+    el('ul', {}, ...facts.map(([a, b], i) => el('li', {className: n > i ? '' : 'shut'}, el('small', {textContent: a}), n > i ? b : '🔒 答对题就打开'))));
   $('screen').classList.add('quest'); $('screen').replaceChildren(box);
 }
 function questNext() {
@@ -199,16 +218,15 @@ function questNext() {
   if (!me || !me.quest) return;
   me.touched = Date.now();
   if (++me.i >= me.cues.length) { questEnd(); return; }
-  let want = me.plan[me.i], c;
-  const back = me.again.findIndex(a => a.after <= me.i && a.key.startsWith(want));
+  const want = me.plan[me.i];
+  let c;
   if (want === 'talk') c = talkCue(me.quest);
-  else if (back >= 0) { const [a] = me.again.splice(back, 1); c = fill({...build(a.key, me.quest), isReview: true}); }
   else c = nextQuestion(want, me.quest, me.keys);
   if (c.key) me.keys.push(c.key);
   c.at = me.watched;
   me.cues[me.i] = c;
   drawCard('think');
-  ask(me.i);
+  if (c.sub && !progress().knows[c.sub + c.sk]) demo(c, () => ask(me.i)); else ask(me.i);
 }
 function talkCue(k) {
   const L = LANDS[k], hard = progress().zh >= 3;
@@ -217,15 +235,11 @@ function talkCue(k) {
   const c = fill({sub: '', q, en: hard ? `Tell me about ${L.en}, using “not only… but also…”.` : `Listen, then say: I want to go and see ${L.en}.`, pic: '🎤', num: 0, t: [`可以这样说：${L.zh}不但……，而且……`, `You could say: ${L.en} not only…, but also…`], w: ['说得越多，中文就越好。', 'The more you speak, the better your Chinese gets.'], e: [`说两件${L.zh}的事。`, `Say two things about ${L.en}.`]});
   return {...c, type: 'talk', ideas: L.ideas.map(i => i.slice(0, 3))};
 }
-function questSettled(clean, c) {
+function questSettled(clean) {
   const me = run;
   me.touched = Date.now();
   me.streak = clean ? me.streak + 1 : 0;
   me.best = Math.max(me.best, me.streak);
-  if (!clean && me.extra < 2 && !c.isReview) {   // the same kind of question comes back a little later
-    me.extra++; me.again.push({key: c.key, after: me.i + 2});
-    me.plan.push(c.sub); me.cues.push({at: 0});
-  }
   drawCard(clean ? 'happy' : 'think');
 }
 function questEnd() {
@@ -247,12 +261,57 @@ function questShelf() {
 }
 
 /* ---------- Typing a number ---------- */
+function another(c) {   // the same kind of math question with other numbers
+  const id = c.key.split(':')[1], land = run && run.quest || 'jo';
+  let x, n = 0;
+  do x = MATH[id].make(LANDS[land]); while (x.q === c.q && n++ < 20);
+  for (const p of [[x.q, x.en], x.t, x.w]) EN[p[0]] = p[1];
+  return x;
+}
+const figure = x => x.art || x.aid ? [el('div', {innerHTML: x.art || x.aid})] : [];
+function example(c) {   // one worked out, all at once
+  if (c.sub === 'zh') { const [pic, a, aEn, b, bEn] = DEMOS[c.sk]; EN[a] = aEn; EN[b] = bEn; return el('div', {className: 'hint'}, el('b', {textContent: pic + ' 看一个例子 Example'}), line(a), line(b)); }
+  const x = another(c);
+  return el('div', {className: 'hint'}, el('b', {textContent: '看一个例子 Example'}), line(x.q), ...figure(x), line(x.w[0]));
+}
+function demo(c, then) {   // show how, one step at a time and read aloud; in math then do one together
+  const me = run, steps = [], box = el('div', {className: 'demo'});
+  if (c.sub === 'zh') {
+    const [pic, a, aEn, b, bEn] = DEMOS[c.sk]; EN[a] = aEn; EN[b] = bEn;
+    steps.push([a, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: pic}), line(a))], [b, line(b)]);
+  } else {
+    const x = another(c);
+    steps.push([x.q, el('div', {}, line(x.q), ...figure(x))], [x.t[0], line(x.t[0])]);
+    if (x.eq) steps.push([x.eq, el('p', {className: 'eq', textContent: x.eq})]);
+    steps.push([x.w[0], el('div', {}, line(x.w[0]), el('p', {className: 'eq', textContent: '✅ ' + (x.num ?? x.o[0][0])}))]);
+  }
+  let i = 0;
+  const next = el('button', {type: 'button', className: 'go', onclick: () => {
+    me.touched = Date.now();
+    if (i < steps.length) { const [text, node] = steps[i++]; box.append(node); speak(text, .7); next.textContent = i < steps.length ? '下一步' : c.sub === 'math' ? '我们一起做' : '我来试一试'; next.scrollIntoView({block: 'nearest'}); }
+    else if (c.sub === 'math') together(c, then); else { me.shown = true; then(); }
+  }});
+  panel(false, el('h2', {textContent: '👀 看我做'}), el('p', {className: 'mut', textContent: 'Watch first. 先看，不用答。'}), box, el('div', {className: 'row'}, next));
+  next.click();
+}
+function together(c, then) {   // help is already open, and nothing is counted
+  const me = run, x = another(c), fb = el('p', {className: 'fb'}), after = el('div');
+  let tries = 0;
+  const go = el('button', {type: 'button', className: 'go', textContent: '我自己来', hidden: true, onclick: () => { me.shown = true; then(); }});
+  const right = () => { fb.textContent = '对了！我们一起做到了。'; me.joint = tries ? '多试才对' : '对'; after.replaceChildren(line(x.w[0])); go.hidden = false; go.focus(); speak('对了！我们一起做到了。'); };
+  const wrong = () => { tries++; me.touched = Date.now(); fb.textContent = '没关系，看一看这里。'; after.replaceChildren(line(tries > 1 ? x.w[0] : x.t[0])); speak('没关系。' + (tries > 1 ? x.w[0] : x.t[0])); if (tries > 1) { me.joint = '没做出来'; go.hidden = false; } };
+  const input = x.num !== undefined ? keypad(n => { if (n === x.num) { right(); return true; } wrong(); return false; })
+    : el('div', {className: 'opts plain'}, ...shuffle(x.o.map(o => o[0])).map(o => { const b = el('button', {type: 'button', className: 'pick', textContent: o, onclick: () => { if (o === x.o[0][0]) { b.classList.add('right'); b.parentNode.querySelectorAll('button').forEach(y => { y.disabled = true; }); right(); } else { b.disabled = true; wrong(); } }}); return b; }));
+  me.joint = '';
+  panel(false, el('h2', {textContent: '🤝 一起做'}), line(x.q), ...figure(x), el('div', {className: 'hint'}, line(x.t[0])), ...(x.eq ? [el('p', {className: 'eq', textContent: x.eq + ' = ?'})] : []), input, fb, after, el('div', {className: 'row'}, go));
+  speak('我们一起做。' + x.q + x.t[0], .7);
+}
 function keypad(done) {
   let v = '';
   const out = el('output', {className: 'typed', textContent: '?'});
   const put = d => { if (d === '⌫') v = v.slice(0, -1); else if (v.length < 8) v = (v + d).replace(/^0(?=\d)/, ''); out.textContent = v || '?'; };
   const ok = el('button', {type: 'button', className: 'go', textContent: '确定', onclick: () => { if (v) { const n = v; v = ''; if (done(+n) !== false) { out.textContent = n; pad.querySelectorAll('button').forEach(b => { b.disabled = true; }); } else out.textContent = '?'; } }});
-  const pad = el('div', {className: 'pad'}, out, ...'1234567890'.split('').concat('⌫').map(d => el('button', {type: 'button', textContent: d, ariaLabel: d === '⌫' ? '删掉一个数字' : d, onclick: () => put(d)})), ok);
+  const pad = el('div', {className: 'pad'}, el('small', {className: 'mut', textContent: '按数字，再按“确定”（OK）。'}), out, ...'1234567890'.split('').concat('⌫').map(d => el('button', {type: 'button', textContent: d, ariaLabel: d === '⌫' ? '删掉一个数字' : d, onclick: () => put(d)})), ok);
   pad.tabIndex = -1;
   pad.onkeydown = e => { if (/^\d$/.test(e.key)) put(e.key); else if (e.key === 'Backspace') put('⌫'); else if (e.key === 'Enter' && e.target === pad) ok.click(); else return; e.preventDefault(); };
   return pad;

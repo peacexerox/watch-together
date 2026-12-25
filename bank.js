@@ -1,6 +1,7 @@
 /* Question bank for the country quest. The page picks from here by level and by what was missed before.
    id: never reuse one. lv: 1 (easy) to 6 (hard). sk: skill. c: country key, for questions about one country.
    q / en: the question. p: a passage to read first. o: choices, the first one is right. t: hint. w: why. e: the question in simpler words.
+   pictures:1 means the choices are pictures, with nothing to read or hear.
    m:1 keeps the choices silent until answered, because hearing them would give the answer away. */
 const PASSAGES = {
   jo:['约旦有很多沙漠。约旦的死海是世界上最低的湖，水非常咸，人可以躺在水面上看书，不会沉下去。约旦还有一座古城，叫佩特拉，房子是在红色的石头山上刻出来的。','Jordan has a lot of desert. Its Dead Sea is the lowest lake in the world. The water is so salty that people can lie on it and read without sinking. Jordan also has an old city called Petra, carved into red rock.'],
@@ -13,6 +14,12 @@ const PASSAGES = {
   bg:['孟加拉国有很多大河，土地很平。下大雨的时候，河水常常会流到田里和路上，所以很多人出门要坐船。海边有一大片树林，长在水里，那里住着孟加拉虎。这种老虎会游泳。','Bangladesh has many big rivers and flat land. In heavy rain the rivers often flood fields and roads, so many people travel by boat. By the sea there is a huge forest growing in water, where Bengal tigers live. These tigers can swim.']
 };
 const BANK = [
+  {id:'w1',lv:1,sk:'认词',pic:'👂',pictures:1,q:'哪个是“飞机”？',en:'Which picture shows this word?',o:[['✈️'],['🚲'],['🚢']],t:['它在天上飞。','It flies in the sky.'],w:['飞机在天上飞。','An airplane flies in the sky.'],e:['哪个会飞？','Which one can fly?']},
+  {id:'w2',lv:1,sk:'认词',pic:'👂',pictures:1,q:'哪个是“大山”？',en:'Which picture shows this word?',o:[['⛰️'],['🌊'],['🌳']],t:['它又高又大，可以爬。','It is high and big, and you can climb it.'],w:['我们去爬大山。','We go to climb the big mountain.'],e:['哪个很高，可以爬上去？','Which one is high, for climbing?']},
+  {id:'w3',lv:1,sk:'认词',pic:'👂',pictures:1,q:'哪个是“下雨”？',en:'Which picture shows this word?',o:[['🌧️'],['☀️'],['❄️']],t:['要带伞。','You need an umbrella.'],w:['下雨了，要带伞。','It is raining, so take an umbrella.'],e:['哪个天气要带伞？','Which weather needs an umbrella?']},
+  {id:'w4',lv:1,sk:'认词',pic:'👂',pictures:1,q:'哪个是“大象”？',en:'Which picture shows this word?',o:[['🐘'],['🐭'],['🐟']],t:['它的鼻子很长。','It has a long nose.'],w:['大象的鼻子很长。','An elephant has a long nose.'],e:['哪个动物的鼻子很长？','Which animal has a long nose?']},
+  {id:'w5',lv:1,sk:'认词',pic:'👂',pictures:1,q:'哪个是“学校”？',en:'Which picture shows this word?',o:[['🏫'],['🏥'],['✈️']],t:['我们在那里上课。','We have lessons there.'],w:['我们在学校上课。','We have lessons at school.'],e:['我们去哪里上课？','Where do we go for lessons?']},
+  {id:'w6',lv:1,sk:'认词',pic:'👂',pictures:1,q:'哪个是“吃饭”？',en:'Which picture shows this word?',o:[['🍚'],['🛏️'],['📖']],t:['饿了就要做这件事。','You do this when you are hungry.'],w:['饿了就要吃饭。','When you are hungry, you eat.'],e:['饿了要做什么？','What do you do when hungry?']},
   {id:'g1',lv:1,sk:'近义词',pic:'😀',q:'哪个词和“高兴”的意思差不多？',en:'Which word means almost the same as “gāoxìng”?',o:[['快乐','happy'],['难过','sad'],['生气','angry']],t:['过生日的时候，你会有什么心情？','How do you feel on your birthday?'],w:['“高兴”和“快乐”都是心里很开心。','Both words mean feeling happy.'],e:['心里很开心，还可以怎么说？','What is another way to say you feel happy?']},
   {id:'g2',lv:1,sk:'量词',pic:'🗺️',q:'一（　）地图。中间用哪个字？',en:'One (   ) map. Which measure word fits?',o:[['张','for flat things'],['只','for animals'],['条','for long things']],t:['地图是平平的，像一张纸。','A map is flat, like a sheet of paper.'],w:['平平的东西用“张”：一张地图、一张纸、一张桌子。','Flat things use zhāng: a map, a sheet of paper, a table.'],e:['地图像纸一样平。我们说一什么地图？','A map is flat like paper. Which word do we use to count it?']},
   {id:'g3',lv:1,sk:'部首',pic:'💧',q:'哪个字有“三点水”？',en:'Which character has the “water” part on its left?',o:[['海','sea'],['树','tree'],['鸟','bird']],t:['看看字的左边，有没有三个小点。','Look at the left side for three small dots.'],w:['“海”有很多水，所以左边是三点水。','The sea is water, so the character has the water part.'],e:['哪个字的左边有三个点？','Which character has three dots on its left?']},
@@ -57,3 +64,24 @@ const BANK = [
   {id:'bg1',lv:3,c:'bg',sk:'阅读',pic:'🚣',q:'为什么很多孟加拉国人出门要坐船？',en:'Why do many people in Bangladesh travel by boat?',o:[['因为河多，雨水会流到路上','because there are many rivers, and rain floods the roads'],['因为老虎在路上','because there are tigers on the roads'],['因为山太高','because the mountains are too high']],t:['下大雨的时候，路上怎么了？','What happens to the roads in heavy rain?'],w:['路上有水，走路和开车都不方便，坐船最好。','With water on the roads, a boat works best.'],e:['路上都是水。怎么走？','The road is full of water. How do you get around?']},
   {id:'bg2',lv:5,c:'bg',sk:'阅读',pic:'🐅',q:'孟加拉虎会游泳，为什么这很重要？',en:'Why does it matter that Bengal tigers can swim?',o:[['因为它们住的树林长在水里','because their forest grows in water'],['因为它们喜欢坐船','because they like boats'],['因为它们怕下雨','because they are afraid of rain']],t:['老虎住在什么样的树林里？','What kind of forest do they live in?'],w:['树林在水里，会游泳才能找吃的、去别的地方。','In a flooded forest they must swim to find food and move about.'],e:['老虎的家里有很多水。它们要会做什么？','There is a lot of water where they live. What must they be able to do?']}
 ];
+
+/* Shown before the first question of each kind: picture, an example with its answer, and how to think about it. */
+const DEMOS = {
+  '认词':['🐟','听到“小鱼”，就找小鱼的图：🐟。','When you hear “xiǎo yú”, find the picture of a fish: 🐟.','先听词，再看图，找到一样的。','Listen first, then look for the picture that matches.'],
+  '近义词':['👀','“看见”和“看到”的意思差不多。','“Kànjiàn” and “kàndào” mean almost the same: to see.','换一个词，意思不变，就是近义词。','If you swap the word and the meaning stays, the two words match.'],
+  '反义词':['↕️','“大”的反义词是“小”。','The opposite of “dà” (big) is “xiǎo” (small).','想一想：正好相反的是什么？','Think: what is exactly the other way round?'],
+  '量词':['🐱','一只猫，一张纸，一条鱼，一座山。','One cat, one sheet of paper, one fish, one mountain. Each uses its own counting word.','动物用“只”，平的用“张”，长的用“条”，很大不会动的用“座”。','Animals use zhī, flat things zhāng, long things tiáo, and big things that do not move zuò.'],
+  '部首':['🌳','“林”的左边是“木”，意思和树有关。','The left side of 林 is 木, wood. The character is about trees.','看字的左边，它会告诉你一点意思。','Look at the left side. It hints at the meaning.'],
+  '比较句':['🐘','大象比小狗更大。','An elephant is bigger than a puppy.','A 比 B，后面用“更”。','After “A bǐ B”, use “gèng”.'],
+  '关联词':['🔗','因为下雨，所以带伞。虽然很累，但是很开心。','It rains, so take an umbrella. Although tired, still happy.','有些词是好朋友：因为和所以，虽然和但是，不但和而且，只有和才，不管和都。','Some words come in pairs: because and so, although and but, not only and but also, only and then, no matter and still.'],
+  '词义':['💡','“医院”是看病的地方。','“Yīyuàn” is a place where you see a doctor.','想一想，你在哪里听过这个词？','Think about where you have heard this word.'],
+  '阅读':['📖','小猫饿了，所以它去找鱼。问：小猫为什么找鱼？答：因为它饿了。','The kitten is hungry, so it looks for fish. Why does it look for fish? Because it is hungry.','先听短文，再听问题，然后回到短文里找答案。','Listen to the text, then the question, then go back to the text to find the answer.'],
+  '同音字':['👂','“做作业”的“做”，“坐下”的“坐”，声音一样，意思不一样。','做 (to do) and 坐 (to sit) sound the same but mean different things.','先想意思，再选字。','Think of the meaning first, then choose the character.'],
+  '比喻':['☁️','白云像棉花糖。','The white clouds are like cotton candy.','把一个东西说成像另一个东西，就是比喻。','Saying one thing is like another is a comparison.'],
+  '多音字':['🎵','“音乐”的“乐”读 yuè，“快乐”的“乐”读 lè。','The same character is read yuè in “music” and lè in “happy”.','一个字有两个读音，要看它在哪个词里。','One character can have two sounds. The word around it tells you which.'],
+  '成语':['📜','“一心一意”就是只想着一件事，做得很认真。','“Yì xīn yí yì” means thinking of one thing only and doing it with care.','先看每个字，再猜整个意思。','Look at each character, then guess the whole meaning.'],
+  '语序':['🧩','对：我昨天看了书。不对：我看了书昨天。','Right: I yesterday read a book. Wrong order: I read a book yesterday. Chinese puts the time first.','读一读，哪一句听起来最顺？','Say them aloud. Which one sounds smooth?'],
+  '排序':['🔢','先起床，再吃早饭，最后去学校。','First get up, then eat breakfast, and at last go to school.','找“先、再、最后”，还有时间。','Look for first, then, at last, and for times of day.'],
+  '的地得':['✏️','红红的花，慢慢地走，跳得高。','A red flower (的), walk slowly (地), jump high (得).','东西前面用“的”，动作前面用“地”，动作后面用“得”。','Use 的 before a thing, 地 before an action, and 得 after an action.'],
+  '把字句':['🍚','我把饭吃完了，也可以说：饭被我吃完了。','I finished the rice. You can also say: the rice was finished by me.','“把”前面是谁做的，“被”前面是什么东西。','The doer comes before “bǎ”, and the thing comes before “bèi”.']
+};
