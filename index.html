@@ -38,13 +38,23 @@ button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .path svg.on{fill:var(--gold);stroke:#b98a00}
 .path svg.now{stroke:var(--blue);stroke-width:2.5}
 .hint{margin-top:8px;padding:10px 14px;background:var(--no);border-radius:12px;font-size:16px}
-.opts{display:grid;gap:10px;margin:16px 0}
-.opts button{text-align:left;font-size:22px;min-height:60px}
-.opts button.right{background:var(--glow);border-color:var(--gold)}
-.opts button:disabled:not(.right){opacity:.45;cursor:default}
+.opts,.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.opt{display:grid;gap:6px;align-content:start}
+.pick,.idea{display:grid;gap:4px;justify-items:center;align-content:center;padding:10px 6px;font-size:20px;line-height:1.25;text-align:center;min-height:104px;height:100%}
+.pic{font-size:42px;line-height:1.1}
+.pic svg{width:58px;height:58px;display:block}
+.pick.right{background:var(--glow);border-color:var(--gold)}
+.pick:disabled:not(.right){opacity:.4;cursor:default}
+.ear{min-height:44px;padding:4px 10px;font-size:16px}
+.idea{min-height:88px;font-size:17px}
+.qpic{font-size:52px;line-height:1.1}
+.q{display:flex;gap:12px;align-items:center}
+.gl{font:inherit;color:inherit;background:none;border:0;border-bottom:3px dotted var(--blue);border-radius:0;min-height:0;padding:0 1px}
+.gloss{min-height:1.5em;color:var(--mut);font-size:17px;margin-top:4px}
+.need{background:var(--glow);border-color:var(--gold)}
 .word{font-size:64px;line-height:1.15;font-weight:700;margin:14px 0 2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.fb{font-weight:600;min-height:1.5em}
+.fb{font-weight:600}.fb:empty{display:none}#nav{flex:none}
 form{display:grid;gap:14px;background:var(--card);border-radius:20px;padding:20px;max-width:620px}
 label{display:grid;gap:5px;font-weight:600}
 input,select{font:inherit;color:var(--ink);background:var(--no);border:2px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
@@ -105,24 +115,39 @@ a{color:inherit}
    talk:   q (open question, answered aloud)
    tip:  a nudge after a wrong choice, or a sentence starter for talk questions
    why:  a short explanation after answering
-   py and en are the pinyin and English shown by the hint button. */
+   easy: the question again in simpler words; words: tap a word in the question for its meaning
+   pic, pics, ideas: pictures for the question, the options, and things the child could say
+   py and en are the pinyin and English shown by the help button. */
+const bunny = ears => `<svg viewBox="0 0 64 64" fill="#d9c7b8" stroke="#6b5344" stroke-width="2.5">${ears}<circle cx="32" cy="44" r="16"/><g fill="#3b2c22" stroke="none"><circle cx="26" cy="42" r="2.5"/><circle cx="38" cy="42" r="2.5"/><circle cx="32" cy="49" r="2"/></g></svg>`;
 const VIDEOS = [
   {id:'aqz-KE-bpKQ', title:'大兔子 Big Buck Bunny', cues:[
-    {at:60,  type:'choice', q:'这个故事发生在哪里？', py:'Zhège gùshi fāshēng zài nǎlǐ?', en:'Where does this story happen?', options:['森林','学校','海边'],
-     tip:'看看四周，有很多很多树。', why:'森林就是有很多树的地方。'},
-    {at:150, type:'say',    q:'跟我说这个词。', py:'tùzi', en:'Say this word with me: rabbit', word:'兔子', why:'可以这样用：兔子跑得很快。'},
-    {at:270, type:'choice', q:'兔子的耳朵是什么样的？', py:'Tùzi de ěrduo shì shénme yàng de?', en:"What are the rabbit's ears like?", options:['长长的','方方的','没有耳朵'],
+    {at:60, type:'choice', pic:'🐰', q:'这个故事发生在哪里？', py:'Zhège gùshi fāshēng zài nǎlǐ?', en:'Where does this story happen?',
+     words:{'故事':'gùshi · story','发生':'fāshēng · happens','哪里':'nǎlǐ · where'}, easy:'兔子在什么地方？是有很多树，还是有很多水？',
+     options:['森林','学校','海边'], pics:['🌳','🏫','🏖️'], tip:'看看四周，有很多很多树。', why:'森林就是有很多树的地方。'},
+    {at:150, type:'say', pic:'🐰', q:'跟我说这个词。', py:'tùzi', en:'Say this word with me: rabbit', word:'兔子', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'},
+     easy:'先听一听，再大声说：兔子。', why:'可以这样用：兔子跑得很快。'},
+    {at:270, type:'choice', pic:'👂', q:'兔子的耳朵是什么样的？', py:'Tùzi de ěrduo shì shénme yàng de?', en:"What are the rabbit's ears like?",
+     words:{'兔子':'tùzi · rabbit','耳朵':'ěrduo · ears','什么样':'shénme yàng · what kind'}, easy:'看看兔子的头。它的耳朵长不长？',
+     options:['长长的','方方的','没有耳朵'], pics:[bunny('<ellipse cx="24" cy="17" rx="5" ry="15"/><ellipse cx="40" cy="17" rx="5" ry="15"/>'), bunny('<path d="M15 17h12v13H15zM37 17h12v13H37z"/>'), bunny('')],
      tip:'想一想，兔子头上高高的是什么？', why:'兔子的耳朵长长的，听得很清楚。'},
-    {at:390, type:'talk',   q:'你觉得兔子接下来会做什么？', py:'Nǐ juéde tùzi jiē xiàlái huì zuò shénme?', en:'What do you think the rabbit will do next?', tip:'可以这样说：我觉得兔子会……'},
-    {at:480, type:'say',    q:'跟我说这个词。', py:'sōngshǔ', en:'Say this word with me: squirrel', word:'松鼠', why:'可以这样用：松鼠喜欢爬树。'}
+    {at:390, type:'talk', pic:'💭', q:'你觉得兔子接下来会做什么？', py:'Nǐ juéde tùzi jiē xiàlái huì zuò shénme?', en:'What do you think the rabbit will do next?',
+     words:{'觉得':'juéde · think','接下来':'jiē xiàlái · next','做什么':'zuò shénme · do what'}, easy:'猜一猜，等一下兔子要做什么？',
+     tip:'可以这样说：我觉得兔子会……', ideas:[['🏃','跑走','我觉得兔子会跑走。'],['🍎','吃苹果','我觉得兔子会吃苹果。'],['😠','生气','我觉得兔子会生气。']]},
+    {at:480, type:'say', pic:'🐿️', q:'跟我说这个词。', py:'sōngshǔ', en:'Say this word with me: squirrel', word:'松鼠', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'},
+     easy:'先听一听，再大声说：松鼠。', why:'可以这样用：松鼠喜欢爬树。'}
   ]}
 ];
 const GENERAL = [
-  {type:'talk', q:'刚才发生了什么？', py:'Gāngcái fāshēngle shénme?', en:'What just happened?', tip:'可以这样说：刚才……，然后……'},
-  {type:'talk', q:'你看到了谁？', py:'Nǐ kàndàole shéi?', en:'Who did you see?', tip:'可以这样说：我看到了……'},
-  {type:'talk', q:'你觉得接下来会怎么样？', py:'Nǐ juéde jiē xiàlái huì zěnmeyàng?', en:'What do you think will happen next?', tip:'可以这样说：我觉得……，因为……'},
-  {type:'talk', q:'你看到了什么颜色？', py:'Nǐ kàndàole shénme yánsè?', en:'What colors did you see?', tip:'可以这样说：我看到了……色的……'},
-  {type:'talk', q:'你最喜欢哪里？为什么？', py:'Nǐ zuì xǐhuan nǎlǐ? Wèishénme?', en:'Which part do you like best? Why?', tip:'可以这样说：我最喜欢……，因为……'}
+  {type:'talk', pic:'🎬', q:'刚才发生了什么？', py:'Gāngcái fāshēngle shénme?', en:'What just happened?', words:{'刚才':'gāngcái · just now','发生':'fāshēng · happen'},
+   easy:'你刚刚看到他们在做什么？', tip:'可以这样说：我看到有人……', ideas:[['💬','说话','我看到有人说话。'],['🏃','跑','我看到有人跑。'],['😄','笑','我看到有人笑。']]},
+  {type:'talk', pic:'👀', q:'你看到了谁？', py:'Nǐ kàndàole shéi?', en:'Who did you see?', words:{'看到':'kàndào · see','谁':'shéi · who'},
+   easy:'里面有人吗？有动物吗？', tip:'可以这样说：我看到了……', ideas:[['🧒','小朋友','我看到了小朋友。'],['🧑','大人','我看到了大人。'],['🐶','动物','我看到了动物。']]},
+  {type:'talk', pic:'💭', q:'你觉得接下来会怎么样？', py:'Nǐ juéde jiē xiàlái huì zěnmeyàng?', en:'What do you think will happen next?', words:{'觉得':'juéde · think','接下来':'jiē xiàlái · next','怎么样':'zěnmeyàng · how it goes'},
+   easy:'猜一猜，后面是开心的，还是难过的？', tip:'可以这样说：我觉得会……', ideas:[['😀','很开心','我觉得会很开心。'],['😢','很难过','我觉得会很难过。'],['😂','很好笑','我觉得会很好笑。']]},
+  {type:'talk', pic:'🌈', q:'你看到了什么颜色？', py:'Nǐ kàndàole shénme yánsè?', en:'What colors did you see?', words:{'看到':'kàndào · see','颜色':'yánsè · color'},
+   easy:'有红色吗？有蓝色吗？', tip:'可以这样说：我看到了……', ideas:[['🔴','红色','我看到了红色。'],['🔵','蓝色','我看到了蓝色。'],['🟢','绿色','我看到了绿色。']]},
+  {type:'talk', pic:'❤️', q:'你最喜欢哪里？为什么？', py:'Nǐ zuì xǐhuan nǎlǐ? Wèishénme?', en:'Which part do you like best? Why?', words:{'最喜欢':'zuì xǐhuan · like best','哪里':'nǎlǐ · which part','为什么':'wèishénme · why'},
+   easy:'哪个地方最好看？', tip:'可以这样说：我最喜欢……，因为……', ideas:[['😂','很好笑','我喜欢，因为很好笑。'],['🎨','很漂亮','我喜欢，因为很漂亮。'],['🎵','很好听','我喜欢，因为很好听。']]}
 ];
 const PRAISE = {
   first: ['一次就答对，看得真仔细！', '答对了！你听懂了。', '答对了，真专心！'],
@@ -155,12 +180,12 @@ function videoId(text) {
 
 /* ---------- Voice ---------- */
 const synth = window.speechSynthesis;
-function speak(text) {
+function speak(text, rate = .85, lang = 'zh-CN', after = false) {
   if (!synth) return;
-  synth.cancel();
+  if (!after) synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'zh-CN'; u.rate = .85;
-  const v = synth.getVoices().find(v => /^(zh|cmn)[-_]?(CN|Hans)/i.test(v.lang));
+  u.lang = lang; u.rate = rate;
+  const v = lang === 'zh-CN' && synth.getVoices().find(v => /^(zh|cmn)[-_]?(CN|Hans)/i.test(v.lang));
   if (v) u.voice = v;
   synth.speak(u);
 }
@@ -176,9 +201,9 @@ const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const giveUp = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
 let sending = false, badPass = false;
 // The passcode is added only when sending, never stored with a record.
-// Wrong choices, time, replays, rewinds and hints travel as one line of text in the "wrong" field.
+// Wrong choices, time, replays, rewinds, help used and words looked up travel as one line of text in the "wrong" field.
 const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, wrong: [[
-  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.hint && '看了提示'
+  a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
 ].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
   const id = Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
@@ -352,35 +377,63 @@ function ask(i) {
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
-  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, hint: false, rewinds: me.early || 0};
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, help: 0, words: [], rewinds: me.early || 0};
   me.early = 0;
   const asked = Date.now(), timed = () => { answer.secs = Math.min(Math.max(Math.round((Date.now() - asked) / 1000), 1), 600); };
   me.timed = timed;
   me.record.answers.push(answer); me.answer = answer;
   record(me);
-  const hint = el('p', {className: 'hint', hidden: true}, el('span', {textContent: c.py}), el('br'), el('span', {textContent: c.en}));
+  const live = () => answer.result === 'open' || answer.result === 'wrong';   // help after answering is not counted
+  const hint = el('div', {className: 'hint', hidden: true}), box = el('div', {className: 'opts'});
   const fb = el('p', {className: 'fb'});
   const more = el('p', {className: 'hint', hidden: true});
   const explain = t => { more.hidden = !t; more.textContent = t || ''; };
   const goOn = el('button', {type: 'button', textContent: '继续看', onclick: resume});
+  const steps = [
+    () => { hint.append(el('p', {textContent: c.easy})); speak(c.easy, .7); },
+    () => { hint.append(el('p', {textContent: c.py}), el('p', {textContent: c.en})); speak(c.en, .9, 'en-US'); }
+  ];
+  if (c.type === 'choice') steps.push(() => {
+    const wrong = [...box.querySelectorAll('.pick:not(:disabled)')].filter(b => b.dataset.o !== c.options[0]);
+    if (wrong.length > 1) { wrong[0].disabled = true; speak('去掉一个，再选一选。'); } else speak(c.tip);
+  });
+  let step = 0;
+  const NAMES = ['我不懂', '还是不懂', '去掉一个'];
+  const help = el('button', {type: 'button', className: 'need', textContent: NAMES[0], onclick: () => {
+    hint.hidden = false; steps[step++]();
+    if (live()) answer.help = step;
+    if (step < steps.length) help.textContent = NAMES[step]; else help.remove();
+  }});
   const tools = el('div', {className: 'row'},
-    el('button', {type: 'button', textContent: '听一听', onclick: () => { if (answer.result === 'open' || answer.result === 'wrong') answer.replays++; speak(c.word || c.q); }}),
-    el('button', {type: 'button', textContent: '提示', onclick: () => { hint.hidden = !hint.hidden; if (answer.result === 'open' || answer.result === 'wrong') answer.hint = true; }}));
-  const win = msg => { timed(); answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); me.stars.add(i); drawPath(); fb.textContent = msg; goOn.classList.add('go'); goOn.focus(); };
-  const nodes = [el('h2', {textContent: c.q})];
+    el('button', {type: 'button', textContent: '慢慢听', onclick: () => { if (live()) answer.replays++; speak(c.word || c.q, .55); }}), help);
+  const win = msg => { timed(); answer.result = c.type === 'choice' ? 'right' : 'said'; answer.tries++; record(me); me.stars.add(i); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus(); };
+  const gloss = el('p', {className: 'gloss', textContent: '点有虚线的词，听一听是什么意思。'});
+  const heading = el('h2');
+  let rest = c.q;
+  while (rest) {   // make each explained word in the question a button
+    const w = Object.keys(c.words).filter(k => rest.includes(k)).sort((a, b) => rest.indexOf(a) - rest.indexOf(b))[0];
+    if (!w) { heading.append(rest); break; }
+    heading.append(rest.slice(0, rest.indexOf(w)), el('button', {type: 'button', className: 'gl', textContent: w, onclick: () => {
+      gloss.textContent = `${w}  ${c.words[w]}`; speak(w, .6);
+      if (live() && !answer.words.includes(w)) answer.words.push(w);
+    }}));
+    rest = rest.slice(rest.indexOf(w) + w.length);
+  }
+  const nodes = [el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), gloss];
 
   if (c.type === 'choice') {
-    const right = c.options[0], box = el('div', {className: 'opts'});
+    const right = c.options[0];
     shuffle(c.options).forEach(o => {
-      const b = el('button', {type: 'button', textContent: o});
+      const b = el('button', {type: 'button', className: 'pick'}, el('span', {className: 'pic', ariaHidden: 'true', innerHTML: c.pics[c.options.indexOf(o)]}), el('span', {textContent: o}));
+      b.dataset.o = o;
       b.onclick = () => {
         if (o === right) {
-          box.querySelectorAll('button').forEach(x => { x.disabled = true; });
+          box.querySelectorAll('.pick').forEach(x => { x.disabled = true; });
           const praise = pick(answer.tries ? PRAISE.again : PRAISE.first);
           b.classList.add('right'); win(praise); explain(c.why); speak(praise + right + '。' + (c.why || ''));
         } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); record(me); b.disabled = true; fb.textContent = '差一点，再想一想。'; explain(c.tip); speak('差一点，再想一想。' + (c.tip || '')); }
       };
-      box.append(b);
+      box.append(el('div', {className: 'opt'}, b, el('button', {type: 'button', className: 'ear', textContent: '听', ariaLabel: '听：' + o, onclick: () => speak(o, .6)})));
     });
     nodes.push(tools, hint, box);
   } else {
@@ -388,12 +441,15 @@ function ask(i) {
     const said = el('button', {type: 'button', className: 'go', textContent: '我说好了'});
     said.onclick = () => { said.remove(); const praise = pick(PRAISE.said); win(praise); explain(c.why); speak(praise + (c.why || '')); };
     if (c.type === 'talk') explain(c.tip);
+    const ideas = c.ideas && el('div', {className: 'ideas'}, ...c.ideas.map(([pic, short, line]) => el('button', {type: 'button', className: 'idea', onclick: () => { explain(line); speak(line, .65); }}, el('span', {className: 'pic', ariaHidden: 'true', textContent: pic}), short)));
     tools.append(said);
     nodes.push(tools, hint);
+    if (ideas) nodes.push(ideas);
   }
   nodes.push(fb, more, el('div', {className: 'row'}, goOn));
   panel(true, ...nodes);
-  speak(c.type === 'say' ? c.q + c.word : c.q);
+  speak(c.type === 'say' ? c.q + c.word : c.q, .75);
+  if (c.type === 'choice') speak([...box.querySelectorAll('.pick')].map(b => b.dataset.o + '？').join(''), .7, 'zh-CN', true);
 }
 function leaveQuestion() {   // moved on without answering
   if (run.answer && run.answer.result === 'open') { run.timed(); run.answer.result = 'skipped'; record(run); }
