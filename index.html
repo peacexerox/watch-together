@@ -107,7 +107,7 @@ a{color:inherit}
   <button id="nav" type="button">家长 Parents</button>
 </header>
 <main>
-  <section id="home"><h2 class="sub">环球任务：选一个国家</h2><div class="lands" id="lands"></div><h2 class="sub">看视频</h2><div class="shelf" id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
+  <section id="home"><h2 class="sub" id="task"></h2><div class="lands" id="lands"></div><div class="row"><button type="button" id="more">更多国家</button></div><h2 class="sub">看视频</h2><div class="shelf" id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
 
   <section id="watch" class="watch" hidden>
     <div class="screen" id="screen"></div>
@@ -389,7 +389,7 @@ function newRecord(video) {
   return {id, seq: 0, started: Date.now(), title: video.title, video: video.id, watched: 0, length: 0, ended: false, total: 0, answers: []};
 }
 function record(me, leaving) {
-  if (!me || me.watched < 1 || read(NOREC, false)) return;   // opened but never played: nothing to record
+  if (!me || (me.quest ? !me.record.answers.length : me.watched < 1) || read(NOREC, false)) return;   // opened but never played: nothing to record
   const r = me.record;
   Object.assign(r, {seq: r.seq + 1, watched: Math.round(me.watched), length: Math.round(me.player.getDuration() || r.length), total: me.cues.length});
   const q = read(QUEUE, {});
@@ -479,7 +479,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 async function openVideo(video) {
   closeVideo();
-  const me = run = {video, cues: ((easierLevel() && video.easier) || video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video)};
+  const me = run = {video, cues: ((easierLevel() && video.easier) || video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video.reward ? {...video, title: '奖励：' + video.title} : video)};
   show('watch', video.title);
   drawPath(); idle();
   panel(false, el('h2', {textContent: '正在打开视频…'}));
@@ -489,7 +489,7 @@ async function openVideo(video) {
   const holder = el('div'); $('screen').replaceChildren(holder);
   me.player = new YT.Player(holder, {
     host: 'https://www.youtube-nocookie.com', videoId: video.id, width: '100%', height: '100%',
-    playerVars: {playsinline: 1, rel: 0, fs: 0, origin: location.origin},
+    playerVars: {playsinline: 1, rel: 0, fs: 0, origin: location.origin, ...(video.end ? {start: video.start, end: video.end} : {})},
     events: {
       onReady: () => { if (run === me) { buildGeneral(me); me.timer = setInterval(() => tick(me), 200); } },
       onStateChange: e => { if (run === me) changed(me, e.data); },
@@ -549,6 +549,7 @@ function drawPath() {
 }
 function panel(asking, ...nodes) { $('side').classList.toggle('ask', asking); $('panel').replaceChildren(...nodes); }
 function idle() {
+  if (run && run.video.reward) { panel(false, el('h2', {textContent: '🎬 奖励时间！'}), el('p', {className: 'mut', textContent: '点视频，开始看。这次不用答题。'})); return; }
   panel(false, el('h2', {textContent: '点视频，开始看'}), el('p', {className: 'mut', textContent: '视频会停下来问你问题。答一题，亮一颗星。'}));
 }
 function trouble(zh, en) { panel(false, el('h2', {textContent: zh}), el('p', {textContent: en})); }
@@ -689,6 +690,10 @@ function resume() {
 function finish() {
   const me = run, words = me.cues.filter((c, i) => c.word && c.word.length < 6 && me.stars.has(i)).map(c => c.word);
   me.asking = -1; me.record.ended = true; record(me); drawPath();
+  if (me.video.reward) {
+    panel(false, el('h2', {textContent: '看完了！今天真棒！'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '好的，再见！', onclick: goHome})));
+    return;
+  }
   const got = me.stars.size, cheer = !got ? '下次也来答一答吧！' : got === me.cues.length ? '每颗星都亮了，太棒了！' : '每答一题，中文就更棒一点！';
   const nodes = [el('h2', {textContent: '看完了！'}), el('p', {textContent: `你亮了 ${got} 颗星。${cheer}`})];
   if (words.length) nodes.push(el('p', {className: 'mut', textContent: '练过的词'}), el('p', {className: 'word', style: 'font-size:36px', textContent: words.join('　')}));
@@ -725,6 +730,7 @@ function drawMine() {
   $('mine').replaceChildren(...saved().map(v => el('li', {}, v.title,
     el('button', {type: 'button', textContent: 'Remove', ariaLabel: 'Remove ' + v.title, onclick: () => { store(saved().filter(x => x.id !== v.id)); drawMine(); }}))));
 }
+$('more').onclick = () => { allLands = !allLands; $('lands').replaceChildren(...questShelf()); };
 $('nav').onclick = () => screen === 'home' ? goParent() : goHome();
 $('add').onsubmit = e => {
   e.preventDefault();

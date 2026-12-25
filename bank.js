@@ -85,3 +85,8 @@ const DEMOS = {
   '的地得':['✏️','红红的花，慢慢地走，跳得高。','A red flower (的), walk slowly (地), jump high (得).','东西前面用“的”，动作前面用“地”，动作后面用“得”。','Use 的 before a thing, 地 before an action, and 得 after an action.'],
   '把字句':['🍚','我把饭吃完了，也可以说：饭被我吃完了。','I finished the rice. You can also say: the rice was finished by me.','“把”前面是谁做的，“被”前面是什么东西。','The doer comes before “bǎ”, and the thing comes before “bèi”.']
 };
+
+/* Short videos shown after a finished visit, only ones a parent has approved. start and end (seconds) are optional.
+   {id: 'YouTube id', title: 'title to show', start: 0, end: 120} */
+const REWARDS = [
+];

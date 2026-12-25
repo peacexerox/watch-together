@@ -180,18 +180,19 @@ function settle(c, a) {   // called once, when a question is over: move the leve
   } else {
     if (old && old.day !== today()) p.again = p.again.filter(r => r !== old);   // right again on a later day: learned
     p.miss[c.sub] = 0; if (alone) p.knows[c.sub + c.sk] = 1;
-    if (alone && (++p.run[c.sub] >= 2 || p.probe[c.sub])) { if (p[c.sub] === TOP) p.probe[c.sub] = false; p[c.sub] = clamp(p[c.sub] + 1); p.run[c.sub] = 0; }
+    if (alone && (++p.run[c.sub] >= 2 || p.probe[c.sub])) { if (p[c.sub] === TOP) p.probe[c.sub] = false; p[c.sub] = clamp(p[c.sub] + (p.probe[c.sub] && p[c.sub] === 1 && a.secs < 20 ? 2 : 1));   /* quick and right on the easiest level: skip one */ p.run[c.sub] = 0; }
   }
   keep(QKEY, p);
   if (run && run.quest) questSettled(clean);
 }
 
 /* ---------- The quest screen ---------- */
-const PLAN = ['zh', 'math', 'zh', 'math'];   // each new kind of question adds a demonstration, and in math one done together
+// A short visit: one Chinese question, one math question, and a third only when nothing new had to be shown.
+function plan() { const p = progress(); return ['zh', 'math', p.probe.zh || p.probe.math ? 'math' : ['talk', 'zh', 'math'][(p.visits || 0) % 3]]; }
 function openQuest(k) {
   closeVideo();
   const L = LANDS[k];
-  const me = run = {quest: k, video: {id: 'quest-' + k, title: '环球任务：' + L.zh}, cues: [], plan: PLAN.concat(progress().probe.zh ? [] : 'talk'), done: new Set(), stars: new Set(), asking: -1, i: -1, streak: 0, best: 0, keys: [], watched: 0, timer: 0,
+  const me = run = {quest: k, video: {id: 'quest-' + k, title: '环球任务：' + L.zh}, cues: [], plan: plan(), done: new Set(), stars: new Set(), asking: -1, i: -1, streak: 0, best: 0, keys: [], watched: 0, timer: 0,
     player: {pauseVideo() {}, playVideo: () => questNext(), getDuration: () => 0, destroy() {}}, record: null};
   me.cues = me.plan.map(() => ({at: 0}));
   me.record = newRecord(me.video);
@@ -201,7 +202,7 @@ function openQuest(k) {
   drawPath(); drawCard('calm');
   EN[L.zh] = L.en;
   panel(false, el('h2', {textContent: `欢迎来到${L.zh}！`}), el('p', {className: 'mut', textContent: `${pinyin(L.zh)} · ${L.en}`}), el('div', {className: 'pair'}, ...replay(L.zh, L.en)),
-    el('p', {style: 'margin-top:14px', textContent: '我先做给你看，然后你来试一试。'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '出发！', onclick: questNext})));
+    el('p', {style: 'margin-top:14px', textContent: '我先做给你看，然后你来试一试。做完两三题，就看视频！'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '出发！', onclick: questNext})));
   speak(`欢迎来到${L.zh}！`);
 }
 function drawCard(mood) {
@@ -210,13 +211,14 @@ function drawCard(mood) {
   const box = el('div', {className: 'post'});
   box.append(el('div', {className: 'face', innerHTML: ball(me.quest, mood)}), el('h2', {textContent: `${L.zh} ${L.en}`}),
     el('p', {className: 'streak', textContent: me.streak > 1 ? `🔥 连对 ${me.streak} 题` : ' '}),
-    el('ul', {}, ...facts.map(([a, b], i) => el('li', {className: n > i ? '' : 'shut'}, el('small', {textContent: a}), n > i ? b : '🔒 答对题就打开'))));
+    el('ul', {}, ...facts.map(([a, b], i) => el('li', {className: n > i || me.over ? '' : 'shut'}, el('small', {textContent: a}), n > i || me.over ? b : '🔒 答对题就打开'))));
   $('screen').classList.add('quest'); $('screen').replaceChildren(box);
 }
 function questNext() {
   const me = run;
   if (!me || !me.quest) return;
   me.touched = Date.now();
+  if (me.i === 1 && me.demos) { me.plan.length = me.cues.length = 2; }   // two are enough when they came with demonstrations
   if (++me.i >= me.cues.length) { questEnd(); return; }
   const want = me.plan[me.i];
   let c;
@@ -245,19 +247,26 @@ function questSettled(clean) {
 function questEnd() {
   const me = run, L = LANDS[me.quest], p = progress(), got = me.stars.size;
   me.asking = -1; me.i = me.cues.length; me.record.ended = true;
-  p.stamps[me.quest] = Math.max(p.stamps[me.quest] || 0, got); keep(QKEY, p);
+  me.over = true;
+  p.stamps[me.quest] = Math.max(p.stamps[me.quest] || 0, got); p.visits = (p.visits || 0) + 1; p.done = today(); keep(QKEY, p);
   record(me); drawPath(); drawCard('happy');
-  const say = `你拿到了${L.zh}的印章！`;
-  const next = Object.keys(LANDS).filter(k => !p.stamps[k]);
-  panel(false, el('h2', {textContent: say}), el('p', {textContent: `你亮了 ${got} 颗星${me.best > 1 ? `，最多连对 ${me.best} 题` : ''}。`}),
-    el('p', {className: 'mut', textContent: next.length ? `还有 ${next.length} 个国家在等你。` : '八个国家都去过了！再去一次，题目会不一样。'}),
-    el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '下一个国家', onclick: () => openQuest(oneOf(next.length ? next : Object.keys(LANDS).filter(k => k !== me.quest)))}), el('button', {type: 'button', textContent: '回到首页', onclick: goHome})));
+  const say = `任务完成！你拿到了${L.zh}的印章！`, gift = nextReward();
+  panel(false, el('h2', {textContent: '🎉 ' + say}), el('p', {textContent: '现在是奖励时间。'}),
+    el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '🎬 看奖励视频', onclick: () => { const q = progress(); q.gifts = (q.gifts || 0) + 1; keep(QKEY, q); openVideo(gift); }}), el('button', {type: 'button', textContent: '今天到这里', onclick: goHome})));
   speak(say);
 }
-function questShelf() {
-  const p = progress();
-  return Object.keys(LANDS).map(k => el('button', {type: 'button', className: 'land', onclick: () => openQuest(k)},
-    el('span', {innerHTML: ball(k, p.stamps[k] ? 'happy' : 'calm')}), el('b', {textContent: LANDS[k].zh}), el('small', {textContent: p.stamps[k] ? `⭐ ${p.stamps[k]}` : LANDS[k].en})));
+function nextReward() {   // approved rewards and videos a parent added on this device, in turn; until there are any, the next short piece of the film
+  const all = [...REWARDS, ...saved().map(v => ({id: v.id, title: v.title}))], n = progress().gifts || 0;
+  const v = all.length ? all[n % all.length] : {id: VIDEOS[0].id, title: VIDEOS[0].title, start: n % 5 * 120, end: n % 5 * 120 + 120};
+  return {...v, reward: true, cues: []};
+}
+let allLands = false;
+function questShelf() {   // three to choose from, so there is no long list to finish
+  const p = progress(), keys = Object.keys(LANDS), at = (p.visits || 0) * 3 % keys.length;
+  $('task').textContent = p.done === today() ? '✅ 今天的任务完成了！想玩可以再选一个。' : '今天的任务：选一个国家，答两三题，就看视频。';
+  $('more').textContent = allLands ? '少一点' : '更多国家';
+  return (allLands ? keys : [0, 1, 2].map(i => keys[(at + i) % keys.length])).map(k => el('button', {type: 'button', className: 'land', onclick: () => openQuest(k)},
+    el('span', {innerHTML: ball(k, p.stamps[k] ? 'happy' : 'calm')}), el('b', {textContent: LANDS[k].zh}), el('small', {textContent: p.stamps[k] ? '✅ 去过了' : LANDS[k].en})));
 }
 
 /* ---------- Typing a number ---------- */
@@ -275,6 +284,7 @@ function example(c) {   // one worked out, all at once
   return el('div', {className: 'hint'}, el('b', {textContent: '看一个例子 Example'}), line(x.q), ...figure(x), line(x.w[0]));
 }
 function demo(c, then) {   // show how, one step at a time and read aloud; in math then do one together
+  run.demos = true;
   const me = run, steps = [], box = el('div', {className: 'demo'});
   if (c.sub === 'zh') {
     const [pic, a, aEn, b, bEn] = DEMOS[c.sk]; EN[a] = aEn; EN[b] = bEn;
