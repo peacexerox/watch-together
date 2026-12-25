@@ -41,6 +41,8 @@ button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .opts,.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .opt{display:grid;gap:6px;align-content:start}
 .pick,.idea{display:grid;gap:4px;justify-items:center;align-content:center;padding:10px 6px;font-size:20px;line-height:1.25;text-align:center;min-height:104px;height:100%}
+.plain .pick{min-height:64px;font-size:24px}
+.word.long{font-size:32px;line-height:1.4}
 .pic{font-size:42px;line-height:1.1}
 .pic svg{width:58px;height:58px;display:block}
 .pick.right{background:var(--glow);border-color:var(--gold)}
@@ -50,7 +52,7 @@ button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .pair{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .line+.line,.line+p{margin-top:10px}
 .idea{min-height:88px;font-size:17px}
-.qpic{font-size:52px;line-height:1.1}
+.qpic{flex:none;font-size:52px;line-height:1.1}
 .q{display:flex;gap:12px;align-items:center}
 .gl{font:inherit;color:inherit;background:none;border:0;border-bottom:3px dotted var(--blue);border-radius:0;min-height:0;padding:0 1px}
 .gloss{min-height:1.5em;color:var(--mut);font-size:17px;margin-top:4px}
@@ -58,6 +60,7 @@ button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .word{font-size:64px;line-height:1.15;font-weight:700;margin:14px 0 2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .fb{font-weight:600}.fb:empty{display:none}#nav{flex:none}
+form+form{margin-top:18px}
 form{display:grid;gap:14px;background:var(--card);border-radius:20px;padding:20px;max-width:620px}
 label{display:grid;gap:5px;font-weight:600}
 input,select{font:inherit;color:var(--ink);background:var(--no);border:2px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
@@ -96,6 +99,10 @@ a{color:inherit}
       <button class="go">Add video</button>
     </form>
     <ul class="mine" id="mine"></ul>
+    <form id="levelform">
+      <label>Question level on this device
+        <select id="level"><option value="standard">Standard: compare, explain, join ideas, retell</option><option value="easier">Easier: simple words and choices</option></select></label>
+    </form>
     <form id="passform">
       <h2>Family passcode</h2>
       <p class="mut">Type the passcode from the 口令 tab of the record sheet, once on each device. Without it, sessions wait on this device.</p>
@@ -112,6 +119,7 @@ a{color:inherit}
 
 <script>
 /* ---------- Videos and their questions ----------
+   Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
    at: seconds. Types:
    choice: q, options (the first one is correct; the page shuffles them)
    say:    q, word (practise saying it aloud)
@@ -124,6 +132,24 @@ a{color:inherit}
 const bunny = ears => `<svg viewBox="0 0 64 64" fill="#d9c7b8" stroke="#6b5344" stroke-width="2.5">${ears}<circle cx="32" cy="44" r="16"/><g fill="#3b2c22" stroke="none"><circle cx="26" cy="42" r="2.5"/><circle cx="38" cy="42" r="2.5"/><circle cx="32" cy="49" r="2"/></g></svg>`;
 const VIDEOS = [
   {id:'aqz-KE-bpKQ', title:'大兔子 Big Buck Bunny', cues:[
+    {at:60, type:'choice', test:true, pic:'🐰', q:'和真的兔子比，这只兔子怎么样？', py:'Hé zhēn de tùzi bǐ, zhè zhī tùzi zěnmeyàng?', en:'Compared with a real rabbit, what is this rabbit like?',
+     words:{'真的':'zhēn de · real','比':'bǐ · compare','怎么样':'zěnmeyàng · what is it like'}, easy:'真的兔子很小。这只兔子呢？',
+     options:['大得多','小得多','一样大'], pics:['🐘','🐭','⚖️'], tip:'真的兔子可以抱在手里。这只呢？', why:'“大得多”就是大很多。可以说：它比真的兔子大得多。'},
+    {at:150, type:'choice', test:true, pic:'🤫', q:'“安静”的反义词是什么？', py:'“Ānjìng” de fǎnyìcí shì shénme?', en:'What is the opposite of “ānjìng”?',
+     words:{'安静':'ānjìng · quiet','反义词':'fǎnyìcí · opposite word'}, easy:'没有声音，叫安静。有很多很大的声音，叫什么？',
+     options:['吵闹','快乐','干净'], pics:['📢','😀','🧼'], tip:'反义词的意思正好相反，像“大”和“小”。', why:'“吵闹”就是声音很大、很乱。森林早上很安静，后来变得吵闹。'},
+    {at:240, type:'talk', pic:'💭', q:'兔子现在心情怎么样？用“因为……所以……”说一说。', py:'Tùzi xiànzài xīnqíng zěnmeyàng? Yòng “yīnwèi… suǒyǐ…” shuō yì shuō.', en:'How does the rabbit feel now? Answer with “because… so…”.',
+     words:{'现在':'xiànzài · now','心情':'xīnqíng · mood','因为':'yīnwèi · because','所以':'suǒyǐ · so'}, easy:'兔子开心吗？为什么？',
+     tip:'可以这样说：因为……，所以兔子很……', ideas:[['😊','开心','因为天气很好，所以兔子很开心。'],['😠','生气','因为有人欺负它，所以兔子很生气。'],['😢','难过','因为朋友受伤了，所以兔子很难过。']]},
+    {at:330, type:'choice', test:true, pic:'🧩', q:'兔子很大，（　）很温柔。哪个词最合适？', py:'Tùzi hěn dà, (   ) hěn wēnróu. Nǎge cí zuì héshì?', en:'The rabbit is big, (   ) very gentle. Which word fits best?',
+     words:{'温柔':'wēnróu · gentle','词':'cí · word','合适':'héshì · fitting'}, easy:'很大的动物常常有点可怕。这只兔子不可怕。中间放哪个词？',
+     options:['但是','因为','所以'], tip:'前面和后面的意思不一样，像转了一个弯。', why:'意思转弯的时候，用“但是”。'},
+    {at:420, type:'say', pic:'🐰', q:'听一听，再读这个句子。', py:'Tùzi búdàn hěn dà, érqiě hěn cōngming.', en:'Listen, then read this sentence aloud.', word:'兔子不但很大，而且很聪明。',
+     words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：兔子不但很大……而且很聪明。', why:'“不但……而且……”是说两件事都对。你也可以用它说一说自己。'},
+    {at:510, type:'talk', pic:'📖', q:'用三句话讲一讲这个故事：先……，然后……，最后……', py:'Yòng sān jù huà jiǎng yì jiǎng zhège gùshi: xiān…, ránhòu…, zuìhòu…', en:'Tell this story in three sentences: first…, then…, finally…',
+     words:{'三句话':'sān jù huà · three sentences','故事':'gùshi · story','然后':'ránhòu · then','最后':'zuìhòu · finally'}, easy:'一开始怎么样？后来呢？现在呢？',
+     tip:'可以这样说：先，兔子……。然后，……。最后，……。', ideas:[['1️⃣','先','先，兔子走出来看花和蝴蝶。'],['2️⃣','然后','然后，有几只小动物欺负它。'],['3️⃣','最后','最后，兔子想了一个办法。']]}
+  ], easier:[
     {at:60, type:'choice', pic:'🐰', q:'这个故事发生在哪里？', py:'Zhège gùshi fāshēng zài nǎlǐ?', en:'Where does this story happen?',
      words:{'故事':'gùshi · story','发生':'fāshēng · happens','哪里':'nǎlǐ · where'}, easy:'兔子在什么地方？是有很多树，还是有很多水？',
      options:['森林','学校','海边'], pics:['🌳','🏫','🏖️'], tip:'看看四周，有很多很多树。', why:'森林就是有很多树的地方。'},
@@ -141,6 +167,18 @@ const VIDEOS = [
   ]}
 ];
 const GENERAL = [
+  {type:'talk', pic:'🎬', q:'刚才发生了什么？用“先……，然后……”说一说。', py:'Gāngcái fāshēngle shénme? Yòng “xiān…, ránhòu…” shuō yì shuō.', en:'What just happened? Answer with “first…, then…”.', words:{'刚才':'gāngcái · just now','发生':'fāshēng · happen','然后':'ránhòu · then'},
+   easy:'你刚刚看到他们在做什么？', tip:'可以这样说：先……，然后……', ideas:[['💬','说话','先，有人说话。'],['🏃','跑','然后，有人跑了。'],['😄','笑','然后，大家都笑了。']]},
+  {type:'talk', pic:'💭', q:'你觉得接下来会怎么样？为什么？', py:'Nǐ juéde jiē xiàlái huì zěnmeyàng? Wèishénme?', en:'What do you think will happen next? Why?', words:{'觉得':'juéde · think','接下来':'jiē xiàlái · next','为什么':'wèishénme · why'},
+   easy:'猜一猜，后面是开心的，还是难过的？', tip:'可以这样说：我觉得会……，因为……', ideas:[['😀','很开心','我觉得会很开心。'],['😢','很难过','我觉得会很难过。'],['😂','很好笑','我觉得会很好笑。']]},
+  {type:'talk', pic:'⭐', q:'你觉得谁最有意思？用“不但……而且……”说一说。', py:'Nǐ juéde shéi zuì yǒu yìsi? Yòng “búdàn… érqiě…” shuō yì shuō.', en:'Who do you find most interesting? Answer with “not only… but also…”.', words:{'有意思':'yǒu yìsi · interesting','不但':'búdàn · not only','而且':'érqiě · but also'},
+   easy:'你最喜欢谁？说两个原因。', tip:'可以这样说：他不但……，而且……', ideas:[['🧠','聪明','他不但聪明，而且勇敢。'],['😂','好笑','他不但好笑，而且可爱。'],['🤝','帮助别人','他不但聪明，而且帮助别人。']]},
+  {type:'talk', pic:'🙋', q:'如果你在那里，你会怎么做？', py:'Rúguǒ nǐ zài nàlǐ, nǐ huì zěnme zuò?', en:'If you were there, what would you do?', words:{'如果':'rúguǒ · if','那里':'nàlǐ · there','怎么做':'zěnme zuò · do what'},
+   easy:'你也在里面。你想做什么？', tip:'可以这样说：如果我在那里，我会……', ideas:[['🤝','帮忙','如果我在那里，我会帮忙。'],['❓','问问题','如果我在那里，我会问一个问题。'],['🎉','一起玩','如果我在那里，我会一起玩。']]},
+  {type:'talk', pic:'🔗', q:'这让你想到自己的什么事？', py:'Zhè ràng nǐ xiǎngdào zìjǐ de shénme shì?', en:'What in your own life does this remind you of?', words:{'想到':'xiǎngdào · think of','自己':'zìjǐ · yourself'},
+   easy:'你也做过这样的事吗？', tip:'可以这样说：这让我想到有一次，我……', ideas:[['🏫','学校','这让我想到学校里的一件事。'],['🏠','家里','这让我想到家里的一件事。'],['👫','朋友','这让我想到我和朋友的一件事。']]}
+];
+const GENERAL_EASIER = [
   {type:'talk', pic:'🎬', q:'刚才发生了什么？', py:'Gāngcái fāshēngle shénme?', en:'What just happened?', words:{'刚才':'gāngcái · just now','发生':'fāshēng · happen'},
    easy:'你刚刚看到他们在做什么？', tip:'可以这样说：我看到有人……', ideas:[['💬','说话','我看到有人说话。'],['🏃','跑','我看到有人跑。'],['😄','笑','我看到有人笑。']]},
   {type:'talk', pic:'👀', q:'你看到了谁？', py:'Nǐ kàndàole shéi?', en:'Who did you see?', words:{'看到':'kàndào · see','谁':'shéi · who'},
@@ -155,6 +193,57 @@ const GENERAL = [
 /* English for every line that can be replayed. A cue with test:true hides the English of its choices
    until it is answered; use that when the question tests what a word means. */
 const EN = {
+  "大得多": "much bigger",
+  "小得多": "much smaller",
+  "一样大": "the same size",
+  "真的兔子很小。这只兔子呢？": "Real rabbits are small. What about this one?",
+  "真的兔子可以抱在手里。这只呢？": "You can hold a real rabbit in your arms. What about this one?",
+  "“大得多”就是大很多。可以说：它比真的兔子大得多。": "“Dà de duō” means a lot bigger. You can say: It is much bigger than a real rabbit.",
+  "没有声音，叫安静。有很多很大的声音，叫什么？": "When there is no sound, it is quiet. What do we call it when there are lots of loud sounds?",
+  "吵闹": "noisy",
+  "快乐": "happy",
+  "干净": "clean",
+  "反义词的意思正好相反，像“大”和“小”。": "Opposite words mean the reverse of each other, like “big” and “small”.",
+  "“吵闹”就是声音很大、很乱。森林早上很安静，后来变得吵闹。": "“Noisy” means loud and messy sounds. The forest was quiet in the morning, then it became noisy.",
+  "兔子开心吗？为什么？": "Is the rabbit happy? Why?",
+  "可以这样说：因为……，所以兔子很……": "You can say: Because …, the rabbit is …",
+  "因为天气很好，所以兔子很开心。": "Because the weather is nice, the rabbit is happy.",
+  "因为有人欺负它，所以兔子很生气。": "Because someone is bullying it, the rabbit is angry.",
+  "因为朋友受伤了，所以兔子很难过。": "Because its friend got hurt, the rabbit is sad.",
+  "很大的动物常常有点可怕。这只兔子不可怕。中间放哪个词？": "Very big animals are often a bit scary. This rabbit is not scary. Which word goes in the middle?",
+  "但是": "but",
+  "因为": "because",
+  "所以": "so",
+  "前面和后面的意思不一样，像转了一个弯。": "The two parts do not go the same way. It is like taking a turn.",
+  "意思转弯的时候，用“但是”。": "When the meaning takes a turn, use “but”.",
+  "兔子不但很大，而且很聪明。": "The rabbit is not only big, but also clever.",
+  "一段一段地读：兔子不但很大……而且很聪明。": "Read it piece by piece: The rabbit is not only big… but also clever.",
+  "“不但……而且……”是说两件事都对。你也可以用它说一说自己。": "“Not only… but also…” means both things are true. You can use it to talk about yourself too.",
+  "一开始怎么样？后来呢？现在呢？": "What was it like at the start? And after that? And now?",
+  "可以这样说：先，兔子……。然后，……。最后，……。": "You can say: First, the rabbit … Then, … Finally, …",
+  "先，兔子走出来看花和蝴蝶。": "First, the rabbit comes out to look at the flowers and butterflies.",
+  "然后，有几只小动物欺负它。": "Then, some small animals bully it.",
+  "最后，兔子想了一个办法。": "Finally, the rabbit thinks of a plan.",
+  "可以这样说：先……，然后……": "You can say: First …, then …",
+  "先，有人说话。": "First, someone talked.",
+  "然后，有人跑了。": "Then, someone ran.",
+  "然后，大家都笑了。": "Then, everyone laughed.",
+  "可以这样说：我觉得会……，因为……": "You can say: I think it will be …, because …",
+  "你最喜欢谁？说两个原因。": "Who do you like best? Give two reasons.",
+  "可以这样说：他不但……，而且……": "You can say: They are not only …, but also …",
+  "他不但聪明，而且勇敢。": "They are not only clever, but also brave.",
+  "他不但好笑，而且可爱。": "They are not only funny, but also cute.",
+  "他不但聪明，而且帮助别人。": "They are not only clever, but also help others.",
+  "你也在里面。你想做什么？": "You are in the story too. What do you want to do?",
+  "可以这样说：如果我在那里，我会……": "You can say: If I were there, I would …",
+  "如果我在那里，我会帮忙。": "If I were there, I would help.",
+  "如果我在那里，我会问一个问题。": "If I were there, I would ask a question.",
+  "如果我在那里，我会一起玩。": "If I were there, I would play too.",
+  "你也做过这样的事吗？": "Have you ever done something like this?",
+  "可以这样说：这让我想到有一次，我……": "You can say: This reminds me of a time when I …",
+  "这让我想到学校里的一件事。": "This reminds me of something at school.",
+  "这让我想到家里的一件事。": "This reminds me of something at home.",
+  "这让我想到我和朋友的一件事。": "This reminds me of something with my friend.",
   '森林':'forest','学校':'school','海边':'the seaside','长长的':'long','方方的':'square','没有耳朵':'no ears','兔子':'rabbit','松鼠':'squirrel',
   '兔子在什么地方？是有很多树，还是有很多水？':'Where is the rabbit? Are there lots of trees, or lots of water?',
   '看看四周，有很多很多树。':'Look around. There are lots and lots of trees.',
@@ -214,13 +303,13 @@ const synth = window.speechSynthesis;
 function speak(text, rate = .85, lang = 'zh-CN', after = false) {
   if (!synth) return;
   if (!after) synth.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(text.replace('（　）', '什么'));
   u.lang = lang; u.rate = rate;
   const v = lang === 'zh-CN' && synth.getVoices().find(v => /^(zh|cmn)[-_]?(CN|Hans)/i.test(v.lang));
   if (v) u.voice = v;
   synth.speak(u);
 }
-function sayEn(text) { speak(text.replace('tùzi', 'too-dzuh').replace('sōngshǔ', 'song-shoo'), .85, 'en-US'); }
+function sayEn(text) { speak(text.replace(/\(\s*\)/, 'blank').replace('ānjìng', 'ahn-jing').replace('Dà de duō', 'Dah duh dwor').replace('tùzi', 'too-dzuh').replace('sōngshǔ', 'song-shoo'), .85, 'en-US'); }
 function replay(zh, en, used = () => {}) {   // a pair of replay buttons, usable as often as wanted
   let n = 0;
   const b = (label, name, fn) => el('button', {type: 'button', className: 'ear', textContent: '▶ ' + label, ariaLabel: `${name}：${zh}`, onclick: fn});
@@ -238,7 +327,8 @@ function hush() { if (synth) synth.cancel(); }
    Every session is kept in this browser until the receiver confirms it, so closing the page
    or losing the connection loses nothing. The receiver only accepts records; it never returns any. */
 const RECORD_URL = 'https://script.google.com/macros/s/AKfycbxVnIwWZ76JLqJaM6GK7aueNwi_TJzx1siKwWo3EUQ_E_vpry-74Urr3Nud1fyzc0IG/exec';
-const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'watch-together-pass';
+const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'watch-together-pass', LEVEL = 'watch-together-level';
+const easierLevel = () => read(LEVEL, 'standard') === 'easier';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const giveUp = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
@@ -343,7 +433,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 async function openVideo(video) {
   closeVideo();
-  const me = run = {video, cues: (video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video)};
+  const me = run = {video, cues: ((easierLevel() && video.easier) || video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video)};
   show('watch', video.title);
   drawPath(); idle();
   panel(false, el('h2', {textContent: '正在打开视频…'}));
@@ -372,8 +462,9 @@ function buildGeneral(me) {   // videos a parent added: spread general questions
   const len = me.player.getDuration();
   if (!len) return;
   const gap = Math.max(me.video.gap || 120, len / (MAX_CUES + 1));
-  for (let t = gap, i = 0; t < len - 10; t += gap, i++) me.cues.push({...GENERAL[i % GENERAL.length], at: t});
-  if (!me.cues.length && len > 20) me.cues.push({...GENERAL[0], at: len - 10});
+  const set = easierLevel() ? GENERAL_EASIER : GENERAL;
+  for (let t = gap, i = 0; t < len - 10; t += gap, i++) me.cues.push({...set[i % set.length], at: t});
+  if (!me.cues.length && len > 20) me.cues.push({...set[0], at: len - 10});
   drawPath();
 }
 function tick(me) {
@@ -462,12 +553,13 @@ function ask(i) {
     }}));
     rest = rest.slice(rest.indexOf(w) + w.length);
   }
+  if (!c.pics) box.classList.add('plain');
   const nodes = [el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), gloss];
 
   if (c.type === 'choice') {
     const right = c.options[0];
     shuffle(c.options).forEach(o => {
-      const b = el('button', {type: 'button', className: 'pick'}, el('span', {className: 'pic', ariaHidden: 'true', innerHTML: c.pics[c.options.indexOf(o)]}), el('span', {textContent: o}));
+      const b = el('button', {type: 'button', className: 'pick'}, ...(c.pics ? [el('span', {className: 'pic', ariaHidden: 'true', innerHTML: c.pics[c.options.indexOf(o)]})] : []), el('span', {textContent: o}));
       b.dataset.o = o;
       b.onclick = () => {
         if (o === right) {
@@ -482,7 +574,7 @@ function ask(i) {
     });
     nodes.push(tools, hint, box);
   } else {
-    if (c.type === 'say') nodes.push(el('p', {className: 'word', textContent: c.word}));
+    if (c.type === 'say') nodes.push(el('p', {className: 'word' + (c.word.length > 5 ? ' long' : ''), textContent: c.word}));
     const said = el('button', {type: 'button', className: 'go', textContent: '我说好了'});
     said.onclick = () => { said.remove(); const praise = pick(PRAISE.said); win(praise); explain(c.why); speak(praise + (c.why || '')); };
     if (c.type === 'talk') explain(c.tip);
@@ -506,7 +598,7 @@ function resume() {
   run.player.playVideo();
 }
 function finish() {
-  const me = run, words = me.cues.filter((c, i) => c.word && me.stars.has(i)).map(c => c.word);
+  const me = run, words = me.cues.filter((c, i) => c.word && c.word.length < 6 && me.stars.has(i)).map(c => c.word);
   me.asking = -1; me.record.ended = true; record(me); drawPath();
   const got = me.stars.size, cheer = !got ? '下次也来答一答吧！' : got === me.cues.length ? '每颗星都亮了，太棒了！' : '每答一题，中文就更棒一点！';
   const nodes = [el('h2', {textContent: '看完了！'}), el('p', {textContent: `你亮了 ${got} 颗星。${cheer}`})];
@@ -530,12 +622,12 @@ function goHome() {
   $('shelf').replaceChildren(...[...VIDEOS, ...saved()].map(v =>
     el('button', {type: 'button', className: 'vid', onclick: () => openVideo(v)},
       el('img', {src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: ''}),
-      el('span', {}, v.title, el('small', {textContent: v.cues ? `${v.cues.length} 个问题` : '边看边说'})))));
+      el('span', {}, v.title, el('small', {textContent: v.cues ? `${((easierLevel() && v.easier) || v.cues).length} 个问题` : '边看边说'})))));
   show('home', '一起看');
 }
 function goParent() {
   $('addmsg').textContent = '';
-  drawMine(); drawSync(); $('norec').checked = read(NOREC, false); show('parent', 'Parents');
+  drawMine(); drawSync(); $('norec').checked = read(NOREC, false); $('level').value = read(LEVEL, 'standard'); show('parent', 'Parents');
 }
 function drawMine() {
   $('mine').replaceChildren(...saved().map(v => el('li', {}, v.title,
@@ -552,6 +644,7 @@ $('add').onsubmit = e => {
   e.target.reset(); drawMine();
   $('addmsg').textContent = 'Added. Play it once yourself first, because some videos do not allow playing on other sites.';
 };
+$('level').onchange = e => keep(LEVEL, e.target.value);
 $('norec').onchange = e => { keep(NOREC, e.target.checked); drawSync(); };
 $('passform').onsubmit = e => { e.preventDefault(); savePass($('pass').value.trim()); };
 goHome(); send();
