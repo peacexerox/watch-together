@@ -149,9 +149,9 @@ a{color:inherit}
   Videos play through YouTube API Services, under the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. This page has no accounts, ads or advertising trackers. It sends the video or quest title, watching time and answers to its owner's private Google Sheet, with no name attached. Added videos and question levels are saved only in this browser.
 </footer>
 
-<script src="pinyin.js?v=16"></script>
-<script src="bank.js?v=16"></script>
-<script src="quest.js?v=16"></script>
+<script src="pinyin.js?v=17"></script>
+<script src="bank.js?v=17"></script>
+<script src="quest.js?v=17"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -581,10 +581,15 @@ function aloud(text, lang) {   // signs and fractions as words
   const zh = lang === 'zh-CN';
   return text.replace(/(\d+)\/(\d+)/g, zh ? '$2分之$1' : '$1 over $2').replace(/×/g, zh ? '乘' : ' times ').replace(/÷/g, zh ? '除以' : ' divided by ').replace(/−/g, zh ? '减' : ' minus ').replace(/\+/g, zh ? '加' : ' plus ').replace(/ = /g, zh ? '等于' : ' equals ');
 }
+const SAME = [   // characters with two readings: the voice gets one that sounds the same and has only one reading; the page still shows the right one
+  [/长大的“长”/g, '掌大的“掌”'], [/“音乐”的“乐”/g, '“音月”的“月”'], [/家长/g, '家掌'], [/长(?=大|在水)/g, '掌'], [/长/g, '常'], [/数(?=一数|一排|东西|“几遍)|(?<=数一|往[前后])数/g, '暑'], [/种(?=水稻|在水|了很多)/g, '众'], [/时差/g, '时插'],
+  [/zhǎng/g, '掌'], [/cháng/g, '常'], [/yuè/g, '月'], [/lè/g, '乐']
+];
+const steady = text => SAME.reduce((t, [from, to]) => t.replace(from, to), text);
 function speak(text, rate = .85, lang = 'zh-CN', after = false) {
   if (!synth) return;
   if (!after) synth.cancel();
-  const u = new SpeechSynthesisUtterance(aloud(text.replace('（　）', '什么'), lang));
+  const u = new SpeechSynthesisUtterance(lang === 'zh-CN' ? steady(aloud(text.replace('（　）', '什么'), lang)) : aloud(text, lang));
   u.lang = lang; u.rate = rate;
   const v = lang === 'zh-CN' && synth.getVoices().find(v => /^(zh|cmn)[-_]?(CN|Hans)/i.test(v.lang));
   if (v) u.voice = v;
@@ -728,7 +733,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 16;
+const BUILD = 17;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
