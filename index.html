@@ -99,6 +99,10 @@ a{color:inherit}
 .hint .hint{background:var(--card);margin:0 0 10px}
 .demo>*+*{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .demo{margin-top:10px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#dial{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;height:calc(60px + env(safe-area-inset-bottom));padding:0 18px env(safe-area-inset-bottom);background:var(--card);border-top:2px solid var(--line);font-size:16px;z-index:5}
+#dial label{display:contents}#dial input{width:min(300px,34vw);height:44px;padding:0;border:0;background:none;accent-color:var(--blue)}#dial output{min-width:9.5em;font-weight:600;line-height:1.25}
+@media(max-width:560px){#dial .lab{display:none}#dial{font-size:15px;gap:10px}}
 [data-en]::after{content:attr(data-en);display:block;font-size:max(.7em,14px);line-height:1.3;font-weight:500;opacity:.85}
 h1[data-en]::after,h2[data-en]::after{font-size:17px}
 #nav{font-size:20px}
@@ -107,6 +111,7 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 .say{color:var(--mut);font-size:17px;line-height:1.4;margin-top:4px}
 .say+.say{color:var(--ink)}
 .pick small{font-size:15px;font-weight:500;color:var(--mut)}
+.trick{margin-top:12px;padding:10px 12px;background:var(--glow);border-radius:12px}
 .how{font-weight:600;margin-top:12px}
 .pad .how{grid-column:1/-1;margin:0}
 .pad:not(.ready) button:not(.go){border-color:var(--gold);background:var(--glow)}
@@ -163,9 +168,11 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
   Videos play through YouTube API Services, under the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. This page has no accounts, ads or advertising trackers. It sends the video or quest title, watching time and answers to its owner's private Google Sheet, with no name attached. Added videos and question levels are saved only in this browser.
 </footer>
 
-<script src="pinyin.js?v=18"></script>
-<script src="bank.js?v=18"></script>
-<script src="quest.js?v=18"></script>
+<div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
+
+<script src="pinyin.js?v=19"></script>
+<script src="bank.js?v=19"></script>
+<script src="quest.js?v=19"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -182,7 +189,7 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 const bunny = ears => `<svg viewBox="0 0 64 64" fill="#d9c7b8" stroke="#6b5344" stroke-width="2.5">${ears}<circle cx="32" cy="44" r="16"/><g fill="#3b2c22" stroke="none"><circle cx="26" cy="42" r="2.5"/><circle cx="38" cy="42" r="2.5"/><circle cx="32" cy="49" r="2"/></g></svg>`;
 const VIDEOS = [
   {id:'RAmZ2C-C8v8', title:'糖葫芦 Tanghulu', cues:[
-    {at:56, up:{type:'choice', test:true, pic:"🍡", q:"一串糖葫芦有 6 个水果。做 7 串，一共要多少个水果？", en:"One stick has 6 pieces of fruit. How many pieces do 7 sticks need?", words:{"一串": "yí chuàn · one stick", "一共": "yígòng · altogether"}, easy:"每串 6 个，有 7 串。用乘法。", options:["42 个", "13 个", "36 个"], tip:"6 乘 7 等于多少？", why:"6 × 7 = 42，一共要 42 个水果。"}, type:'choice', pic:'🍡', q:'草莓和葡萄，哪个比较大？', py:'Cǎoméi hé pútao, nǎge bǐjiào dà?', en:'Strawberries and grapes: which are bigger?', words:{'草莓':'cǎoméi · strawberry','葡萄':'pútao · grape','比较':'bǐjiào · more, comparatively'}, easy:'看看红色的水果，再看看绿色的水果。', options:['草莓比较大','葡萄比较大','一样大'], pics:['🍓','🍇','⚖️'], tip:'红色的是草莓，绿色的是葡萄。', why:'可以说：草莓比葡萄大。'},
+    {at:56, up:{type:'choice', test:true, pic:"🍡", q:"一串糖葫芦有 6 个水果。做 7 串，一共要多少个水果？", en:"One stick has 6 pieces of fruit. How many pieces do 7 sticks need?", words:{"一串": "yí chuàn · one stick", "一共": "yígòng · altogether"}, easy:"每串 6 个，有 7 串。用乘法。", options:["42 个", "32 个", "36 个"], tip:"6 乘 7 等于多少？", why:"6 × 7 = 42，一共要 42 个水果。"}, type:'choice', pic:'🍡', q:'草莓和葡萄，哪个比较大？', py:'Cǎoméi hé pútao, nǎge bǐjiào dà?', en:'Strawberries and grapes: which are bigger?', words:{'草莓':'cǎoméi · strawberry','葡萄':'pútao · grape','比较':'bǐjiào · more, comparatively'}, easy:'看看红色的水果，再看看绿色的水果。', options:['草莓比较大','葡萄比较大','一样大'], pics:['🍓','🍇','⚖️'], tip:'红色的是草莓，绿色的是葡萄。', why:'可以说：草莓比葡萄大。'},
     {at:82, up:{type:'choice', test:true, pic:"🫧", q:"（　）糖水很烫，（　）要等它凉了再吃。哪一组最合适？", en:"(   ) the sugar is very hot, (   ) wait until it cools before eating. Which pair fits best?", words:{"糖水": "tángshuǐ · sugar water", "烫": "tàng · very hot", "凉": "liáng · cool"}, easy:"前面说原因，后面说怎么做。", options:["因为……所以……", "虽然……但是……", "不但……而且……"], tip:"为什么要等？", why:"糖水很烫是原因，等它凉是结果。"}, type:'choice', test:true, pic:'🫧', q:'糖水开了，（　）锅里有很多泡泡。哪个词最合适？', py:'Tángshuǐ kāi le, (   ) guō lǐ yǒu hěn duō pàopao. Nǎge cí zuì héshì?', en:'The sugar water is boiling, (   ) there are many bubbles in the pot. Which word fits best?', words:{'锅':'guō · pot','泡泡':'pàopao · bubbles','糖水':'tángshuǐ · sugar water','开了':'kāi le · is boiling'}, easy:'水开了，就会有泡泡。中间放哪个词？', options:['所以','但是','因为'], tip:'前面是原因，后面是结果。', why:'后面说的是结果，用“所以”。'},
     {at:114, up:{type:'choice', test:true, pic:"🍓", q:"有 24 个草莓，每串用 4 个。做好以后送给朋友 2 串，还剩几串？", en:"There are 24 strawberries, 4 on each stick. After giving 2 sticks to a friend, how many sticks are left?", words:{"每串": "měi chuàn · each stick", "送给": "sònggěi · give to", "还剩": "hái shèng · still left"}, easy:"分两步：先算做了几串，再减去送走的。", options:["4 串", "6 串", "8 串"], tip:"24 除以 4，再减 2。", why:"24 ÷ 4 = 6，6 − 2 = 4，还剩 4 串。"}, type:'say', pic:'🍊', q:'听一听，再读这个句子。', py:'Xiān bǎ shuǐguǒ chuàn qǐlái, zài guǒ shàng táng.', en:'Listen, then read this sentence aloud.', word:'先把水果串起来，再裹上糖。', words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：先把水果串起来……再裹上糖。', why:'“先……再……”说的是做事的顺序。'},
     {at:172, type:'talk', pic:'👩‍🍳', q:'糖葫芦是怎么做的？用“先……，然后……，最后……”说一说。', py:'Tánghúlu shì zěnme zuò de? Yòng “xiān…, ránhòu…, zuìhòu…” shuō yì shuō.', en:'How is tanghulu made? Answer with “first…, then…, finally…”.', words:{'糖葫芦':'tánghúlu · candied fruit on a stick','然后':'ránhòu · then','最后':'zuìhòu · finally'}, easy:'第一步做什么？第二步呢？', tip:'可以这样说：先洗水果，然后……，最后……', ideas:[['🍓','串水果','先把水果串起来。'],['🍯','煮糖','然后煮糖水。'],['😋','裹糖','最后给水果裹上糖。']]}
@@ -212,7 +219,7 @@ const VIDEOS = [
     {at:680, type:'talk', pic:'😋', q:'你想吃哪一个？', py:'Nǐ xiǎng chī nǎ yí gè?', en:'Which one would you like to eat?', words:{'想吃':'xiǎng chī · want to eat','哪一个':'nǎ yí gè · which one'}, easy:'蛋糕，还是水果？', tip:'可以这样说：我想吃……', ideas:[['🍰','蛋糕','我想吃蛋糕。'],['🥝','猕猴桃','我想吃猕猴桃。'],['🍓','草莓','我想吃草莓。']]}
   ]},
   {id:'_l96FOtqg0Y', title:'太聪明的猫 Cats That Are Too Smart', cues:[
-    {at:41, up:{type:'choice', test:true, pic:"🐱", q:"一只猫一天睡 14 个小时。一个星期一共睡多少个小时？", en:"A cat sleeps 14 hours a day. How many hours does it sleep in a week?", words:{"小时": "xiǎoshí · hour", "星期": "xīngqī · week"}, easy:"一个星期有 7 天，每天 14 个小时。", options:["98 个小时", "21 个小时", "84 个小时"], tip:"先算 10 乘 7，再算 4 乘 7。", why:"14 × 7 = 98，一个星期睡 98 个小时。"}, type:'choice', pic:'🐱', q:'这些猫在哪里？', py:'Zhèxiē māo zài nǎlǐ?', en:'Where are these cats?', words:{'这些':'zhèxiē · these','哪里':'nǎlǐ · where'}, easy:'白色的大盒子，里面冷冷的，放吃的。', options:['冰箱上面','床下面','门后面'], pics:['🧊','🛏️','🚪'], tip:'它们在很高的地方。', why:'可以说：猫在冰箱上面。'},
+    {at:41, up:{type:'choice', test:true, pic:"🐱", q:"一只猫一天睡 14 个小时。一个星期一共睡多少个小时？", en:"A cat sleeps 14 hours a day. How many hours does it sleep in a week?", words:{"小时": "xiǎoshí · hour", "星期": "xīngqī · week"}, easy:"一个星期有 7 天，每天 14 个小时。", trick:["只看末尾：4 × 7 = 28，所以答案的末尾一定是 8。如果有两个末尾都是 8，再估一估：10 × 7 = 70，还要再加 28。","Look at the last digit: 4 × 7 = 28, so the answer must end in 8. If two choices end in 8, estimate: 10 × 7 = 70, and 28 more."], options:["98 个小时", "88 个小时", "84 个小时"], tip:"先算 10 乘 7，再算 4 乘 7。", why:"14 × 7 = 98，一个星期睡 98 个小时。"}, type:'choice', pic:'🐱', q:'这些猫在哪里？', py:'Zhèxiē māo zài nǎlǐ?', en:'Where are these cats?', words:{'这些':'zhèxiē · these','哪里':'nǎlǐ · where'}, easy:'白色的大盒子，里面冷冷的，放吃的。', options:['冰箱上面','床下面','门后面'], pics:['🧊','🛏️','🚪'], tip:'它们在很高的地方。', why:'可以说：猫在冰箱上面。'},
     {at:90, up:{type:'choice', test:true, pic:"🙈", q:"主人找了很久，（　）没找到猫。哪个词最合适？", en:"The owner looked for a long time, (   ) did not find the cats. Which word fits best?", words:{"主人": "zhǔrén · owner", "很久": "hěn jiǔ · a long time"}, easy:"找了很久，应该找到。可是没找到。", options:["却", "所以", "因为"], tip:"意思转弯了，像“可是”。", why:"“却”的意思和“可是”差不多。"}, type:'talk', pic:'💭', q:'主人为什么没找到猫？用“因为……所以……”说一说。', py:'Zhǔrén wèishénme méi zhǎodào māo? Yòng “yīnwèi… suǒyǐ…” shuō yì shuō.', en:'Why did the owner not find the cats? Answer with “because… so…”.', words:{'主人':'zhǔrén · owner','找到':'zhǎodào · find','因为':'yīnwèi · because','所以':'suǒyǐ · so'}, easy:'猫藏得好不好？', tip:'可以这样说：因为猫……，所以主人没找到。', ideas:[['🙈','藏得好','因为猫藏得很好，所以主人没找到。'],['🤫','很安静','因为猫很安静，所以主人没找到。'],['⬆️','很高','因为猫在很高的地方，所以主人没找到。']]},
     {at:471, up:{type:'choice', test:true, pic:"🎈", q:"“猫把气球都弄破了。”换成“被”字句，哪一句对？", en:"“The cats popped all the balloons.” Which “bèi” sentence says the same?", words:{"气球": "qìqiú · balloon", "弄破": "nòng pò · pop, break"}, easy:"现在先说气球。是谁弄破的？", options:["气球都被猫弄破了。", "猫都被气球弄破了。", "气球把猫都弄破了。"], tip:"破了的是气球，放在最前面。", why:"“被”后面是做事的人或动物：气球被猫弄破了。"}, type:'say', pic:'🎈', q:'听一听，再读这个句子。', py:'Māo bǎ qìqiú dōu nòng pò le.', en:'Listen, then read this sentence aloud.', word:'猫把气球都弄破了。', words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：猫把气球……都弄破了。', why:'“把”后面是气球，再说气球怎么样了。'},
     {at:625, type:'talk', pic:'⭐', q:'哪只猫最聪明？用“不但……而且……”说一说。', py:'Nǎ zhī māo zuì cōngming? Yòng “búdàn… érqiě…” shuō yì shuō.', en:'Which cat is the smartest? Answer with “not only… but also…”.', words:{'最':'zuì · most','聪明':'cōngming · smart'}, easy:'你最喜欢哪只猫？它会做什么？', tip:'可以这样说：它不但……，而且……', ideas:[['🙈','会藏','它不但会藏，而且很安静。'],['🎈','会玩','它不但会玩气球，而且跑得快。'],['❤️','可爱','它不但聪明，而且可爱。']]}
@@ -288,6 +295,8 @@ const GENERAL_EASIER = [
 /* English for every line that can be replayed. A cue with test:true hides the English of its choices
    until it is answered; use that when the question tests what a word means. */
 const EN = {
+  "88 个小时": "88 hours",
+  "32 个": "32",
   "每串 6 个，有 7 串。用乘法。": "6 on each stick, 7 sticks. Multiply.",
   "6 乘 7 等于多少？": "What is 6 times 7?",
   "6 × 7 = 42，一共要 42 个水果。": "6 × 7 = 42, so 42 pieces of fruit.",
@@ -771,7 +780,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 18;
+const BUILD = 19;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -790,13 +799,26 @@ function freshen() {   // a newer version is out and nobody is in the middle of 
   try { if (sessionStorage.getItem('watch-together-build') === String(live.build)) return; sessionStorage.setItem('watch-together-build', live.build); } catch { return; }   // try once, so it cannot loop
   location.replace(location.pathname + '?b=' + live.build);
 }
-function cuesFor(video) {   // the video's own questions, and more in between where the wait would be long
+/* How often questions come in videos, set by the strip at the bottom edge. least: the shortest wait; long: a wait that gets more questions put in, about every `fill` seconds; gap: for videos a parent added. */
+const OFTEN = [{zh: '很少：约 5 分钟一题', en: 'Rarely: about 5 min', least: 280, gap: 2.5}, {zh: '少：约 3 分钟一题', en: 'Less: about 3 min', least: 165, gap: 1.5}, {zh: '一般：最多约 2 分钟', en: 'Normal: up to 2 min', least: 0, long: 125, fill: 100, gap: 1}, {zh: '多：约 1 分钟一题', en: 'More: about 1 min', least: 0, long: 75, fill: 60, gap: .5}];
+const FREQ = 'watch-together-often', often = () => OFTEN[read(FREQ, 2)] || OFTEN[2];
+function respace(me) {   // the strip was moved in the middle of a video: what was asked stays, what is ahead is laid out again
+  if (!me || me.quest || me.video.reward || !me.player) return;
+  if (me.asking >= 0) { me.later = true; return; }   // after this question
+  me.later = false;
+  const kept = me.cues.slice(0, Math.max(-1, ...me.done) + 1), from = me.last || 0, asked = kept.filter((c, i) => me.done.has(i)).map(c => c.at), old = kept.map(c => c.q).filter(Boolean);
+  const ahead = (me.video.cues ? cuesFor(me.video, Math.max(0, ...asked)) : generalCues(me)).filter(c => c.at > Math.max(from + 8, Math.max(0, ...asked) + 30) && !old.includes(c.q));
+  me.cues = [...kept, ...ahead]; me.record.total = me.cues.length; drawPath();
+}
+function cuesFor(video, since = 0) {   // the video's own questions, and more in between where the wait would be long
   const own = ((easierLevel() && video.easier) || video.cues || []).concat((live.cues[video.id] || []).map(c => ({py: pinyin(c.q), words: {}, ...c}))).map(c => ({...c})).sort((a, b) => a.at - b.at);
   if (!video.cues || video.reward) return own;
-  const out = []; let last = 0, n = 0;
-  for (const c of own) {
-    const parts = Math.ceil((c.at - last) / 100);
-    if (c.at - last > 125) for (let i = 1; i < parts; i++) out.push({at: Math.round(last + (c.at - last) * i / parts), auto: n++ % 2 ? 'zh' : 'math'});
+  const o = often(), out = []; let last = since, n = 0;
+  for (const [i, c] of own.entries()) {
+    if (c.at <= since) continue;
+    if (o.least && c.at - last < o.least && (i < own.length - 1 || out.length)) continue;   // a short video still gets its last one
+    const parts = Math.ceil((c.at - last) / o.fill);
+    if (o.long && c.at - last > o.long) for (let i = 1; i < parts; i++) out.push({at: Math.round(last + (c.at - last) * i / parts), auto: n++ % 2 ? 'zh' : 'math'});
     out.push(c); last = c.at;
   }
   return out;
@@ -830,13 +852,17 @@ function closeVideo() {
 }
 function buildGeneral(me) {   // videos a parent added: spread general questions over the length
   if (me.video.cues || me.cues.length) return;
-  const len = me.player.getDuration();
-  if (!len) return;
-  const gap = Math.max(me.video.gap || 120, len / (MAX_CUES + 1));
+  me.cues = generalCues(me);
+  if (me.cues.length) drawPath();
+}
+function generalCues(me) {
+  const out = [], len = me.player.getDuration();
+  if (!len) return out;
+  const gap = Math.max((me.video.gap || 120) * often().gap, len / (MAX_CUES + 1));
   const set = easierLevel() ? GENERAL_EASIER : GENERAL;
-  for (let t = gap, i = 0; t < len - 10; t += gap, i++) me.cues.push(i % 2 ? {auto: i % 4 === 1 ? 'math' : 'zh', at: t} : {...set[(i / 2) % set.length], at: t});
-  if (!me.cues.length && len > 20) me.cues.push({...set[0], at: len - 10});
-  drawPath();
+  for (let t = gap, i = 0; t < len - 10; t += gap, i++) out.push(i % 2 ? {auto: i % 4 === 1 ? 'math' : 'zh', at: t} : {...set[(i / 2) % set.length], at: t});
+  if (!out.length && len > 20) out.push({...set[0], at: len - 10});
+  return out;
 }
 function tick(me) {
   const clock = performance.now(), playing = me.player.getPlayerState() === 1;
@@ -903,6 +929,12 @@ function ask(i) {
   const fb = el('p', {className: 'fb'});
   const more = el('div', {className: 'hint', hidden: true});
   const explain = t => { more.hidden = !t; more.replaceChildren(...(t ? [line(t)] : [])); };
+  const teach = () => {   // a short trick after some of the questions
+    const t = trickFor(c);
+    if (!t) return;
+    EN[t[0]] = t[1]; more.hidden = false; more.append(el('div', {className: 'trick'}, el('b', {textContent: '💡 小窍门 Trick'}), line(t[0])));
+    speak('小窍门。' + t[0], .75, 'zh-CN', true); sayEn('Trick. ' + t[1], true);
+  };
   const goOn = el('button', {type: 'button', textContent: me.quest ? '下一题' : '继续看', onclick: resume});
   const steps = [
     () => { hint.append(line(c.easy)); if (c.aid) hint.append(el('div', {innerHTML: c.aid})); speak(c.easy, .7); },
@@ -966,7 +998,7 @@ function ask(i) {
         if (o === right) {
           box.querySelectorAll('.pick').forEach(x => { x.disabled = true; });
           const praise = pick(answer.tries ? PRAISE.again : PRAISE.first);
-          b.classList.add('right'); win(praise); explain(c.why); speak(praise + (c.pictures ? '' : right + '。') + (c.why || ''));
+          b.classList.add('right'); win(praise); explain(c.why); speak(praise + (c.pictures ? '' : right + '。') + (c.why || '')); teach();
         } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); settle(c, answer); record(me); b.disabled = true; fb.textContent = '没关系，再想一想。'; explain(c.tip); if (c.sub && answer.tries === 1) more.append(example(c)); speak('没关系，再想一想。' + (c.tip || '')); }
       };
       if (c.pictures) { b.classList.add('big'); box.append(el('div', {className: 'opt'}, b)); return; }
@@ -979,7 +1011,7 @@ function ask(i) {
     nodes.push(tools, hint, el('p', {className: 'how', textContent: '👉 点一点你的答案。'}), box);
   } else if (c.type === 'num') {
     nodes.push(tools, hint, keypad(n => {
-      if (n === c.num) { if (answer.tries && c.eq) answer.eq = '会'; const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); return true; }
+      if (n === c.num) { if (answer.tries && c.eq) answer.eq = '会'; const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); teach(); return true; }
       timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(String(n));
       if (answer.tries > 1 && c.eq) answer.eq = '不会';
       if (answer.tries > 1 || !c.eq) settle(c, answer);   // wait for the bare sum: only then is it clear whether the words or the math were hard
@@ -990,7 +1022,7 @@ function ask(i) {
         const pad = $('panel').querySelector('.pad'); pad.before(fb, more);
         speak('没关系，我们一起看一个例子。'); return false;
       }
-      fb.textContent = `答案是 ${c.num}。下一题会容易一点。`; explain(c.why); speak(`答案是 ${c.num}。` + c.why); help.remove();
+      fb.textContent = `答案是 ${c.num}。下一题会容易一点。`; explain(c.why); speak(`答案是 ${c.num}。` + c.why); teach(); help.remove();
       goOn.textContent = '我看懂了'; goOn.classList.add('go'); me.stars.add(i); drawPath();   // a star for looking at how it works
       return true;
     }));
@@ -1019,6 +1051,7 @@ function leaveQuestion() {   // moved on without answering
 function resume() {
   leaveQuestion();
   run.asking = -1; run.pausing = false; hush(); drawPath(); idle();
+  if (run.later) respace(run);
   run.player.playVideo();
 }
 function finish() {
@@ -1082,6 +1115,9 @@ $('level').onchange = e => keep(LEVEL, e.target.value);
 $('recheck').onclick = () => { keep(QKEY, {v: 2, stamps: progress().stamps}); goParent(); };
 $('norec').onchange = e => { keep(NOREC, e.target.checked); drawSync(); };
 $('passform').onsubmit = e => { e.preventDefault(); savePass($('pass').value.trim()); };
+const drawOften = () => { const o = often(); $('often').value = OFTEN.indexOf(o); $('oftenOut').textContent = o.zh; $('oftenOut').append(el('br'), o.en); };
+$('often').oninput = e => { keep(FREQ, +e.target.value); drawOften(); respace(run); if (screen === 'home') goHome(); };
+drawOften();
 goHome(); send(); checkLive(); setInterval(checkLive, 45000);
 </script>
 </body>

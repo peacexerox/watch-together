@@ -346,6 +346,31 @@ function questShelf() {   // three to choose from, so there is no long list to f
     el('span', {innerHTML: ball(k, p.stamps[k] ? 'happy' : 'calm')}), el('b', {textContent: place(k).zh}), el('small', {textContent: p.stamps[k] ? '✅ 去过了' : place(k).en})));
 }
 
+/* ---------- Short tricks ---------- */
+// After about every second question that has one: check the last digit, estimate, go back with the opposite sum, rule out what cannot be.
+const TRICK = 'watch-together-trick';
+function trickOf(c, n) {
+  if (c.trick) return c.trick;
+  const m = c.eq && c.eq.match(/^(\d+) ([×+−÷]) (\d+)$/), a = m && +m[1], b = m && +m[3];
+  if (m && m[2] === '×' && a > 10) {
+    const near = Math.round(a / 10) * 10, x = a % 10, y = b % 10;
+    if (n % 2 && near !== a && b < 10) return [`先估一估：${a} 接近 ${near}，${near} × ${b} = ${near * b}，所以答案比 ${near * b} ${a < near ? '小' : '大'}一点。`, `Estimate first: ${a} is close to ${near}, and ${near} × ${b} = ${near * b}. So the answer is a bit ${a < near ? 'less' : 'more'} than ${near * b}.`];
+    return [`只看末尾：${x} × ${y} = ${x * y}，所以答案的末尾一定是 ${x * y % 10}。`, `Look at the last digits: ${x} × ${y} = ${x * y}, so the answer must end in ${x * y % 10}.`];
+  }
+  if (m && m[2] === '+' && a + b > 30) return [`只看末尾：${a % 10} + ${b % 10} = ${a % 10 + b % 10}，所以答案的末尾一定是 ${(a + b) % 10}。`, `Look at the last digits: ${a % 10} + ${b % 10} = ${a % 10 + b % 10}, so the answer must end in ${(a + b) % 10}.`];
+  if (m && m[2] === '−' && a > 20) return [`减完可以加回去检查：${a - b} + ${b} = ${a}。`, `After subtracting, add back to check: ${a - b} + ${b} = ${a}.`];
+  if (m && m[2] === '÷') return [`除完可以用乘法检查：${a / b} × ${b} = ${a}。`, `After dividing, multiply to check: ${a / b} × ${b} = ${a}.`];
+  if (c.type === 'choice' && c.q.includes('（　）')) return ['把每个词都放进句子里读一读，再选意思最通顺的。', 'Read the sentence with each word in the blank, then choose the one that makes the most sense.'];
+  if (c.type === 'choice' && c.sub === 'math') return ['先去掉一定不对的，再从剩下的里面选。', 'First rule out what cannot be right, then choose from what is left.'];
+  return null;
+}
+function trickFor(c) {
+  const n = read(TRICK, 0), t = trickOf(c, n >> 1);
+  if (!t) return null;
+  keep(TRICK, n + 1);
+  return c.trick || n % 2 === 0 ? t : null;
+}
+
 /* ---------- Typing a number ---------- */
 function another(c) {   // the same kind of math question with other numbers
   const id = c.key.split(':')[1], land = run && run.quest || 'jo';
