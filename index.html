@@ -167,6 +167,46 @@ a{color:inherit}
    py and en are the pinyin and English shown by the help button. */
 const bunny = ears => `<svg viewBox="0 0 64 64" fill="#d9c7b8" stroke="#6b5344" stroke-width="2.5">${ears}<circle cx="32" cy="44" r="16"/><g fill="#3b2c22" stroke="none"><circle cx="26" cy="42" r="2.5"/><circle cx="38" cy="42" r="2.5"/><circle cx="32" cy="49" r="2"/></g></svg>`;
 const VIDEOS = [
+  {id:'RAmZ2C-C8v8', title:'糖葫芦 Tanghulu', cues:[
+    {at:56, type:'choice', pic:'🍡', q:'草莓和葡萄，哪个比较大？', py:'Cǎoméi hé pútao, nǎge bǐjiào dà?', en:'Strawberries and grapes: which are bigger?', words:{'草莓':'cǎoméi · strawberry','葡萄':'pútao · grape','比较':'bǐjiào · more, comparatively'}, easy:'看看红色的水果，再看看绿色的水果。', options:['草莓比较大','葡萄比较大','一样大'], pics:['🍓','🍇','⚖️'], tip:'红色的是草莓，绿色的是葡萄。', why:'可以说：草莓比葡萄大。'},
+    {at:82, type:'choice', test:true, pic:'🫧', q:'糖水开了，（　）锅里有很多泡泡。哪个词最合适？', py:'Tángshuǐ kāi le, (   ) guō lǐ yǒu hěn duō pàopao. Nǎge cí zuì héshì?', en:'The sugar water is boiling, (   ) there are many bubbles in the pot. Which word fits best?', words:{'锅':'guō · pot','泡泡':'pàopao · bubbles','糖水':'tángshuǐ · sugar water','开了':'kāi le · is boiling'}, easy:'水开了，就会有泡泡。中间放哪个词？', options:['所以','但是','因为'], tip:'前面是原因，后面是结果。', why:'后面说的是结果，用“所以”。'},
+    {at:114, type:'say', pic:'🍊', q:'听一听，再读这个句子。', py:'Xiān bǎ shuǐguǒ chuàn qǐlái, zài guǒ shàng táng.', en:'Listen, then read this sentence aloud.', word:'先把水果串起来，再裹上糖。', words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：先把水果串起来……再裹上糖。', why:'“先……再……”说的是做事的顺序。'},
+    {at:172, type:'talk', pic:'👩‍🍳', q:'糖葫芦是怎么做的？用“先……，然后……，最后……”说一说。', py:'Tánghúlu shì zěnme zuò de? Yòng “xiān…, ránhòu…, zuìhòu…” shuō yì shuō.', en:'How is tanghulu made? Answer with “first…, then…, finally…”.', words:{'糖葫芦':'tánghúlu · candied fruit on a stick','然后':'ránhòu · then','最后':'zuìhòu · finally'}, easy:'第一步做什么？第二步呢？', tip:'可以这样说：先洗水果，然后……，最后……', ideas:[['🍓','串水果','先把水果串起来。'],['🍯','煮糖','然后煮糖水。'],['😋','裹糖','最后给水果裹上糖。']]}
+  ], easier:[
+    {at:20, type:'choice', pic:'🍇', q:'绿色的水果是什么？', py:'Lǜsè de shuǐguǒ shì shénme?', en:'What is the green fruit?', words:{'绿色':'lǜsè · green','水果':'shuǐguǒ · fruit'}, easy:'小小的，圆圆的，绿绿的。', options:['葡萄','香蕉','西瓜'], pics:['🍇','🍌','🍉'], tip:'它小小的，圆圆的。', why:'绿色的，小小的，是葡萄。'},
+    {at:56, type:'say', pic:'🍓', q:'跟我说这个词。', py:'cǎoméi', en:'Say this word with me: strawberry', word:'草莓', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'}, easy:'先听一听，再大声说：草莓。', why:'可以这样用：我喜欢吃草莓。'},
+    {at:172, type:'talk', pic:'😋', q:'你想吃哪一串？', py:'Nǐ xiǎng chī nǎ yí chuàn?', en:'Which stick would you like to eat?', words:{'想吃':'xiǎng chī · want to eat','串':'chuàn · stick, string'}, easy:'红色的，还是绿色的？', tip:'可以这样说：我想吃……', ideas:[['🍓','草莓','我想吃草莓的。'],['🍇','葡萄','我想吃葡萄的。'],['🍊','橘子','我想吃橘子的。']]}
+  ]},
+  {id:'Dx02-f2yiS0', title:'饼干的早上 Hollyberry Cookie’s Morning', cues:[
+    {at:9, type:'choice', test:true, pic:'⏰', q:'现在是早上三点五十三分。再过七分钟是几点？', py:'Xiànzài shì zǎoshang sān diǎn wǔshísān fēn. Zài guò qī fēnzhōng shì jǐ diǎn?', en:'It is 3:53 in the morning. What time will it be in seven minutes?', words:{'早上':'zǎoshang · morning','再过':'zài guò · after another','分钟':'fēnzhōng · minutes'}, easy:'五十三加七等于多少？', options:['四点','三点','五点'], pics:['🕓','🕒','🕔'], tip:'六十分钟就是一个小时。', why:'五十三加七等于六十，所以是四点。'},
+    {at:50, type:'choice', test:true, pic:'🌅', q:'她起床起得很早。“早”的反义词是什么？', py:'Tā qǐchuáng qǐ de hěn zǎo. “Zǎo” de fǎnyìcí shì shénme?', en:'She gets up very early. What is the opposite of “zǎo”?', words:{'起床':'qǐchuáng · get up','反义词':'fǎnyìcí · opposite word'}, easy:'天还黑，她就起床了。中午才起床，是起得怎么样？', options:['晚','快','小'], pics:['🌙','🏃','🐭'], tip:'上学不要迟到，不要来得太……', why:'“早”和“晚”意思相反：她起得早，我起得晚。'},
+    {at:105, type:'say', pic:'🧃', q:'听一听，再读这个句子。', py:'Hē guǒzhī yǐqián, tā xiān qù yùndòng.', en:'Listen, then read this sentence aloud.', word:'喝果汁以前，她先去运动。', words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：喝果汁以前……她先去运动。', why:'“以前”告诉我们哪件事先做：先运动，再喝果汁。'},
+    {at:121, type:'talk', pic:'📅', q:'你的早上和她的早上有什么不一样？', py:'Nǐ de zǎoshang hé tā de zǎoshang yǒu shénme bù yíyàng?', en:'How is your morning different from hers?', words:{'早上':'zǎoshang · morning','不一样':'bù yíyàng · different'}, easy:'你几点起床？她几点起床？', tip:'可以这样说：她……，可是我……', ideas:[['⏰','起床','她三点多起床，可是我七点起床。'],['🥣','早饭','她喝果汁，可是我喝牛奶。'],['🎒','上学','她去运动，可是我去上学。']]}
+  ], easier:[
+    {at:50, type:'choice', pic:'🍾', q:'桌子上的瓶子是什么颜色？', py:'Zhuōzi shàng de píngzi shì shénme yánsè?', en:'What color is the bottle on the table?', words:{'瓶子':'píngzi · bottle','颜色':'yánsè · color'}, easy:'看看她手里的瓶子，像大海一样。', options:['蓝色','红色','黄色'], pics:['🔵','🔴','🟡'], tip:'大海也是这个颜色。', why:'瓶子是蓝色的。'},
+    {at:85, type:'say', pic:'🏊', q:'跟我说这个词。', py:'yóuyǒngchí', en:'Say this word with me: swimming pool', word:'游泳池', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'}, easy:'先听一听，再大声说：游泳池。', why:'可以这样用：游泳池里有水。'},
+    {at:121, type:'talk', pic:'🥣', q:'你早上吃什么？', py:'Nǐ zǎoshang chī shénme?', en:'What do you eat in the morning?', words:{'早上':'zǎoshang · morning','吃':'chī · eat'}, easy:'你吃面包，还是吃鸡蛋？', tip:'可以这样说：我早上吃……', ideas:[['🍞','面包','我早上吃面包。'],['🥚','鸡蛋','我早上吃鸡蛋。'],['🥛','牛奶','我早上喝牛奶。']]}
+  ]},
+  {id:'QkYm02MRCc0', title:'十种奇怪的食物 10 AI Foods in Real Life', cues:[
+    {at:91, type:'choice', test:true, pic:'🌍', q:'这个蓝色和绿色的球，看起来像什么？', py:'Zhège lánsè hé lǜsè de qiú, kàn qǐlái xiàng shénme?', en:'What does this blue and green ball look like?', words:{'球':'qiú · ball','看起来':'kàn qǐlái · looks','像':'xiàng · be like'}, easy:'蓝色是海，绿色是地。我们都住在上面。', options:['地球','月亮','太阳'], pics:['🌍','🌕','☀️'], tip:'我们都住在上面。', why:'可以说：它看起来像地球。'},
+    {at:271, type:'choice', test:true, pic:'🍰', q:'蛋糕上面（　）有草莓，（　）有蓝莓。哪一组最合适？', py:'Dàngāo shàngmiàn (   ) yǒu cǎoméi, (   ) yǒu lánméi. Nǎ yì zǔ zuì héshì?', en:'On the cake there are (   ) strawberries (   ) blueberries. Which pair fits best?', words:{'蛋糕':'dàngāo · cake','蓝莓':'lánméi · blueberry','一组':'yì zǔ · a pair, a set'}, easy:'两种水果都有。', options:['不但……而且……','因为……所以……','虽然……但是……'], tip:'草莓有，蓝莓也有。', why:'两样都有，用“不但……而且……”。'},
+    {at:466, type:'say', pic:'🥝', q:'听一听，再读这个句子。', py:'Míhóutáo lǐmiàn shì lǜsè de, hái yǒu hěn duō hēi zǐr.', en:'Listen, then read this sentence aloud.', word:'猕猴桃里面是绿色的，还有很多黑籽儿。', words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：猕猴桃里面是绿色的……还有很多黑籽儿。', why:'猕猴桃就是英文的 kiwi。'},
+    {at:680, type:'talk', pic:'🤔', q:'哪一种食物最奇怪？为什么？', py:'Nǎ yì zhǒng shíwù zuì qíguài? Wèishénme?', en:'Which food is the strangest? Why?', words:{'食物':'shíwù · food','奇怪':'qíguài · strange','为什么':'wèishénme · why'}, easy:'你看到了哪些吃的？哪个不像吃的？', tip:'可以这样说：我觉得……最奇怪，因为……', ideas:[['🌍','地球','我觉得地球最奇怪，因为球不能吃。'],['🫧','泡泡','我觉得泡泡最奇怪，因为它是透明的。'],['🥝','猕猴桃','我觉得猕猴桃最奇怪，因为它像玻璃。']]}
+  ], easier:[
+    {at:271, type:'say', pic:'🍰', q:'跟我说这个词。', py:'dàngāo', en:'Say this word with me: cake', word:'蛋糕', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'}, easy:'先听一听，再大声说：蛋糕。', why:'可以这样用：我喜欢吃蛋糕。'},
+    {at:436, type:'choice', pic:'🥒', q:'盒子里绿色的是什么？', py:'Hézi lǐ lǜsè de shì shénme?', en:'What are the green things in the box?', words:{'盒子':'hézi · box','绿色':'lǜsè · green'}, easy:'长长的，绿绿的，是一种菜。', options:['黄瓜','苹果','胡萝卜'], pics:['🥒','🍎','🥕'], tip:'它长长的，绿绿的。', why:'长长的，绿绿的，是黄瓜。'},
+    {at:680, type:'talk', pic:'😋', q:'你想吃哪一个？', py:'Nǐ xiǎng chī nǎ yí gè?', en:'Which one would you like to eat?', words:{'想吃':'xiǎng chī · want to eat','哪一个':'nǎ yí gè · which one'}, easy:'蛋糕，还是水果？', tip:'可以这样说：我想吃……', ideas:[['🍰','蛋糕','我想吃蛋糕。'],['🥝','猕猴桃','我想吃猕猴桃。'],['🍓','草莓','我想吃草莓。']]}
+  ]},
+  {id:'_l96FOtqg0Y', title:'太聪明的猫 Cats That Are Too Smart', cues:[
+    {at:41, type:'choice', pic:'🐱', q:'这些猫在哪里？', py:'Zhèxiē māo zài nǎlǐ?', en:'Where are these cats?', words:{'这些':'zhèxiē · these','哪里':'nǎlǐ · where'}, easy:'白色的大盒子，里面冷冷的，放吃的。', options:['冰箱上面','床下面','门后面'], pics:['🧊','🛏️','🚪'], tip:'它们在很高的地方。', why:'可以说：猫在冰箱上面。'},
+    {at:90, type:'talk', pic:'💭', q:'主人为什么没找到猫？用“因为……所以……”说一说。', py:'Zhǔrén wèishénme méi zhǎodào māo? Yòng “yīnwèi… suǒyǐ…” shuō yì shuō.', en:'Why did the owner not find the cats? Answer with “because… so…”.', words:{'主人':'zhǔrén · owner','找到':'zhǎodào · find','因为':'yīnwèi · because','所以':'suǒyǐ · so'}, easy:'猫藏得好不好？', tip:'可以这样说：因为猫……，所以主人没找到。', ideas:[['🙈','藏得好','因为猫藏得很好，所以主人没找到。'],['🤫','很安静','因为猫很安静，所以主人没找到。'],['⬆️','很高','因为猫在很高的地方，所以主人没找到。']]},
+    {at:471, type:'say', pic:'🎈', q:'听一听，再读这个句子。', py:'Māo bǎ qìqiú dōu nòng pò le.', en:'Listen, then read this sentence aloud.', word:'猫把气球都弄破了。', words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：猫把气球……都弄破了。', why:'“把”后面是气球，再说气球怎么样了。'},
+    {at:625, type:'talk', pic:'⭐', q:'哪只猫最聪明？用“不但……而且……”说一说。', py:'Nǎ zhī māo zuì cōngming? Yòng “búdàn… érqiě…” shuō yì shuō.', en:'Which cat is the smartest? Answer with “not only… but also…”.', words:{'最':'zuì · most','聪明':'cōngming · smart'}, easy:'你最喜欢哪只猫？它会做什么？', tip:'可以这样说：它不但……，而且……', ideas:[['🙈','会藏','它不但会藏，而且很安静。'],['🎈','会玩','它不但会玩气球，而且跑得快。'],['❤️','可爱','它不但聪明，而且可爱。']]}
+  ], easier:[
+    {at:41, type:'say', pic:'🐱', q:'跟我说这个词。', py:'māo', en:'Say this word with me: cat', word:'猫', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'}, easy:'先听一听，再大声说：猫。', why:'可以这样用：猫在冰箱上面。'},
+    {at:471, type:'choice', pic:'🎈', q:'她拿着什么？', py:'Tā názhe shénme?', en:'What is she holding?', words:{'拿着':'názhe · holding','什么':'shénme · what'}, easy:'圆圆的，会飞的。', options:['气球','苹果','帽子'], pics:['🎈','🍎','🧢'], tip:'里面有很多空气。', why:'这是红色的气球。'},
+    {at:625, type:'talk', pic:'❤️', q:'你喜欢猫吗？为什么？', py:'Nǐ xǐhuan māo ma? Wèishénme?', en:'Do you like cats? Why?', words:{'喜欢':'xǐhuan · like','为什么':'wèishénme · why'}, easy:'猫可爱吗？', tip:'可以这样说：我喜欢猫，因为……', ideas:[['😊','可爱','我喜欢猫，因为它很可爱。'],['🧠','聪明','我喜欢猫，因为它很聪明。'],['🤗','软软的','我喜欢猫，因为它软软的。']]}
+  ]},
   {id:'aqz-KE-bpKQ', title:'大兔子 Big Buck Bunny', cues:[
     {at:60, type:'choice', test:true, pic:'🐰', q:'和真的兔子比，这只兔子怎么样？', py:'Hé zhēn de tùzi bǐ, zhè zhī tùzi zěnmeyàng?', en:'Compared with a real rabbit, what is this rabbit like?',
      words:{'真的':'zhēn de · real','比':'bǐ · compare','怎么样':'zěnmeyàng · what is it like'}, easy:'真的兔子很小。这只兔子呢？',
@@ -234,6 +274,135 @@ const GENERAL_EASIER = [
 /* English for every line that can be replayed. A cue with test:true hides the English of its choices
    until it is answered; use that when the question tests what a word means. */
 const EN = {
+  "看看红色的水果，再看看绿色的水果。": "Look at the red fruit, then look at the green fruit.",
+  "红色的是草莓，绿色的是葡萄。": "The red ones are strawberries and the green ones are grapes.",
+  "可以说：草莓比葡萄大。": "You can say: Strawberries are bigger than grapes.",
+  "草莓比较大": "strawberries are bigger",
+  "葡萄比较大": "grapes are bigger",
+  "水开了，就会有泡泡。中间放哪个词？": "When water boils, there are bubbles. Which word goes in the middle?",
+  "前面是原因，后面是结果。": "The first part is the reason and the second part is the result.",
+  "后面说的是结果，用“所以”。": "The second part is the result, so use “so”.",
+  "先把水果串起来，再裹上糖。": "First put the fruit on the stick, then coat it with sugar.",
+  "一段一段地读：先把水果串起来……再裹上糖。": "Read it piece by piece: First put the fruit on the stick… then coat it with sugar.",
+  "“先……再……”说的是做事的顺序。": "“First… then…” tells the order of doing things.",
+  "第一步做什么？第二步呢？": "What is the first step? And the second?",
+  "可以这样说：先洗水果，然后……，最后……": "You can say: First wash the fruit, then …, finally …",
+  "先把水果串起来。": "First put the fruit on the stick.",
+  "然后煮糖水。": "Then boil the sugar water.",
+  "最后给水果裹上糖。": "Finally coat the fruit with sugar.",
+  "小小的，圆圆的，绿绿的。": "Small, round and green.",
+  "它小小的，圆圆的。": "They are small and round.",
+  "绿色的，小小的，是葡萄。": "Green and small: they are grapes.",
+  "葡萄": "grapes",
+  "香蕉": "banana",
+  "西瓜": "watermelon",
+  "草莓": "strawberry",
+  "先听一听，再大声说：草莓。": "Listen first, then say it out loud: cǎoméi.",
+  "可以这样用：我喜欢吃草莓。": "You can use it like this: I like to eat strawberries.",
+  "红色的，还是绿色的？": "The red one or the green one?",
+  "可以这样说：我想吃……": "You can say: I want to eat …",
+  "我想吃草莓的。": "I want the strawberry one.",
+  "我想吃葡萄的。": "I want the grape one.",
+  "我想吃橘子的。": "I want the orange one.",
+  "五十三加七等于多少？": "What is fifty-three plus seven?",
+  "六十分钟就是一个小时。": "Sixty minutes make one hour.",
+  "五十三加七等于六十，所以是四点。": "Fifty-three plus seven is sixty, so it is four o'clock.",
+  "四点": "four o'clock",
+  "三点": "three o'clock",
+  "五点": "five o'clock",
+  "天还黑，她就起床了。中午才起床，是起得怎么样？": "It was still dark when she got up. If someone gets up at noon, how is that?",
+  "上学不要迟到，不要来得太……": "Do not be late for school. Do not come too …",
+  "“早”和“晚”意思相反：她起得早，我起得晚。": "“Early” and “late” are opposites: She gets up early, I get up late.",
+  "晚": "late",
+  "快": "fast",
+  "小": "small",
+  "喝果汁以前，她先去运动。": "Before drinking juice, she exercises first.",
+  "一段一段地读：喝果汁以前……她先去运动。": "Read it piece by piece: Before drinking juice… she exercises first.",
+  "“以前”告诉我们哪件事先做：先运动，再喝果汁。": "“Before” tells us what comes first: exercise first, then juice.",
+  "你几点起床？她几点起床？": "What time do you get up? What time does she get up?",
+  "可以这样说：她……，可是我……": "You can say: She …, but I …",
+  "她三点多起床，可是我七点起床。": "She gets up after three, but I get up at seven.",
+  "她喝果汁，可是我喝牛奶。": "She drinks juice, but I drink milk.",
+  "她去运动，可是我去上学。": "She goes to exercise, but I go to school.",
+  "看看她手里的瓶子，像大海一样。": "Look at the bottle in her hand. It is like the sea.",
+  "大海也是这个颜色。": "The sea is this color too.",
+  "瓶子是蓝色的。": "The bottle is blue.",
+  "蓝色": "blue",
+  "红色": "red",
+  "黄色": "yellow",
+  "游泳池": "swimming pool",
+  "先听一听，再大声说：游泳池。": "Listen first, then say it out loud: yóuyǒngchí.",
+  "可以这样用：游泳池里有水。": "You can use it like this: There is water in the swimming pool.",
+  "你吃面包，还是吃鸡蛋？": "Do you eat bread or eggs?",
+  "可以这样说：我早上吃……": "You can say: In the morning I eat …",
+  "我早上吃面包。": "In the morning I eat bread.",
+  "我早上吃鸡蛋。": "In the morning I eat eggs.",
+  "我早上喝牛奶。": "In the morning I drink milk.",
+  "蓝色是海，绿色是地。我们都住在上面。": "Blue is sea and green is land. We all live on it.",
+  "我们都住在上面。": "We all live on it.",
+  "可以说：它看起来像地球。": "You can say: It looks like the Earth.",
+  "地球": "the Earth",
+  "月亮": "the moon",
+  "太阳": "the sun",
+  "两种水果都有。": "There are both kinds of fruit.",
+  "草莓有，蓝莓也有。": "There are strawberries, and blueberries too.",
+  "两样都有，用“不但……而且……”。": "Both are there, so use “not only… but also…”.",
+  "不但……而且……": "not only… but also…",
+  "因为……所以……": "because… so…",
+  "虽然……但是……": "although… but…",
+  "猕猴桃里面是绿色的，还有很多黑籽儿。": "A kiwi is green inside, and has many black seeds.",
+  "一段一段地读：猕猴桃里面是绿色的……还有很多黑籽儿。": "Read it piece by piece: A kiwi is green inside… and has many black seeds.",
+  "猕猴桃就是英文的 kiwi。": "Míhóutáo is what English calls a kiwi.",
+  "你看到了哪些吃的？哪个不像吃的？": "Which foods did you see? Which one does not look like food?",
+  "可以这样说：我觉得……最奇怪，因为……": "You can say: I think … is the strangest, because …",
+  "我觉得地球最奇怪，因为球不能吃。": "I think the Earth is the strangest, because you cannot eat a ball.",
+  "我觉得泡泡最奇怪，因为它是透明的。": "I think the bubble is the strangest, because it is see-through.",
+  "我觉得猕猴桃最奇怪，因为它像玻璃。": "I think the kiwi is the strangest, because it looks like glass.",
+  "蛋糕": "cake",
+  "先听一听，再大声说：蛋糕。": "Listen first, then say it out loud: dàngāo.",
+  "可以这样用：我喜欢吃蛋糕。": "You can use it like this: I like to eat cake.",
+  "长长的，绿绿的，是一种菜。": "Long and green, a kind of vegetable.",
+  "它长长的，绿绿的。": "They are long and green.",
+  "长长的，绿绿的，是黄瓜。": "Long and green: they are cucumbers.",
+  "黄瓜": "cucumber",
+  "苹果": "apple",
+  "胡萝卜": "carrot",
+  "蛋糕，还是水果？": "Cake or fruit?",
+  "我想吃蛋糕。": "I want to eat cake.",
+  "我想吃猕猴桃。": "I want to eat kiwi.",
+  "我想吃草莓。": "I want to eat strawberries.",
+  "白色的大盒子，里面冷冷的，放吃的。": "A big white box, cold inside, for keeping food.",
+  "它们在很高的地方。": "They are somewhere very high.",
+  "可以说：猫在冰箱上面。": "You can say: The cats are on top of the fridge.",
+  "冰箱上面": "on top of the fridge",
+  "床下面": "under the bed",
+  "门后面": "behind the door",
+  "猫藏得好不好？": "Did the cats hide well?",
+  "可以这样说：因为猫……，所以主人没找到。": "You can say: Because the cats …, the owner did not find them.",
+  "因为猫藏得很好，所以主人没找到。": "Because the cats hid very well, the owner did not find them.",
+  "因为猫很安静，所以主人没找到。": "Because the cats were quiet, the owner did not find them.",
+  "因为猫在很高的地方，所以主人没找到。": "Because the cats were somewhere high, the owner did not find them.",
+  "猫把气球都弄破了。": "The cat popped all the balloons.",
+  "一段一段地读：猫把气球……都弄破了。": "Read it piece by piece: The cat… popped all the balloons.",
+  "“把”后面是气球，再说气球怎么样了。": "After “bǎ” comes the balloons, and then what happened to them.",
+  "你最喜欢哪只猫？它会做什么？": "Which cat do you like best? What can it do?",
+  "可以这样说：它不但……，而且……": "You can say: It not only …, but also …",
+  "它不但会藏，而且很安静。": "It not only hides, but is also quiet.",
+  "它不但会玩气球，而且跑得快。": "It not only plays with balloons, but also runs fast.",
+  "它不但聪明，而且可爱。": "It is not only smart, but also cute.",
+  "猫": "cat",
+  "先听一听，再大声说：猫。": "Listen first, then say it out loud: māo.",
+  "可以这样用：猫在冰箱上面。": "You can use it like this: The cat is on top of the fridge.",
+  "圆圆的，会飞的。": "Round, and it can fly.",
+  "里面有很多空气。": "There is a lot of air inside.",
+  "这是红色的气球。": "It is a red balloon.",
+  "气球": "balloon",
+  "帽子": "hat",
+  "猫可爱吗？": "Are cats cute?",
+  "可以这样说：我喜欢猫，因为……": "You can say: I like cats, because …",
+  "我喜欢猫，因为它很可爱。": "I like cats, because they are cute.",
+  "我喜欢猫，因为它很聪明。": "I like cats, because they are smart.",
+  "我喜欢猫，因为它软软的。": "I like cats, because they are soft.",
   "大得多": "much bigger",
   "小得多": "much smaller",
   "一样大": "the same size",
@@ -381,7 +550,7 @@ let sending = false, badPass = false;
 // The passcode is added only when sending, never stored with a record.
 // Wrong choices, time, replays, rewinds, help used and words looked up travel as one line of text in the "wrong" field.
 const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, type: a.type === 'num' ? 'choice' : a.type, wrong: [[
-  a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`, a.probe && '热身', a.eq && `看算式后：${a.eq}`, a.auto && '自动帮忙', a.shown && '先看了示范', a.joint && `一起做：${a.joint}`,
+  a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`, a.probe && '热身', a.branch && `分支：${a.branch}`, a.eq && `看算式后：${a.eq}`, a.auto && '自动帮忙', a.shown && '先看了示范', a.joint && `一起做：${a.joint}`,
     a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.english && `听英文：${a.english} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
 ].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
@@ -562,7 +731,7 @@ function ask(i) {
   me.asking = i; me.pausing = true; me.done.add(i);
   me.player.pauseVideo();
   drawPath();
-  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, english: 0, help: 0, words: [], rewinds: me.early || 0, sub: c.sub || '', sk: c.sk || '', lv: c.lv || 0, probe: !!(c.sub && progress().probe[c.sub]), eq: '', auto: false, shown: !!me.shown, joint: me.joint || ''};
+  const answer = {n: i + 1, at: Math.round(c.at), type: c.type, q: c.q, word: c.word || '', result: 'open', tries: 0, wrong: [], secs: 0, replays: 0, english: 0, help: 0, words: [], rewinds: me.early || 0, sub: c.sub || '', sk: c.sk || '', lv: c.lv || 0, probe: !!(c.sub && progress().probe[c.sub]), eq: '', branch: c.branch || '', auto: false, shown: !!me.shown, joint: me.joint || ''};
   me.shown = false; me.joint = '';
   me.early = 0;
   const asked = Date.now(), timed = () => { answer.secs = Math.min(Math.max(Math.round((Date.now() - asked) / 1000), 1), 600); };
@@ -624,7 +793,8 @@ function ask(i) {
     pair[1].hidden = true; pair[1].classList.add('later');
     passage.push(el('div', {className: 'read'}, el('p', {textContent: zh}), sub, el('div', {className: 'pair'}, ...pair)));
   }
-  const nodes = [...(c.sub && !me.quest && !progress().knows[c.sub + c.sk] ? [example(c)] : []), ...(answer.shown ? [el('p', {className: 'mut', textContent: '⭐ 轮到你了！'})] : []), ...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), ...(c.sub === 'math' ? [el('p', {className: 'both', textContent: c.en})] : []), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
+  const lead = c.lead ? [el('p', {className: 'mut', textContent: c.lead}), ...(c.branch === '读题' ? [el('div', {className: 'hint'}, line(c.easy), ...(!c.art && c.aid ? [el('div', {innerHTML: c.aid})] : []))] : c.branch === '计算' && c.eq ? [el('p', {className: 'eq', textContent: c.eq + ' = ?'})] : [])] : [];
+  const nodes = [...lead, ...(c.sub && !me.quest && !progress().knows[c.sub + c.sk] ? [example(c)] : []), ...(answer.shown ? [el('p', {className: 'mut', textContent: '⭐ 轮到你了！'})] : []), ...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), ...(c.sub === 'math' ? [el('p', {className: 'both', textContent: c.en})] : []), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
   gloss.hidden = !Object.keys(c.words).length;
 
   if (c.type === 'choice') {

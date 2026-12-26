@@ -26,6 +26,13 @@ const LANDS = {
   bg:{zh:'孟加拉国', en:'Bangladesh', cap:['达卡','Dhaka'], area:148460, hi:['莫多克通山','Mowdok Taung',1060], pop:['1 亿 7400 万','174 million'], utc:6,
     ideas:[['🐅','老虎','孟加拉虎不但会跑，而且会游泳。','Bengal tigers can not only run but also swim.'],['🚣','大河','孟加拉国不但河多，而且雨水也多。','Bangladesh has not only many rivers but also a lot of rain.']]}
 };
+/* A place that is not a country. facts: opened one by one, like a country's. */
+const SPOTS = {
+  kit:{zh:'小猫厨房', en:'Cat Kitchen', facts:[['猫的舌头 Tongue','猫尝不出甜味'],['睡觉 Sleep','猫一天睡十几个小时'],['胡子 Whiskers','胡子帮猫量宽窄'],['小心 Careful','猫不能吃巧克力']],
+    recipe:[['🍜','煮面条','先把水烧开，然后放面条，最后加青菜。','First boil the water, then add the noodles, and at last add the greens.'],['🥪','三明治','先拿两片面包，然后放奶酪，最后盖起来。','First take two slices of bread, then add cheese, and at last close it.']],
+    joke:[['🐼','熊猫','什么猫不抓老鼠？熊猫！','Which cat does not catch mice? A panda, the “bear cat”!'],['🎆','烟花','什么花开在天上？烟花！','Which flower opens in the sky? Fireworks, the “smoke flower”!']]}
+};
+const place = k => LANDS[k] || SPOTS[k];
 const star = (cx, cy, r, n, inner, fill) => `<path fill="${fill}" d="M${Array.from({length: n * 2}, (_, i) => { const a = Math.PI * i / n - Math.PI / 2, q = i % 2 ? r * inner : r; return (cx + q * Math.cos(a)).toFixed(1) + ' ' + (cy + q * Math.sin(a)).toFixed(1); }).join('L')}Z"/>`;
 const bar = (y, h, f) => `<rect y="${y}" width="100" height="${h}" fill="${f}"/>`;
 const FLAGS = {   // drawn on a 100 by 100 square and cut to a ball
@@ -39,7 +46,12 @@ const FLAGS = {   // drawn on a 100 by 100 square and cut to a ball
   bg: bar(0,100,'#006a4e') + '<circle cx="46" cy="50" r="27" fill="#f42a41"/>'
 };
 let balls = 0;
+function cat(mood) {
+  const eye = x => mood === 'happy' ? `<path d="M${x - 8} 52q8-11 16 0" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>` : `<ellipse cx="${x}" cy="50" rx="6" ry="8" fill="#111"/><circle cx="${x + (mood === 'think' ? -2 : 2)}" cy="46" r="2.5" fill="#fff"/>`;
+  return `<svg viewBox="-4 -4 108 108" class="ball ${mood}"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round"><path d="M12 48L14 14 40 26zM88 48L86 14 60 26z" fill="#f0a04b"/><ellipse cx="50" cy="60" rx="43" ry="37" fill="#f0a04b"/><path d="M28 25q-4-20 12-17 10-14 20 0 16-3 12 17z" fill="#fff"/></g><ellipse cx="50" cy="73" rx="20" ry="14" fill="#fff3e0"/><path d="M46 64h8l-4 5z" fill="#c2515f"/><path d="M50 69q-6 9-12 4M50 69q6 9 12 4M4 62l18 3M4 76l18-3M96 62l-18 3M96 76l-18-3" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>${eye(32)}${eye(68)}</svg>`;
+}
 function ball(k, mood = 'calm') {   // a country as a ball with eyes; mood: calm, happy, think
+  if (k === 'kit') return cat(mood);
   const id = 'ball' + (++balls), look = mood === 'think' ? -4 : 0;
   const eye = x => mood === 'happy' ? `<path d="M${x - 11} 42q11-15 22 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`
     : `<ellipse cx="${x}" cy="38" rx="11" ry="13" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="${x + look}" cy="${39 + look}" r="4.5" fill="#111"/>`;
@@ -48,6 +60,7 @@ function ball(k, mood = 'calm') {   // a country as a ball with eyes; mood: calm
 
 /* ---------- Words that can be tapped in any question ---------- */
 const GLOSS = {
+  '鸡蛋':'eggs','面条':'noodles','饺子':'dumplings','盘子':'plates','面粉':'flour','面包':'bread','牛奶':'milk','蛋糕':'cake','分钟':'minutes','老鼠':'mice','筷子':'chopsticks','椅子':'chair','声音':'sound','客人':'guest','厨房':'kitchen','比小猫多':'more than the kitten',
   '朋友':'friends','气球':'balloons','苹果':'apples','小船':'small boats','饼干':'cookies','吃了':'ate','上午':'morning','下午':'afternoon','飞机':'airplane','汽车':'bus, car','买':'buy','付':'pay',
   '平方公里':'square kilometers','平方米':'square meters','四舍五入':'round to the nearest','百位':'hundreds place','万位':'ten-thousands place','面积':'area','周长':'distance all around','最高的山':'highest mountain','相差':'differ by','时差':'time difference','现在':'now','一共':'in total','还剩':'are left','每人':'each person','每天':'every day','每条船':'each boat','至少':'at least','平均分':'share equally','分数':'fraction','小数':'decimal','等于':'equals','一样大':'the same size','质数':'prime number','门票':'ticket','明信片':'postcard','游客':'visitors','长方形':'rectangle','宽':'width','倍':'times as much','快':'ahead','慢':'behind','公里':'kilometers','找回':'get back as change','短文':'short text','句子':'sentence','意思':'meaning','反义词':'opposite word','比喻句':'a sentence comparing two things','首都':'capital city','危险':'dangerous','顺序':'order','比赛':'game, match','博物馆':'museum','适合':'suitable for','形状':'shape','季节':'season','以前':'in the past','富有':'rich','介绍':'introduce','企鹅':'penguin','不但':'not only','而且':'but also','古老':'very old','沙漠':'desert','虽然':'although','不管':'no matter'
 };
@@ -121,7 +134,28 @@ const MATH = {
   shop:{lv:6, sk:'多步应用题', make(c) { const a = R(12, 28), n = R(3, 6), b = R(35, 78), pay = Math.ceil((a * n + b + 5) / 50) * 50; return {pic:'🛍️', q:`在${c.zh}的商店，一张地图 ${a} 元，一个背包 ${b} 元。买 ${n} 张地图和一个背包，付 ${pay} 元，找回多少元？`, en:`In a shop in ${c.en} a map costs ${a} yuan and a backpack ${b}. You buy ${n} maps and one backpack and pay ${pay}. How much do you get back?`, num:pay - a * n - b, eq:`${pay} − ${a} × ${n} − ${b}`,
     t:['先算地图，再加背包，最后用付的钱减。','Maps first, then add the backpack, then take it from what you paid.'], w:[`${a} × ${n} = ${a * n}，${a * n} + ${b} = ${a * n + b}，${pay} − ${a * n + b} = ${pay - a * n - b}`, `${a} × ${n} = ${a * n}, ${a * n} + ${b} = ${a * n + b}, ${pay} − ${a * n + b} = ${pay - a * n - b}`], e:['一共要多少钱？付的钱多了多少？','What is the total? How much extra did you pay?']}; }},
   prime:{lv:6, sk:'质数', make() { const p = oneOf([29,31,37,41,43,47,53,59,61,67]); const bad = [[39,3],[51,3],[57,3],[49,7],[77,7],[63,3],[55,5],[69,3]].sort(() => Math.random() - .5).slice(0, 2); return {pic:'🔢', q:'哪个数是质数？', en:'Which of these is a prime number?', o:[[String(p)], ...bad.map(b => [String(b[0])])],
-    t:['质数只能被 1 和它自己整除。试一试除以 3、5、7。','A prime can only be divided by 1 and itself. Try dividing by 3, 5 and 7.'], w:[`${bad[0][0]} = ${bad[0][1]} × ${bad[0][0] / bad[0][1]}，${bad[1][0]} = ${bad[1][1]} × ${bad[1][0] / bad[1][1]}，只有 ${p} 分不开。`, `${bad[0][0]} = ${bad[0][1]} × ${bad[0][0] / bad[0][1]} and ${bad[1][0]} = ${bad[1][1]} × ${bad[1][0] / bad[1][1]}. Only ${p} cannot be split.`], e:['哪个数不能分成几个一样多的组？','Which number cannot be split into equal groups?']}; }}
+    t:['质数只能被 1 和它自己整除。试一试除以 3、5、7。','A prime can only be divided by 1 and itself. Try dividing by 3, 5 and 7.'], w:[`${bad[0][0]} = ${bad[0][1]} × ${bad[0][0] / bad[0][1]}，${bad[1][0]} = ${bad[1][1]} × ${bad[1][0] / bad[1][1]}，只有 ${p} 分不开。`, `${bad[0][0]} = ${bad[0][1]} × ${bad[0][0] / bad[0][1]} and ${bad[1][0]} = ${bad[1][1]} × ${bad[1][0] / bad[1][1]}. Only ${p} cannot be split.`], e:['哪个数不能分成几个一样多的组？','Which number cannot be split into equal groups?']}; }},
+  /* The cat kitchen (kit): small numbers on purpose, so that the words are what has to be understood */
+  kTimes:{kit:1, lv:1, sk:'倍数', make() { const a = R(2, 5), k = R(2, 3); return {pic:'🐟', q:`小猫有 ${a} 条鱼。大猫的鱼是小猫的 ${k} 倍。大猫有几条鱼？`, en:`The kitten has ${a} fish. The big cat has ${k} times as many. How many fish does the big cat have?`, num:a * k, eq:`${a} × ${k}`, art:dots(k, a),
+    t:[`一行是小猫的 ${a} 条。${k} 倍就是 ${k} 行。`, `One row is the kitten's ${a}. ${k} times as many means ${k} rows.`], w:[`${k} 倍就是 ${k} 个 ${a}：${a} × ${k} = ${a * k}`, `${k} times as many is ${k} groups of ${a}: ${a} × ${k} = ${a * k}`], e:[`${k} 个 ${a} 是多少？`, `What do ${k} groups of ${a} make?`]}; }},
+  kPlates:{kit:1, lv:1, sk:'几个几', make() { const k = R(2, 5), n = R(2, 4); return {pic:'🍽️', q:`桌子上有 ${k} 个盘子，每个盘子里有 ${n} 个饺子。一共有几个饺子？`, en:`There are ${k} plates on the table, with ${n} dumplings on each. How many dumplings in total?`, num:k * n, eq:`${k} × ${n}`, art:dots(k, n),
+    t:['一行是一个盘子。一行一行加起来。','One row is one plate. Add up the rows.'], w:[`${Array(k).fill(n).join(' + ')} = ${k * n}，也就是 ${k} × ${n} = ${k * n}`, `${Array(k).fill(n).join(' + ')} = ${k * n}, the same as ${k} × ${n} = ${k * n}`], e:[`${k} 个 ${n} 是多少？`, `What do ${k} groups of ${n} make?`]}; }},
+  kMore:{kit:1, lv:2, sk:'比多少', make() { const a = R(4, 12), b = R(2, 6); return {pic:'🍪', q:`小猫做了 ${a} 块饼干。大猫比小猫多做 ${b} 块。大猫做了几块？`, en:`The kitten made ${a} cookies. The big cat made ${b} more than the kitten. How many did the big cat make?`, num:a + b, eq:`${a} + ${b}`, aid:dots(1, a, undefined, b),
+    t:[`“多 ${b} 块”是加，不是 ${b} 倍。`, `“${b} more” means add. It does not mean ${b} times.`], w:[`和小猫一样多，再加 ${b}：${a} + ${b} = ${a + b}`, `As many as the kitten, plus ${b}: ${a} + ${b} = ${a + b}`], e:[`先有 ${a} 块，再加 ${b} 块。`, `Start with ${a}, then add ${b}.`]}; }},
+  kPeople:{kit:1, lv:2, sk:'倍数', make() { const a = R(2, 6), k = R(2, 4), n = 2; return {pic:'🥚', q:`做 ${n} 个人的面条要 ${a} 个鸡蛋。做 ${n * k} 个人的，要几个鸡蛋？`, en:`Noodles for ${n} people need ${a} eggs. How many eggs for ${n * k} people?`, num:a * k, eq:`${a} × ${k}`, aid:dots(k, a),
+    t:[`${n * k} 个人是 ${n} 个人的 ${k} 倍，鸡蛋也要 ${k} 倍。`, `${n * k} people is ${k} times ${n} people, so the eggs are ${k} times too.`], w:[`${n * k} ÷ ${n} = ${k}，${a} × ${k} = ${a * k}`, `${n * k} ÷ ${n} = ${k}, then ${a} × ${k} = ${a * k}`], e:[`每 ${n} 个人要 ${a} 个鸡蛋。有 ${k} 组人。`, `Every ${n} people need ${a} eggs. There are ${k} groups.`]}; }},
+  kRatio:{kit:1, lv:3, sk:'倍数', make() { const a = R(2, 6), k = R(2, 5); return {pic:'🐾', q:`大猫有 ${a * k} 条鱼，小猫有 ${a} 条鱼。大猫的鱼是小猫的几倍？`, en:`The big cat has ${a * k} fish and the kitten has ${a}. How many times as many does the big cat have?`, num:k, eq:`${a * k} ÷ ${a}`, aid:dots(k, a),
+    t:[`看看 ${a * k} 里面有几个 ${a}。`, `See how many groups of ${a} are in ${a * k}.`], w:[`${a * k} ÷ ${a} = ${k}，所以是 ${k} 倍。`, `${a * k} ÷ ${a} = ${k}, so ${k} times as many.`], e:[`把 ${a * k} 条鱼分一分，每 ${a} 条一行，有几行？`, `Put ${a * k} fish in rows of ${a}. How many rows?`]}; }},
+  kClock:{kit:1, lv:3, sk:'时间', make() { const a = R(11, 38), b = R(6, 20), h = R(6, 7); return {pic:'⏰', q:`晚上 ${h} 点 ${a} 分开始煮面，要煮 ${b} 分钟。${h} 点几分煮好？`, en:`The noodles start cooking at ${h}:${a} in the evening and take ${b} minutes. How many minutes past ${h} are they ready?`, num:a + b, eq:`${a} + ${b}`,
+    t:[`从 ${a} 分往后数 ${b} 分钟。`, `Count ${b} minutes on from ${a}.`], w:[`${a} + ${b} = ${a + b}，所以是 ${h} 点 ${a + b} 分。`, `${a} + ${b} = ${a + b}, so it is ${h}:${a + b}.`], e:['开始的时间，加上煮的时间。','The starting time plus the cooking time.']}; }},
+  kMilk:{kit:1, lv:4, sk:'分数加减', make() { const [n, d] = oneOf([[1,3],[1,5],[2,5],[2,7],[3,7],[3,8]]); return {pic:'🥛', q:`做一个蛋糕要 ${n}/${d} 杯牛奶。做两个一样的蛋糕，要多少杯牛奶？`, en:`One cake needs ${n}/${d} of a cup of milk. How many cups for two of the same cake?`, o:[[`${2 * n}/${d}`],[`${2 * n}/${2 * d}`],[`${n}/${2 * d}`]], aid:frac(n, d) + frac(n, d, '#2f8f5b'),
+    t:[`两个 ${n}/${d} 加起来。下面的数不变。`, `Add two lots of ${n}/${d}. The bottom number stays.`], w:[`${n}/${d} + ${n}/${d} = ${2 * n}/${d}`, `${n}/${d} + ${n}/${d} = ${2 * n}/${d}`], e:['看图，把涂了颜色的格子加起来。','Look at the bars and count the colored boxes together.']}; }},
+  kBoth:{kit:1, lv:4, sk:'两步应用题', make() { const a = R(4, 12), k = R(2, 4); return {pic:'🥟', q:`小猫包了 ${a} 个饺子，大猫包的是小猫的 ${k} 倍。它们一共包了几个？`, en:`The kitten made ${a} dumplings, and the big cat made ${k} times as many. How many did they make in total?`, num:a + a * k, eq:`${a} × ${k} + ${a}`,
+    t:['第一步：大猫包了几个？第二步：加上小猫的。','Step 1: how many did the big cat make? Step 2: add the kitten\'s.'], w:[`${a} × ${k} = ${a * k}，${a * k} + ${a} = ${a + a * k}`, `${a} × ${k} = ${a * k}, then ${a * k} + ${a} = ${a + a * k}`], e:['先乘，再加。','Multiply first, then add.']}; }},
+  kBuy:{kit:1, lv:5, sk:'多步应用题', make() { const a = R(6, 15), n = R(3, 5), b = R(12, 28), pay = Math.ceil((a * n + b + 3) / 50) * 50; return {pic:'🛒', q:`一包面条 ${a} 元，一盒鸡蛋 ${b} 元。买 ${n} 包面条和一盒鸡蛋，付 ${pay} 元，找回多少元？`, en:`A pack of noodles costs ${a} yuan and a box of eggs ${b}. You buy ${n} packs and one box and pay ${pay}. How much do you get back?`, num:pay - a * n - b, eq:`${pay} − ${a} × ${n} − ${b}`,
+    t:['先算面条，再加鸡蛋，最后用付的钱减。','Noodles first, then add the eggs, then take it from what you paid.'], w:[`${a} × ${n} = ${a * n}，${a * n} + ${b} = ${a * n + b}，${pay} − ${a * n + b} = ${pay - a * n - b}`, `${a} × ${n} = ${a * n}, ${a * n} + ${b} = ${a * n + b}, ${pay} − ${a * n + b} = ${pay - a * n - b}`], e:['一共要付多少？再看找回多少。','How much is it altogether? Then how much comes back?']}; }},
+  kFlour:{kit:1, lv:6, sk:'多步应用题', make() { const u = R(6, 15) * 10, n = R(3, 4), m = n + R(2, 5); return {pic:'🍞', q:`做 ${n} 个面包要 ${u * n} 克面粉。做 ${m} 个一样的面包，要多少克面粉？`, en:`${n} loaves of bread need ${u * n} grams of flour. How many grams for ${m} of the same loaves?`, num:u * m, eq:`${u * n} ÷ ${n} × ${m}`,
+    t:['先算一个面包要多少克。','First find the grams for one loaf.'], w:[`${u * n} ÷ ${n} = ${u}，${u} × ${m} = ${u * m}`, `${u * n} ÷ ${n} = ${u}, then ${u} × ${m} = ${u * m}`], e:['先除，再乘。','Divide first, then multiply.']}; }}
 };
 
 /* ---------- Pinyin for any question, from the table in pinyin.js ---------- */
@@ -152,20 +186,35 @@ function fill(c) {   // turn a bank item or a math maker into a question the pag
 }
 function build(key, land) {
   const [sub, id] = key.split(':');
-  if (sub === 'math') { const m = MATH[id]; return m && {...m.make(LANDS[land]), sub, sk: m.sk, lv: m.lv, key}; }
+  if (sub === 'math') { const m = MATH[id]; return m && {...m.make(LANDS[land] || LANDS.ja), sub, sk: m.sk, lv: m.lv, key}; }
   const b = BANK.find(x => x.id === id);
   return b && {...b, sub, key, p: b.c && PASSAGES[b.c]};
 }
 function nextQuestion(sub, land, avoid = []) {   // an old miss first, then something new at the current level
-  const p = progress(), fits = k => !avoid.includes(k) && (sub === 'math' || !(BANK.find(b => b.id === k.split(':')[1]) || {}).c || k.includes(':' + land));
+  const p = progress(), fits = k => !avoid.includes(k) && (sub === 'math' || [undefined, land].includes((BANK.find(b => b.id === k.split(':')[1]) || {}).c));
   const due = !p.probe[sub] && p.again.find(r => { const q = r.key.startsWith(sub + ':') && r.day !== today() && fits(r.key) && build(r.key, land); return q && q.lv <= p[sub] + 1; });   // it waits until it is within reach
   if (due) return fill({...build(due.key, land), isReview: true});
-  const all = sub === 'math' ? Object.keys(MATH).map(k => ({key: 'math:' + k, lv: MATH[k].lv})) : BANK.map(b => ({key: 'zh:' + b.id, lv: b.lv, c: b.c}));
-  const score = x => (x.lv > p[sub] ? 14 : 10) * Math.abs(x.lv - p[sub]) + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c ? 4 : 0) + Math.random() * 4 + (run && !run.quest && !p.knows[sub + (sub === 'math' ? MATH[x.key.slice(5)].sk : BANK.find(b => 'zh:' + b.id === x.key).sk)] ? 9 : 0);   // videos prefer what was already shown
+  const all = sub === 'math' ? Object.keys(MATH).filter(k => !!MATH[k].kit === (land === 'kit')).map(k => ({key: 'math:' + k, lv: MATH[k].lv})) : BANK.map(b => ({key: 'zh:' + b.id, lv: b.lv, c: b.c}));
+  const score = x => (x.lv > p[sub] ? 14 : 10) * Math.abs(x.lv - p[sub]) + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c === 'kit' ? 9 : x.c ? 4 : 0) + Math.random() * 4 + (run && !run.quest && !p.knows[sub + (sub === 'math' ? MATH[x.key.slice(5)].sk : BANK.find(b => 'zh:' + b.id === x.key).sk)] ? 9 : 0);   // videos prefer what was already shown
   const pool = all.filter(x => fits(x.key));
   // while checking the level, ask exactly at that level
   const best = (pool.length ? pool : all.filter(x => sub === 'math' || !x.c)).map(x => [score(x), x.key]).sort((a, b) => a[0] - b[0])[0][1];
   return fill(build(best, land));
+}
+// What comes right after a miss depends on the kind of miss.
+//   读题: the bare sum was right, so the words were the trouble: a simple story of the same kind, with its picture and plain words.
+//   计算: the bare sum was wrong too: an easier one with the sum written out.
+//   语文: another question of the same kind, no harder than the last.
+function branchFrom(c, a, land, used) {
+  if (!c || !c.sub || c.branch || !a || !a.wrong.length) return null;   // one turn each, so that both subjects come up
+  const near = (list, want) => list.sort((x, y) => want(x) - want(y))[0];
+  if (c.sub === 'zh') {
+    const b = near(BANK.filter(x => (!x.c || x.c === land) && !used.includes('zh:' + x.id) && x.lv <= c.lv), x => (x.sk === c.sk ? 0 : 10) + c.lv - x.lv);
+    return b ? {...fill(build('zh:' + b.id, land)), branch: '语文', lead: b.sk === c.sk ? '🔀 再来一个一样的，你会更熟。' : '🔀 换一个容易一点的。'} : null;
+  }
+  const why = a.eq === '会' ? '读题' : '计算', all = Object.keys(MATH).filter(k => !!MATH[k].kit === (land === 'kit'));
+  const k = why === '读题' ? near(all.filter(k => MATH[k].sk === c.sk), k => MATH[k].lv) : near(all.filter(k => MATH[k].lv <= Math.max(c.lv - 1, 1)), k => c.lv - MATH[k].lv + (MATH[k].sk === c.sk ? 0 : .5));
+  return k ? {...fill(build('math:' + k, land)), branch: why, lead: why === '读题' ? '🔀 你会算！这次我们慢慢读题。' : '🔀 我们先练一个容易的，看着算式做。'} : null;
 }
 function settle(c, a) {   // called once, when a question is over: move the level and remember misses
   if (!c.sub || a.settled) return;
@@ -193,14 +242,14 @@ function settle(c, a) {   // called once, when a question is over: move the leve
 function plan() { const p = progress(); return ['zh', 'math', p.probe.zh || p.probe.math ? 'math' : ['talk', 'zh', 'math'][(p.visits || 0) % 3]]; }
 function openQuest(k) {
   closeVideo();
-  const L = LANDS[k];
+  const L = place(k);
   const me = run = {quest: k, video: {id: 'quest-' + k, title: '环球任务：' + L.zh}, cues: [], plan: plan(), done: new Set(), stars: new Set(), asking: -1, i: -1, streak: 0, best: 0, keys: [], watched: 0, timer: 0,
     player: {pauseVideo() {}, playVideo: () => questNext(), getDuration: () => 0, destroy() {}}, record: null};
   me.cues = me.plan.map(() => ({at: 0}));
   me.record = newRecord(me.video);
   me.touched = Date.now();
   me.timer = setInterval(() => { if (!document.hidden && Date.now() - me.touched < 120000) me.watched++; }, 1000);
-  show('watch', '环球任务');
+  show('watch', k === 'kit' ? L.zh : '环球任务');
   drawPath(); drawCard('calm');
   EN[L.zh] = L.en;
   panel(false, el('h2', {textContent: `欢迎来到${L.zh}！`}), el('p', {className: 'mut', textContent: `${pinyin(L.zh)} · ${L.en}`}), el('div', {className: 'pair'}, ...replay(L.zh, L.en)),
@@ -208,8 +257,8 @@ function openQuest(k) {
   speak(`欢迎来到${L.zh}！`);
 }
 function drawCard(mood) {
-  const me = run, L = LANDS[me.quest], n = me.stars.size;
-  const facts = [['首都 Capital', L.cap.join(' ')], ['人口 People', `大约 ${L.pop[0]}（${L.pop[1]}）`], ['面积 Area', `${L.area} 平方公里`], ['最高点 Highest point', `${L.hi[0]}，${L.hi[2]} 米`]];
+  const me = run, L = place(me.quest), n = me.stars.size;
+  const facts = L.facts || [['首都 Capital', L.cap.join(' ')], ['人口 People', `大约 ${L.pop[0]}（${L.pop[1]}）`], ['面积 Area', `${L.area} 平方公里`], ['最高点 Highest point', `${L.hi[0]}，${L.hi[2]} 米`]];
   const box = el('div', {className: 'post'});
   box.append(el('div', {className: 'face', innerHTML: ball(me.quest, mood)}), el('h2', {textContent: `${L.zh} ${L.en}`}),
     el('p', {className: 'streak', textContent: me.streak > 1 ? `🔥 连对 ${me.streak} 题` : ' '}),
@@ -220,24 +269,35 @@ function questNext() {
   const me = run;
   if (!me || !me.quest) return;
   me.touched = Date.now();
-  if (me.i === 1 && me.demos) { me.plan.length = me.cues.length = 2; }   // two are enough when they came with demonstrations
+  const turn = me.i >= 0 && me.i < 2 && branchFrom(me.cues[me.i], me.record.answers[me.record.answers.length - 1], me.quest, me.keys);
+  if (turn) { me.plan.splice(me.i + 1, 0, turn); me.cues.splice(me.i + 1, 0, {at: 0}); me.plan.length = me.cues.length = Math.min(me.cues.length, 3); }   // still three questions at most
+  else if (me.i === 1 && me.demos) { me.plan.length = me.cues.length = 2; }   // two are enough when they came with demonstrations
   if (++me.i >= me.cues.length) { questEnd(); return; }
   const want = me.plan[me.i];
   let c;
-  if (want === 'talk') c = talkCue(me.quest);
+  if (want.branch) c = want;
+  else if (want === 'talk') c = talkCue(me.quest);
   else c = nextQuestion(want, me.quest, me.keys);
   if (c.key) me.keys.push(c.key);
   c.at = me.watched;
   me.cues[me.i] = c;
   drawCard('think');
-  if (c.sub && !progress().knows[c.sub + c.sk]) demo(c, () => ask(me.i)); else ask(me.i);
+  if (c.sub && !c.branch && !progress().knows[c.sub + c.sk]) demo(c, () => ask(me.i)); else ask(me.i);
 }
 function talkCue(k) {
+  if (k === 'kit') return kitchenTalk();
   const L = LANDS[k], hard = progress().zh >= 3;
   for (const i of L.ideas) EN[i[2]] = i[3];
   const q = hard ? `用“不但……而且……”介绍${L.zh}。` : `听一听，再说一说：我想去${L.zh}看一看。`;
   const c = fill({sub: '', q, en: hard ? `Tell me about ${L.en}, using “not only… but also…”.` : `Listen, then say: I want to go and see ${L.en}.`, pic: '🎤', num: 0, t: [`可以这样说：${L.zh}不但……，而且……`, `You could say: ${L.en} not only…, but also…`], w: ['说得越多，中文就越好。', 'The more you speak, the better your Chinese gets.'], e: [`说两件${L.zh}的事。`, `Say two things about ${L.en}.`]});
   return {...c, type: 'talk', ideas: L.ideas.map(i => i.slice(0, 3))};
+}
+function kitchenTalk() {   // in turn: how to make something, and telling a joke so that others follow it
+  const joke = (progress().visits || 0) % 2, ideas = SPOTS.kit[joke ? 'joke' : 'recipe'];
+  for (const i of ideas) EN[i[2]] = i[3];
+  const c = fill(joke ? {q: '给家人讲一个笑话：先问问题，停一停，再说答案。', en: 'Tell your family a joke: ask the question, wait a moment, then say the answer.', pic: '😹', t: ['慢慢说。问完以后，等他们猜一猜。', 'Speak slowly. After the question, let them guess.'], w: ['停一停再说答案，大家更容易听懂。', 'A pause before the answer makes it easier to follow.'], e: ['点一点下面的图，听一个笑话，再讲给家人听。', 'Tap a picture below to hear a joke, then tell it to your family.'], num: 0, sub: ''}
+    : {q: '你会做什么吃的？用“先……，然后……，最后……”说一说。', en: 'What can you make to eat? Tell how with “first…, then…, at last…”.', pic: '👩‍🍳', t: ['可以这样说：先……，然后……，最后……', 'You could say: first…, then…, at last…'], w: ['说清楚顺序，别人就能跟着做。', 'When the order is clear, others can follow it.'], e: ['第一步做什么？第二步呢？', 'What is the first step? And the second?'], num: 0, sub: ''});
+  return {...c, type: 'talk', ideas: ideas.map(i => i.slice(0, 3))};
 }
 function questSettled(clean) {
   const me = run;
@@ -247,7 +307,7 @@ function questSettled(clean) {
   drawCard(clean ? 'happy' : 'think');
 }
 function questEnd() {
-  const me = run, L = LANDS[me.quest], p = progress(), got = me.stars.size;
+  const me = run, L = place(me.quest), p = progress(), got = me.stars.size;
   me.asking = -1; me.i = me.cues.length; me.record.ended = true;
   me.over = true;
   p.stamps[me.quest] = Math.max(p.stamps[me.quest] || 0, got); p.visits = (p.visits || 0) + 1; p.done = today(); keep(QKEY, p);
@@ -264,18 +324,18 @@ function nextReward() {   // approved rewards and videos a parent added on this 
 }
 let allLands = false;
 function questShelf() {   // three to choose from, so there is no long list to finish
-  const p = progress(), keys = Object.keys(LANDS), at = (p.visits || 0) * 3 % keys.length;
-  $('task').textContent = p.done === today() ? '✅ 今天的任务完成了！想玩可以再选一个。' : '今天的任务：选一个国家，答两三题，就看视频。';
+  const p = progress(), keys = Object.keys(LANDS), at = (p.visits || 0) * 2 % keys.length;
+  $('task').textContent = p.done === today() ? '✅ 今天的任务完成了！想玩可以再选一个。' : '今天的任务：选一个地方，答两三题，就看视频。';
   $('more').textContent = allLands ? '少一点' : '更多国家';
-  return (allLands ? keys : [0, 1, 2].map(i => keys[(at + i) % keys.length])).map(k => el('button', {type: 'button', className: 'land', onclick: () => openQuest(k)},
-    el('span', {innerHTML: ball(k, p.stamps[k] ? 'happy' : 'calm')}), el('b', {textContent: LANDS[k].zh}), el('small', {textContent: p.stamps[k] ? '✅ 去过了' : LANDS[k].en})));
+  return ['kit', ...(allLands ? keys : [0, 1].map(i => keys[(at + i) % keys.length]))].map(k => el('button', {type: 'button', className: 'land', onclick: () => openQuest(k)},
+    el('span', {innerHTML: ball(k, p.stamps[k] ? 'happy' : 'calm')}), el('b', {textContent: place(k).zh}), el('small', {textContent: p.stamps[k] ? '✅ 去过了' : place(k).en})));
 }
 
 /* ---------- Typing a number ---------- */
 function another(c) {   // the same kind of math question with other numbers
   const id = c.key.split(':')[1], land = run && run.quest || 'jo';
   let x, n = 0;
-  do x = MATH[id].make(LANDS[land]); while (x.q === c.q && n++ < 20);
+  do x = MATH[id].make(LANDS[land] || LANDS.ja); while (x.q === c.q && n++ < 20);
   for (const p of [[x.q, x.en], x.t, x.w]) EN[p[0]] = p[1];
   return x;
 }
