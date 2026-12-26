@@ -174,7 +174,8 @@ function pinyin(text) {
 /* ---------- Progress and picking the next question ---------- */
 const today = () => new Date().toLocaleDateString('en-CA');
 function progress() {
-  const p = read(QKEY, null) || {}, fresh = {v: 2, zh: 1, math: 1, probe: {zh: true, math: true}, run: {zh: 0, math: 0}, miss: {zh: 0, math: 0}, seen: {}, again: [], stamps: {}, last: [], knows: {}};
+  const p = read(QKEY, null) || {}, fresh = {v: 2, start: 3, vid: 'up', zh: 3, math: 3, probe: {zh: true, math: true}, run: {zh: 0, math: 0}, miss: {zh: 0, math: 0}, seen: {}, again: [], stamps: {}, last: [], knows: {}};
+  if (p.v === 2 && !p.start) Object.assign(p, {start: 3, vid: 'up', zh: Math.max(p.zh, 3), math: Math.max(p.math, 3)});   // once: begin higher; one miss still brings it down
   return p.v === 2 ? {...fresh, ...p} : {...fresh, stamps: p.stamps || {}};
 }
 const clamp = n => Math.min(Math.max(n, 1), TOP);
