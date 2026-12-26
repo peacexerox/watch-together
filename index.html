@@ -99,6 +99,20 @@ a{color:inherit}
 .hint .hint{background:var(--card);margin:0 0 10px}
 .demo>*+*{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .demo{margin-top:10px}
+[data-en]::after{content:attr(data-en);display:block;font-size:max(.7em,14px);line-height:1.3;font-weight:500;opacity:.85}
+h1[data-en]::after,h2[data-en]::after{font-size:17px}
+#nav{font-size:20px}
+body.in header{flex-direction:row-reverse;justify-content:flex-end;gap:18px}
+body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padding:6px 22px}
+.say{color:var(--mut);font-size:17px;line-height:1.4;margin-top:4px}
+.say+.say{color:var(--ink)}
+.pick small{font-size:15px;font-weight:500;color:var(--mut)}
+.how{font-weight:600;margin-top:12px}
+.pad .how{grid-column:1/-1;margin:0}
+.pad:not(.ready) button:not(.go){border-color:var(--gold);background:var(--glow)}
+.pad.ready .go{outline:5px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.pad.ready .go{animation:nudge .8s ease-in-out infinite alternate}}
+@keyframes nudge{to{outline-color:transparent}}
 </style>
 </head>
 <body>
@@ -149,9 +163,9 @@ a{color:inherit}
   Videos play through YouTube API Services, under the <a href="https://www.youtube.com/t/terms" rel="noopener" target="_blank">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. This page has no accounts, ads or advertising trackers. It sends the video or quest title, watching time and answers to its owner's private Google Sheet, with no name attached. Added videos and question levels are saved only in this browser.
 </footer>
 
-<script src="pinyin.js?v=17"></script>
-<script src="bank.js?v=17"></script>
-<script src="quest.js?v=17"></script>
+<script src="pinyin.js?v=18"></script>
+<script src="bank.js?v=18"></script>
+<script src="quest.js?v=18"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -546,13 +560,38 @@ const EN = {
   '哪个地方最好看？':'Which part was the nicest to watch?','可以这样说：我最喜欢……，因为……':'You can say: I like … best, because …',
   '我喜欢，因为很好笑。':'I like it because it is funny.','我喜欢，因为很漂亮。':'I like it because it is pretty.','我喜欢，因为很好听。':'I like it because it sounds nice.'
 };
+/* Everything the page itself says to the child also shows in English (and pinyin on buttons), so that nobody has to read characters to use it. */
+const UI = {
+  '一起看': 'Watch together', '⬅ 返回': 'fǎnhuí · Back', '看视频': 'Watch a video', '更多国家': 'More countries', '少一点': 'Show fewer', '环球任务': 'World quest', '小猫厨房': 'Cat Kitchen',
+  '今天的任务：选一个地方，答两三题，就看视频。': 'Today: pick a place, answer 2 or 3 questions, then watch a video.', '✅ 今天的任务完成了！想玩可以再选一个。': 'Today’s quest is done! Pick another if you like.',
+  '我先做给你看，然后你来试一试。做完两三题，就看视频！': 'I show you first, then you try. After 2 or 3 questions, a video!', '出发！': 'chūfā · Go!', '👀 看我做': 'Watch me', '🤝 一起做': 'Let’s do it together',
+  '下一步': 'xià yí bù · Next', '我们一起做': 'yìqǐ zuò · Do it together', '我来试一试': 'shì yi shì · Let me try', '我自己来': 'zìjǐ lái · I’ll do it myself', '下一题': 'xià yì tí · Next question', '继续看': 'jìxù kàn · Keep watching', '我看懂了': 'kàn dǒng le · I get it',
+  '我不懂': 'bù dǒng · I don’t understand', '还是不懂': 'hái bù dǒng · Still don’t get it', '给我提示': 'tíshì · Give me a hint', '去掉一个': 'Take one away', '我说好了': 'shuō hǎo le · I said it', '确定': 'quèdìng · OK',
+  '① 按数字': '① Press the numbers', '② 按“确定”': '② Now press OK', '👉 点一点你的答案。': 'Tap your answer.', '👉 大声说出来，再按下面的按钮。': 'Say it out loud. Then press “I said it”.',
+  '点有虚线的词，听一听是什么意思。': 'Tap a word with dots under it to hear what it means.', '⭐ 轮到你了！': 'Your turn!', '🔁 又见面了，再试一次！': 'We meet again. Try once more!',
+  '🔀 再来一个一样的，你会更熟。': 'One more like it, for practice.', '🔀 换一个容易一点的。': 'Here is an easier one.', '没关系，再想一想。': 'That’s OK. Think again.', '没关系，我们一起看。': 'That’s OK. Let’s look together.', '没关系，看一看这里。': 'That’s OK. Look here.', '现在再试一次，只看算式：': 'Try again with just the numbers:',
+  '对了！我们一起做到了。': 'Right! We did it together.', '一次就答对，看得真仔细！': 'Right the first time. You looked carefully!', '答对了！你听懂了。': 'Right! You understood.', '答对了，真专心！': 'Right! Great focus!', '再试一次就对了，没有放弃，真好！': 'You tried again and got it!', '找到了！多想一想就会了。': 'You found it by thinking more!', '谢谢你大声说出来！': 'Thank you for saying it out loud!', '说中文越来越勇敢了！': 'You are getting braver at Chinese!', '你说了，这就是练习！': 'You said it. That is practice!',
+  '点视频，开始看': 'Tap the video to start', '视频会停下来问你问题。答一题，亮一颗星。': 'The video stops to ask you questions. Each answer lights a star.', '🎬 奖励时间！': 'Reward time!', '点视频，开始看。这次不用答题。': 'Tap the video. No questions this time.', '正在打开视频…': 'Opening the video…',
+  '现在是奖励时间。': 'Now it’s reward time.', '🎬 看奖励视频': 'Watch your reward video', '💪 挑战一道难的': 'Try a hard one', '今天到这里': 'Done for today', '看完了！今天真棒！': 'All done! Great job today!', '好的，再见！': 'OK, bye!', '看完了！': 'The end!', '看别的': '🏠 Pick another', '再看一次': 'Watch again', '练过的词': 'Words you practised', '再试一次': 'Try again', '边看边说': 'Watch and talk',
+  'YouTube 打不开，请叫家长来看看。': 'YouTube will not open. Please ask a parent.'
+};
+const UI_LIKE = [[/^欢迎来到(.+)！$/, m => `Welcome to ${EN[m[1]] || m[1]}!`], [/^🎉 任务完成！你拿到了(.+)的印章！$/, m => `Quest done! You got the ${EN[m[1]] || m[1]} stamp!`], [/^(\d+) 个问题$/, m => `${m[1]} questions`], [/^答案是 (\S+)。下一题会容易一点。$/, m => `The answer is ${m[1]}. The next one is easier.`], [/^🔥 连对 (\d+) 题$/, m => `${m[1]} right in a row`], [/^你亮了 (\d+) 颗星。/, m => `You lit ${m[1]} stars!`]];
+const gloze = node => {   // put the English on every label the page shows
+  for (const e of [node, ...node.querySelectorAll('button,p,h1,h2,small')]) {
+    if (!e.matches('button,p,h1,h2,small') || e.children.length) continue;
+    const t = e.textContent.trim(), like = !UI[t] && UI_LIKE.find(x => x[0].test(t)), en = UI[t] || (like ? like[1](t.match(like[0])) : '');
+    if (en) e.dataset.en = en; else if (e.dataset.en) delete e.dataset.en;
+  }
+};
+new MutationObserver(list => { for (const m of list) if (m.target.nodeType === 1) gloze(m.target); }).observe(document.body, {childList: true, subtree: true});
 const PRAISE = {
   first: ['一次就答对，看得真仔细！', '答对了！你听懂了。', '答对了，真专心！'],
   again: ['再试一次就对了，没有放弃，真好！', '找到了！多想一想就会了。'],
   said: ['谢谢你大声说出来！', '说中文越来越勇敢了！', '你说了，这就是练习！']
 };
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const MAX_CUES = 12;
+const MAX_CUES = 12, KEYS = 'watch-together-keys';
+const reads = t => { const p = /[一-鿿]/.test(t) ? pinyin(t).trim() : ''; return /[一-鿿]/.test(p) ? '' : p; };   // empty when a reading is missing
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -595,7 +634,7 @@ function speak(text, rate = .85, lang = 'zh-CN', after = false) {
   if (v) u.voice = v;
   synth.speak(u);
 }
-function sayEn(text) { speak(text.replace(/\(\s*\)/, 'blank').replace('ānjìng', 'ahn-jing').replace('Dà de duō', 'Dah duh dwor').replace('tùzi', 'too-dzuh').replace('sōngshǔ', 'song-shoo'), .85, 'en-US'); }
+function sayEn(text, after = false) { speak(text.replace(/\(\s*\)/, 'blank').replace('ānjìng', 'ahn-jing').replace('Dà de duō', 'Dah duh dwor').replace('tùzi', 'too-dzuh').replace('sōngshǔ', 'song-shoo'), .85, 'en-US', after); }
 function replay(zh, en, used = () => {}) {   // a pair of replay buttons, usable as often as wanted
   let n = 0;
   const b = (label, name, fn) => el('button', {type: 'button', className: 'ear', textContent: '▶ ' + label, ariaLabel: `${name}：${zh}`, onclick: fn});
@@ -603,9 +642,8 @@ function replay(zh, en, used = () => {}) {   // a pair of replay buttons, usable
   if (en) out.push(b('English', '听英文', () => { used('en'); sayEn(en); }));
   return out;
 }
-function line(zh) {   // a sentence with its replay buttons; the English appears once it is asked for
-  const sub = el('p', {className: 'mut', hidden: true, textContent: EN[zh] || ''});
-  return el('div', {className: 'line'}, el('p', {textContent: zh}), sub, el('div', {className: 'pair'}, ...replay(zh, EN[zh], k => { if (k === 'en') sub.hidden = false; })));
+function line(zh) {   // a sentence with its English and its replay buttons
+  return el('div', {className: 'line'}, el('p', {textContent: zh}), el('p', {className: 'mut', textContent: EN[zh] || ''}), el('div', {className: 'pair'}, ...replay(zh, EN[zh])));
 }
 function hush() { if (synth) synth.cancel(); }
 
@@ -733,7 +771,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 17;
+const BUILD = 18;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -786,7 +824,7 @@ async function openVideo(video) {
 function closeVideo() {
   if (!run) return;
   clearInterval(run.timer); hush(); record(run); videoSettled(run);
-  if (run.quest && run.asking >= 0 && run.answer && run.answer.result === 'open') settle(run.cues[run.asking], run.answer);   // left in the middle: next time starts easier
+  if (run.asking >= 0 && run.answer && (run.quest && run.answer.result === 'open' || run.answer.result === 'wrong')) settle(run.cues[run.asking], run.answer);   // left in the middle: next time starts easier
   if (run.player && run.player.destroy) run.player.destroy();
   run = null; $('screen').classList.remove('quest'); $('screen').replaceChildren();
 }
@@ -916,13 +954,13 @@ function ask(i) {
     passage.push(el('div', {className: 'read'}, el('p', {textContent: zh}), sub, el('div', {className: 'pair'}, ...pair)));
   }
   const lead = c.lead ? [el('p', {className: 'mut', textContent: c.lead}), ...(c.branch === '读题' ? [el('div', {className: 'hint'}, line(c.easy), ...(!c.art && c.aid ? [el('div', {innerHTML: c.aid})] : []))] : c.branch === '计算' && c.eq ? [el('p', {className: 'eq', textContent: c.eq + ' = ?'})] : [])] : [];
-  const nodes = [...lead, ...(c.sub && !me.quest && !progress().knows[c.sub + c.sk] ? [example(c)] : []), ...(answer.shown ? [el('p', {className: 'mut', textContent: '⭐ 轮到你了！'})] : []), ...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), ...(c.sub === 'math' ? [el('p', {className: 'both', textContent: c.en})] : []), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
+  const nodes = [...lead, ...(c.sub && !me.quest && !progress().knows[c.sub + c.sk] ? [example(c)] : []), ...(answer.shown ? [el('p', {className: 'mut', textContent: '⭐ 轮到你了！'})] : []), ...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), ...(c.mute || !c.py ? [] : [el('p', {className: 'say', textContent: c.py})]), el('p', {className: 'say', textContent: c.en}), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
   gloss.hidden = !Object.keys(c.words).length;
 
   if (c.type === 'choice') {
     const right = c.options[0];
     shuffle(c.options).forEach(o => {
-      const b = el('button', {type: 'button', className: 'pick'}, ...(c.pics ? [el('span', {className: 'pic', ariaHidden: 'true', innerHTML: c.pics[c.options.indexOf(o)]})] : []), el('span', {textContent: o}));
+      const b = el('button', {type: 'button', className: 'pick'}, ...(c.pics ? [el('span', {className: 'pic', ariaHidden: 'true', innerHTML: c.pics[c.options.indexOf(o)]})] : []), el('span', {textContent: o}), ...(!c.mute && !c.pictures && reads(o) ? [el('small', {textContent: reads(o)})] : []));
       b.dataset.o = o;
       b.onclick = () => {
         if (o === right) {
@@ -938,13 +976,14 @@ function ask(i) {
       box.append(el('div', {className: 'opt'}, b, ...listen));
     });
     if (!c.test && c.sub) box.classList.add('sums');
-    nodes.push(tools, hint, box);
+    nodes.push(tools, hint, el('p', {className: 'how', textContent: '👉 点一点你的答案。'}), box);
   } else if (c.type === 'num') {
     nodes.push(tools, hint, keypad(n => {
       if (n === c.num) { if (answer.tries && c.eq) answer.eq = '会'; const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); return true; }
       timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(String(n));
       if (answer.tries > 1 && c.eq) answer.eq = '不会';
-      settle(c, answer); record(me);
+      if (answer.tries > 1 || !c.eq) settle(c, answer);   // wait for the bare sum: only then is it clear whether the words or the math were hard
+      record(me);
       if (answer.tries < 2) {   // show how, then ask the same thing as a bare sum: this tells reading trouble from math trouble
         fb.textContent = '没关系，我们一起看。'; more.hidden = false; more.replaceChildren();
         more.append(example(c), ...(c.eq ? [el('p', {textContent: '现在再试一次，只看算式：'}), el('p', {className: 'eq', textContent: c.eq + ' = ?'})] : []));
@@ -962,16 +1001,19 @@ function ask(i) {
     if (c.type === 'talk') explain(c.tip);
     const ideas = c.ideas && el('div', {className: 'ideas'}, ...c.ideas.map(([pic, short, line]) => el('button', {type: 'button', className: 'idea', onclick: () => { explain(line); speak(line, .65); }}, el('span', {className: 'pic', ariaHidden: 'true', textContent: pic}), short)));
     tools.append(said);
-    nodes.push(tools, hint);
+    nodes.push(el('p', {className: 'how', textContent: '👉 大声说出来，再按下面的按钮。'}), tools, hint);
     if (ideas) nodes.push(ideas);
   }
   nodes.push(fb, more, el('div', {className: 'row'}, goOn));
   panel(true, ...nodes);
   speak(c.type === 'say' ? c.q + c.word : c.q, .75);
+  if (c.sub === 'math' || c.type !== 'choice') sayEn(c.en, true);   // math is not a reading test
+  if (c.type === 'num' && read(KEYS, 0) < 4) { keep(KEYS, read(KEYS, 0) + 1); sayEn('Press the numbers. Then press OK.', true); }
   if (c.type === 'choice' && !c.mute && !c.pictures) speak([...box.querySelectorAll('.pick')].map(b => b.dataset.o + '？').join(''), .7, 'zh-CN', true);
 }
 function leaveQuestion() {   // moved on without answering
   if (run.answer && run.answer.result === 'open') { run.timed(); run.answer.result = 'skipped'; if (run.quest) settle(run.cues[run.asking], run.answer); record(run); }
+  else if (run.answer && run.answer.result === 'wrong') settle(run.cues[run.asking], run.answer);
   run.answer = null;
 }
 function resume() {
@@ -1000,7 +1042,8 @@ function show(name, title) {
   screen = name;
   for (const s of ['home', 'watch', 'parent']) $(s).hidden = s !== name;
   $('title').textContent = title;
-  $('nav').textContent = name === 'home' ? '家长 Parents' : '返回';
+  $('nav').textContent = name === 'home' ? '家长 Parents' : '⬅ 返回';
+  document.body.classList.toggle('in', name !== 'home');
   scrollTo(0, 0);
 }
 function goHome() {

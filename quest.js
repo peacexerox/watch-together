@@ -174,8 +174,8 @@ function pinyin(text) {
 /* ---------- Progress and picking the next question ---------- */
 const today = () => new Date().toLocaleDateString('en-CA');
 function progress() {
-  const p = read(QKEY, null) || {}, fresh = {v: 2, start: 3, vid: 'up', zh: 3, math: 3, probe: {zh: true, math: true}, run: {zh: 0, math: 0}, miss: {zh: 0, math: 0}, seen: {}, again: [], stamps: {}, last: [], knows: {}};
-  if (p.v === 2 && !p.start) Object.assign(p, {start: 3, vid: 'up', zh: Math.max(p.zh, 3), math: Math.max(p.math, 3)});   // once: begin higher; one miss still brings it down
+  const p = read(QKEY, null) || {}, fresh = {v: 2, start: 18, vid: 'up', zh: 3, math: 3, probe: {zh: true, math: true}, run: {zh: 0, math: 0}, miss: {zh: 0, math: 0}, seen: {}, again: [], stamps: {}, last: [], knows: {}};
+  if (p.v === 2 && p.start !== 18) Object.assign(p, {start: 18, vid: 'up', zh: 3, math: 3, probe: {zh: true, math: true}, run: {zh: 0, math: 0}, miss: {zh: 0, math: 0}});   // once: begin in the middle and check again
   return p.v === 2 ? {...fresh, ...p} : {...fresh, stamps: p.stamps || {}};
 }
 const clamp = n => Math.min(Math.max(n, 1), TOP);
@@ -220,13 +220,15 @@ function branchFrom(c, a, land, used) {
 function settle(c, a) {   // called once, when a question is over: move the level and remember misses
   if (!c.sub || a.settled) return;
   a.settled = true;
-  const p = progress(), clean = a.result === 'right' && a.tries === 1, alone = clean && !a.auto && a.help < (c.sub === 'zh' ? 1 : 3);
+  const p = progress(), clean = a.result === 'right' && a.tries === 1, alone = clean && (c.sub === 'math' ? a.help < 3 : !a.auto && a.help < 1);
+  const words = c.sub === 'math' && (a.eq === '会' || !a.tries);   // the words were the trouble, or nothing was tried: that says nothing about the math
   p.seen[c.key] = (p.seen[c.key] || 0) + 1;
   p.last = [c.key, ...p.last.filter(k => k !== c.key)].slice(0, 6);
   const old = p.again.find(r => r.key === c.key);
   if (!clean) {
-    p.miss[c.sub]++; delete p.knows[c.sub + c.sk];   // show how again next time
-    p[c.sub] = clamp(p[c.sub] - (p.miss[c.sub] > 1 ? 2 : 1)); p.run[c.sub] = 0; p.probe[c.sub] = false;   // a second miss in a row drops two levels
+    delete p.knows[c.sub + c.sk];   // show how again next time
+    if (!words) p.miss[c.sub]++;
+    if (!words) p[c.sub] = clamp(p[c.sub] - (p.miss[c.sub] > 1 ? 2 : 1)), p.run[c.sub] = 0, p.probe[c.sub] = false;   // a second miss in a row drops two levels
     if (old) old.day = today(); else p.again.push({key: c.key, day: today()});
     p.again = p.again.slice(-40);
   } else {
@@ -373,7 +375,7 @@ function demo(c, then) {   // show how, one step at a time and read aloud; in ma
   let i = 0;
   const next = el('button', {type: 'button', className: 'go', onclick: () => {
     me.touched = Date.now();
-    if (i < steps.length) { const [text, node] = steps[i++]; box.append(node); speak(text, .7); next.textContent = i < steps.length ? '下一步' : c.sub === 'math' ? '我们一起做' : '我来试一试'; next.scrollIntoView({block: 'nearest'}); }
+    if (i < steps.length) { const [text, node] = steps[i++]; box.append(node); speak(text, .7); if (c.sub === 'math' && EN[text]) sayEn(EN[text], true); next.textContent = i < steps.length ? '下一步' : c.sub === 'math' ? '我们一起做' : '我来试一试'; next.scrollIntoView({block: 'nearest'}); }
     else if (c.sub === 'math') together(c, then); else { me.shown = true; then(); }
   }});
   panel(false, el('h2', {textContent: '👀 看我做'}), el('p', {className: 'mut', textContent: 'Watch first. 先看，不用答。'}), box, el('div', {className: 'row'}, next));
@@ -389,14 +391,16 @@ function together(c, then) {   // help is already open, and nothing is counted
     : el('div', {className: 'opts plain'}, ...shuffle(x.o.map(o => o[0])).map(o => { const b = el('button', {type: 'button', className: 'pick', textContent: o, onclick: () => { if (o === x.o[0][0]) { b.classList.add('right'); b.parentNode.querySelectorAll('button').forEach(y => { y.disabled = true; }); right(); } else { b.disabled = true; wrong(); } }}); return b; }));
   me.joint = '';
   panel(false, el('h2', {textContent: '🤝 一起做'}), line(x.q), ...figure(x), el('div', {className: 'hint'}, line(x.t[0])), ...(x.eq ? [el('p', {className: 'eq', textContent: x.eq + ' = ?'})] : []), input, fb, after, el('div', {className: 'row'}, go));
-  speak('我们一起做。' + x.q + x.t[0], .7);
+  speak('我们一起做。' + x.q + x.t[0], .7); sayEn(`${x.en} ${x.t[1]}`, true); if (x.num !== undefined) sayEn('Press the numbers. Then press OK.', true);
 }
 function keypad(done) {
   let v = '';
   const out = el('output', {className: 'typed', textContent: '?'});
-  const put = d => { if (d === '⌫') v = v.slice(0, -1); else if (v.length < 8) v = (v + d).replace(/^0(?=\d)/, ''); out.textContent = v || '?'; };
-  const ok = el('button', {type: 'button', className: 'go', textContent: '确定', onclick: () => { if (v) { const n = v; v = ''; if (done(+n) !== false) { out.textContent = n; pad.querySelectorAll('button').forEach(b => { b.disabled = true; }); } else out.textContent = '?'; } }});
-  const pad = el('div', {className: 'pad'}, el('small', {className: 'mut', textContent: '按数字，再按“确定”（OK）。'}), out, ...'1234567890'.split('').concat('⌫').map(d => el('button', {type: 'button', textContent: d, ariaLabel: d === '⌫' ? '删掉一个数字' : d, onclick: () => put(d)})), ok);
+  const put = d => { if (d === '⌫') v = v.slice(0, -1); else if (v.length < 8) v = (v + d).replace(/^0(?=\d)/, ''); out.textContent = v || '?'; step(); };
+  const tell = el('p', {className: 'how', textContent: '① 按数字'});
+  const step = () => { pad.classList.toggle('ready', !!v); tell.textContent = v ? '② 按“确定”' : '① 按数字'; };
+  const ok = el('button', {type: 'button', className: 'go', textContent: '确定', onclick: () => { if (v) { const n = v; v = ''; if (done(+n) !== false) { out.textContent = n; pad.querySelectorAll('button').forEach(b => { b.disabled = true; }); tell.remove(); } else out.textContent = '?'; step(); } }});
+  const pad = el('div', {className: 'pad'}, tell, out, ...'1234567890'.split('').concat('⌫').map(d => el('button', {type: 'button', textContent: d, ariaLabel: d === '⌫' ? '删掉一个数字' : d, onclick: () => put(d)})), ok);
   pad.tabIndex = -1;
   pad.onkeydown = e => { if (/^\d$/.test(e.key)) put(e.key); else if (e.key === 'Backspace') put('⌫'); else if (e.key === 'Enter' && e.target === pad) ok.click(); else return; e.preventDefault(); };
   return pad;
