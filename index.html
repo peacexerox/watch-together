@@ -99,6 +99,7 @@ a{color:inherit}
 .hint .hint{background:var(--card);margin:0 0 10px}
 .demo>*+*{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .demo{margin-top:10px}
+html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #dial{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;height:calc(60px + env(safe-area-inset-bottom));padding:0 18px env(safe-area-inset-bottom);background:var(--card);border-top:2px solid var(--line);font-size:16px;z-index:5}
 #dial label{display:contents}#dial input{width:min(300px,34vw);height:44px;padding:0;border:0;background:none;accent-color:var(--blue)}#dial output{min-width:9.5em;font-weight:600;line-height:1.25}
@@ -170,9 +171,9 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=19"></script>
-<script src="bank.js?v=19"></script>
-<script src="quest.js?v=19"></script>
+<script src="pinyin.js?v=20"></script>
+<script src="bank.js?v=20"></script>
+<script src="quest.js?v=20"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -780,7 +781,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 19;
+const BUILD = 20;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -954,7 +955,8 @@ function ask(i) {
   }});
   const tools = el('div', {className: 'row'},
     ...replay(c.word || c.q, c.word ? EN[c.word] : c.en, k => { if (live()) k === 'en' ? answer.english++ : answer.replays++; }), help);
-  const win = msg => { timed(); answer.result = c.type === 'choice' || c.type === 'num' ? 'right' : 'said'; answer.tries++; me.stars.add(i); settle(c, answer); record(me); box.querySelectorAll('.later').forEach(b => { b.hidden = false; }); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus(); };
+  const seeNext = () => requestAnimationFrame(() => goOn.isConnected && goOn.scrollIntoView({block: 'nearest'}));   // once the explanation is in, keep the button in view above the strip
+  const win = msg => { timed(); answer.result = c.type === 'choice' || c.type === 'num' ? 'right' : 'said'; answer.tries++; me.stars.add(i); settle(c, answer); record(me); box.querySelectorAll('.later').forEach(b => { b.hidden = false; }); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus({preventScroll: true}); seeNext(); };
   const gloss = el('p', {className: 'gloss', textContent: '点有虚线的词，听一听是什么意思。'});
   const heading = el('h2');
   let rest = c.q;
@@ -1023,7 +1025,7 @@ function ask(i) {
         speak('没关系，我们一起看一个例子。'); return false;
       }
       fb.textContent = `答案是 ${c.num}。下一题会容易一点。`; explain(c.why); speak(`答案是 ${c.num}。` + c.why); teach(); help.remove();
-      goOn.textContent = '我看懂了'; goOn.classList.add('go'); me.stars.add(i); drawPath();   // a star for looking at how it works
+      goOn.textContent = '我看懂了'; goOn.classList.add('go'); seeNext(); me.stars.add(i); drawPath();   // a star for looking at how it works
       return true;
     }));
   } else {
