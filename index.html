@@ -131,7 +131,7 @@ a{color:inherit}
     <ul class="mine" id="mine"></ul>
     <form id="levelform">
       <label>Question level in videos
-        <select id="level"><option value="auto">Automatic: follows the Chinese level below</option><option value="standard">Standard: compare, explain, join ideas, retell</option><option value="easier">Easier: simple words and choices</option></select></label>
+        <select id="level"><option value="auto">Automatic: standard first, easier after misses</option><option value="standard">Standard: compare, explain, join ideas, retell</option><option value="easier">Easier: simple words and choices</option></select></label>
       <p class="mut" id="now"></p>
       <button type="button" id="recheck">Start the level check again</button>
     </form>
@@ -542,7 +542,13 @@ function hush() { if (synth) synth.cancel(); }
    or losing the connection loses nothing. The receiver only accepts records; it never returns any. */
 const RECORD_URL = 'https://script.google.com/macros/s/AKfycbxVnIwWZ76JLqJaM6GK7aueNwi_TJzx1siKwWo3EUQ_E_vpry-74Urr3Nud1fyzc0IG/exec';
 const QUEUE = 'watch-together-queue', NOREC = 'watch-together-norec', PASS = 'watch-together-pass', LEVEL = 'watch-together-level';
-const easierLevel = () => { const l = read(LEVEL, 'auto'); return l === 'easier' || l === 'auto' && progress().zh < 3; };
+const easierLevel = () => { const l = read(LEVEL, 'auto'); return l === 'easier' || l === 'auto' && progress().vid === false; };
+function videoSettled(me) {   // automatic level for videos: standard first, easier after misses, and back up when the easier ones are all right
+  const picks = me.record.answers.filter(a => a.type === 'choice' && !a.sub), good = picks.filter(a => a.result === 'right' && a.tries === 1).length;
+  if (me.quest || me.video.reward || !me.video.easier || !picks.length) return;
+  const p = progress();
+  if (me.easy ? good === picks.length : good * 2 <= picks.length && picks.length - good > 1 || good === 0) { p.vid = !!me.easy; keep(QKEY, p); }
+}
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const giveUp = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
@@ -648,7 +654,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 async function openVideo(video) {
   closeVideo();
-  const me = run = {video, cues: ((easierLevel() && video.easier) || video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video.reward ? {...video, title: '奖励：' + video.title} : video)};
+  const me = run = {video, easy: easierLevel(), cues: ((easierLevel() && video.easier) || video.cues || []).map(c => ({...c})), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video.reward ? {...video, title: '奖励：' + video.title} : video)};
   show('watch', video.title);
   drawPath(); idle();
   panel(false, el('h2', {textContent: '正在打开视频…'}));
@@ -668,7 +674,7 @@ async function openVideo(video) {
 }
 function closeVideo() {
   if (!run) return;
-  clearInterval(run.timer); hush(); record(run);
+  clearInterval(run.timer); hush(); record(run); videoSettled(run);
   if (run.quest && run.asking >= 0 && run.answer && run.answer.result === 'open') settle(run.cues[run.asking], run.answer);   // left in the middle: next time starts easier
   if (run.player && run.player.destroy) run.player.destroy();
   run = null; $('screen').classList.remove('quest'); $('screen').replaceChildren();

@@ -231,7 +231,11 @@ function settle(c, a) {   // called once, when a question is over: move the leve
   } else {
     if (old && old.day !== today()) p.again = p.again.filter(r => r !== old);   // right again on a later day: learned
     p.miss[c.sub] = 0; if (alone) p.knows[c.sub + c.sk] = 1;
-    if (alone && (++p.run[c.sub] >= 2 || p.probe[c.sub])) { if (p[c.sub] === TOP) p.probe[c.sub] = false; p[c.sub] = clamp(p[c.sub] + (p.probe[c.sub] && p[c.sub] === 1 && a.secs < 20 ? 2 : 1));   /* quick and right on the easiest level: skip one */ p.run[c.sub] = 0; }
+    const quick = a.secs < (c.passage ? 60 : 30);
+    if (alone && c.lv >= p[c.sub] && (++p.run[c.sub] >= 2 || quick || p.probe[c.sub])) {   // right at this level: go up; quick and right while checking: skip one
+      if (p[c.sub] === TOP) p.probe[c.sub] = false;
+      p[c.sub] = clamp(Math.max(p[c.sub], c.lv) + (p.probe[c.sub] && quick && p[c.sub] < 4 ? 2 : 1)); p.run[c.sub] = 0;
+    }
   }
   keep(QKEY, p);
   if (run && run.quest) questSettled(clean);
@@ -269,13 +273,13 @@ function questNext() {
   const me = run;
   if (!me || !me.quest) return;
   me.touched = Date.now();
-  const turn = me.i >= 0 && me.i < 2 && branchFrom(me.cues[me.i], me.record.answers[me.record.answers.length - 1], me.quest, me.keys);
+  const turn = !me.dared && me.i >= 0 && me.i < 2 && branchFrom(me.cues[me.i], me.record.answers[me.record.answers.length - 1], me.quest, me.keys);
   if (turn) { me.plan.splice(me.i + 1, 0, turn); me.cues.splice(me.i + 1, 0, {at: 0}); me.plan.length = me.cues.length = Math.min(me.cues.length, 3); }   // still three questions at most
-  else if (me.i === 1 && me.demos) { me.plan.length = me.cues.length = 2; }   // two are enough when they came with demonstrations
+  else if (me.i === 1 && me.demos && !me.dared) { me.plan.length = me.cues.length = 2; }   // two are enough when they came with demonstrations
   if (++me.i >= me.cues.length) { questEnd(); return; }
   const want = me.plan[me.i];
   let c;
-  if (want.branch) c = want;
+  if (want.branch || want.dare) c = want;
   else if (want === 'talk') c = talkCue(me.quest);
   else c = nextQuestion(want, me.quest, me.keys);
   if (c.key) me.keys.push(c.key);
@@ -306,15 +310,23 @@ function questSettled(clean) {
   me.best = Math.max(me.best, me.streak);
   drawCard(clean ? 'happy' : 'think');
 }
+function challenge() {   // one more, a level up, only if the child asks for it
+  const me = run, p = progress(), sub = p.math <= p.zh ? 'math' : 'zh', kit = me.quest === 'kit', want = Math.min(p[sub] + 1, TOP);
+  const pool = sub === 'math' ? Object.keys(MATH).filter(k => !!MATH[k].kit === kit).map(k => ['math:' + k, MATH[k].lv]) : BANK.filter(b => !b.c || b.c === me.quest).map(b => ['zh:' + b.id, b.lv]);
+  const fresh = pool.filter(x => !me.keys.includes(x[0])), key = shuffle(fresh).sort((a, b) => Math.abs(a[1] - want) - Math.abs(b[1] - want))[0][0];
+  me.over = false; me.dared = true; me.i = me.cues.length - 1;
+  me.plan.push({...fill(build(key, me.quest)), dare: true}); me.cues.push({at: 0});
+  questNext();
+}
 function questEnd() {
   const me = run, L = place(me.quest), p = progress(), got = me.stars.size;
   me.asking = -1; me.i = me.cues.length; me.record.ended = true;
   me.over = true;
-  p.stamps[me.quest] = Math.max(p.stamps[me.quest] || 0, got); p.visits = (p.visits || 0) + 1; p.done = today(); keep(QKEY, p);
+  p.stamps[me.quest] = Math.max(p.stamps[me.quest] || 0, got); if (!me.dared) p.visits = (p.visits || 0) + 1; p.done = today(); keep(QKEY, p);
   record(me); drawPath(); drawCard('happy');
   const say = `任务完成！你拿到了${L.zh}的印章！`, gift = nextReward();
   panel(false, el('h2', {textContent: '🎉 ' + say}), el('p', {textContent: '现在是奖励时间。'}),
-    el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '🎬 看奖励视频', onclick: () => { const q = progress(); q.gifts = (q.gifts || 0) + 1; keep(QKEY, q); openVideo(gift); }}), el('button', {type: 'button', textContent: '今天到这里', onclick: goHome})));
+    el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '🎬 看奖励视频', onclick: () => { const q = progress(); q.gifts = (q.gifts || 0) + 1; keep(QKEY, q); openVideo(gift); }}), ...(me.dared || !me.record.answers.every(a => a.tries === 1) ? [] : [el('button', {type: 'button', textContent: '💪 挑战一道难的', onclick: challenge})]), el('button', {type: 'button', textContent: '今天到这里', onclick: goHome})));
   speak(say);
 }
 function nextReward() {   // approved rewards and videos a parent added on this device, in turn; until there are any, the next short piece of the film
