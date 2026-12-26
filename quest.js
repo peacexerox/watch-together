@@ -97,6 +97,9 @@ const MATH = {
     t:[`把 ${a} 分成 ${a - a % 10} 和 ${a % 10}，分别乘 ${b}。`, `Split ${a} into ${a - a % 10} and ${a % 10}, and multiply each by ${b}.`], w:[`${a - a % 10} × ${b} = ${(a - a % 10) * b}，${a % 10} × ${b} = ${a % 10 * b}，加起来是 ${a * b}。`, `${a - a % 10} × ${b} = ${(a - a % 10) * b} and ${a % 10} × ${b} = ${a % 10 * b}. Together that is ${a * b}.`], e:[`每张 ${a} 元，买 ${b} 张，要付多少？`, `Each is ${a} yuan and you buy ${b}. How much do you pay?`]}; }},
   sub3:{lv:3, sk:'减法', make(c) { const a = R(500, 940), b = R(130, 480); return {pic:'🚆', q:`从机场到${c.cap[0]}旁边的小城有 ${a} 公里，已经走了 ${b} 公里，还剩多少公里？`, en:`It is ${a} kilometers from the airport to a small town near ${c.cap[1]}. We have gone ${b}. How many are left?`, num:a - b, eq:`${a} − ${b}`,
     t:['“还剩”要用减法。','“Left” means subtract.'], w:[`${a} − ${b} = ${a - b}`, `${a} − ${b} = ${a - b}`], e:[`一共 ${a}，走掉 ${b}。`, `${a} altogether, take away ${b}.`]}; }},
+  borrow2:{lv:2, any:1, bare:1, focus:1, sk:'退位减法', make: () => borrow([41, 93], [11, 38])},
+  borrow3:{lv:3, any:1, bare:1, focus:1, sk:'退位减法', make: () => borrow([312, 958], [124, 289])},
+  borrow4:{lv:4, any:1, bare:1, focus:1, sk:'退位减法', make: () => borrow([2112, 6845], [153, 896])},
   zone:{lv:3, sk:'时差', make(c) { const L = Object.values(LANDS).filter(x => x.utc !== undefined); let a, b; do { a = oneOf(L); b = oneOf(L); } while (a.utc >= b.utc); const d = b.utc - a.utc, h = R(6, 23 - d); return {pic:'🕐', q:`${b.zh}的时间比${a.zh}快 ${d} 个小时。${a.zh}现在是 ${h} 点，${b.zh}现在是几点？（用 24 小时）`, en:`${b.en} is ${d} hours ahead of ${a.en}. It is ${h}:00 in ${a.en}. What time is it in ${b.en}, on a 24-hour clock?`, num:h + d, eq:`${h} + ${d}`,
     t:['“快”就是时间更晚，要加。','“Ahead” means later, so add.'], w:[`${h} + ${d} = ${h + d}，所以是 ${h + d} 点。`, `${h} + ${d} = ${h + d}, so it is ${h + d}:00.`], e:[`从 ${h} 点往后数 ${d} 个小时。`, `Count ${d} hours on from ${h}:00.`]}; }},
   peak:{lv:4, sk:'大数减法', make(c) { let b; do b = two(); while (b === c); const [x, y] = c.hi[2] > b.hi[2] ? [c, b] : [b, c], d = x.hi[2] - y.hi[2]; return {pic:'⛰️', q:`${x.zh}最高的山高 ${x.hi[2]} 米，${y.zh}最高的山高 ${y.hi[2]} 米。两座山相差多少米？`, en:`The highest mountain in ${x.en} is ${x.hi[2]} meters, and in ${y.en} ${y.hi[2]} meters. How many meters do they differ by?`, num:d, eq:`${x.hi[2]} − ${y.hi[2]}`, art:peaks(x, y),
@@ -183,11 +186,18 @@ function fill(c) {   // turn a bank item or a math maker into a question the pag
   for (const p of [c.t, c.w, c.e, c.p, ...(c.o || [])]) if (p && p[1]) EN[p[0]] = p[1];
   const words = {...(c.words || {})};
   for (const w in GLOSS) if (c.q.includes(w) && !Object.keys(words).some(k => k.includes(w))) words[w] = pinyin(w) + ' · ' + GLOSS[w];
-  return {type: c.num === undefined ? 'choice' : 'num', test: c.sub === 'zh', mute: !!c.m, pic: c.pic, q: c.q, en: c.en, py: pinyin(c.q), words, easy: c.e[0], tip: c.t[0], why: c.w[0], options: c.o && c.o.map(o => o[0]), num: c.num, eq: c.eq, pictures: !!c.pictures, passage: c.p, art: c.art, aid: c.aid, sub: c.sub, sk: c.sk, lv: c.lv, key: c.key, isReview: !!c.isReview};
+  return {type: c.num === undefined ? 'choice' : 'num', test: c.sub === 'zh', mute: !!c.m, pic: c.pic, q: c.q, en: c.en, py: pinyin(c.q), words, easy: c.e[0], tip: c.t[0], why: c.w[0], options: c.o && c.o.map(o => o[0]), num: c.num, eq: c.eq, bare: !!c.bare, pictures: !!c.pictures, passage: c.p, art: c.art, aid: c.aid, sub: c.sub, sk: c.sk, lv: c.lv, key: c.key, isReview: !!c.isReview};
+}
+function borrow(from, take) {   // a bare subtraction where the tens or the ones do not reach, to tell trouble with the sum from trouble with the words
+  let a, b; do { a = R(...from); b = R(...take); } while (b % 10 <= a % 10 && b % 100 <= a % 100);
+  const big = b > 99 ? b - b % 100 : b - b % 10, small = b - big;
+  return {pic:'✏️', q:`算一算：${a} − ${b} 等于多少？`, en:`Work it out: what is ${a} − ${b}?`, num:a - b, eq:`${a} − ${b}`,
+    t:['不够减的时候，从前面借 1。也可以分两步减。', 'When there is not enough, borrow 1 from the next place. Or subtract in two steps.'], w:[`分两步减：${a} − ${big} = ${a - big}，${a - big} − ${small} = ${a - b}。`, `In two steps: ${a} − ${big} = ${a - big}, and ${a - big} − ${small} = ${a - b}.`],
+    e:[`先减 ${big}，再减 ${small}。`, `Take away ${big} first, then ${small}.`]};
 }
 function build(key, land) {
   const [sub, id] = key.split(':');
-  if (sub === 'math') { const m = MATH[id]; return m && {...m.make(LANDS[land] || LANDS.ja), sub, sk: m.sk, lv: m.lv, key}; }
+  if (sub === 'math') { const m = MATH[id]; return m && {...m.make(LANDS[land] || LANDS.ja), bare: m.bare, sub, sk: m.sk, lv: m.lv, key}; }
   const b = BANK.find(x => x.id === id);
   return b && {...b, sub, key, p: b.c && PASSAGES[b.c]};
 }
@@ -195,8 +205,8 @@ function nextQuestion(sub, land, avoid = []) {   // an old miss first, then some
   const p = progress(), fits = k => !avoid.includes(k) && (sub === 'math' || [undefined, land].includes((BANK.find(b => b.id === k.split(':')[1]) || {}).c));
   const due = !p.probe[sub] && p.again.find(r => { const q = r.key.startsWith(sub + ':') && r.day !== today() && fits(r.key) && build(r.key, land); return q && q.lv <= p[sub] + 1; });   // it waits until it is within reach
   if (due) return fill({...build(due.key, land), isReview: true});
-  const all = sub === 'math' ? Object.keys(MATH).filter(k => !!MATH[k].kit === (land === 'kit')).map(k => ({key: 'math:' + k, lv: MATH[k].lv})) : BANK.map(b => ({key: 'zh:' + b.id, lv: b.lv, c: b.c}));
-  const score = x => (x.lv > p[sub] ? 14 : 10) * Math.abs(x.lv - p[sub]) + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c === 'kit' ? 9 : x.c ? 4 : 0) + Math.random() * 4 + (run && !run.quest && !p.knows[sub + (sub === 'math' ? MATH[x.key.slice(5)].sk : BANK.find(b => 'zh:' + b.id === x.key).sk)] ? 9 : 0);   // videos prefer what was already shown
+  const all = sub === 'math' ? Object.keys(MATH).filter(k => MATH[k].any || !!MATH[k].kit === (land === 'kit')).map(k => ({key: 'math:' + k, lv: MATH[k].lv, focus: MATH[k].focus})) : BANK.map(b => ({key: 'zh:' + b.id, lv: b.lv, c: b.c, focus: b.focus}));
+  const score = x => (x.lv > p[sub] ? 14 : 10) * Math.abs(x.lv - p[sub]) + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c === 'kit' ? 9 : x.c ? 4 : 0) - (x.focus && !p.seen[x.key] ? 8 : 0) + Math.random() * 4 + (run && !run.quest && !p.knows[sub + (sub === 'math' ? MATH[x.key.slice(5)].sk : BANK.find(b => 'zh:' + b.id === x.key).sk)] ? 9 : 0);   // videos prefer what was already shown
   const pool = all.filter(x => fits(x.key));
   // while checking the level, ask exactly at that level
   const best = (pool.length ? pool : all.filter(x => sub === 'math' || !x.c)).map(x => [score(x), x.key]).sort((a, b) => a[0] - b[0])[0][1];
@@ -213,8 +223,8 @@ function branchFrom(c, a, land, used) {
     const b = near(BANK.filter(x => (!x.c || x.c === land) && !used.includes('zh:' + x.id) && x.lv <= c.lv), x => (x.sk === c.sk ? 0 : 10) + c.lv - x.lv);
     return b ? {...fill(build('zh:' + b.id, land)), branch: '语文', lead: b.sk === c.sk ? '🔀 再来一个一样的，你会更熟。' : '🔀 换一个容易一点的。'} : null;
   }
-  const why = a.eq === '会' ? '读题' : '计算', all = Object.keys(MATH).filter(k => !!MATH[k].kit === (land === 'kit'));
-  const k = why === '读题' ? near(all.filter(k => MATH[k].sk === c.sk), k => MATH[k].lv) : near(all.filter(k => MATH[k].lv <= Math.max(c.lv - 1, 1)), k => c.lv - MATH[k].lv + (MATH[k].sk === c.sk ? 0 : .5));
+  const why = a.eq === '会' ? '读题' : '计算', all = Object.keys(MATH).filter(k => MATH[k].any || !!MATH[k].kit === (land === 'kit'));
+  const k = why === '读题' ? near(all.filter(k => MATH[k].sk === c.sk), k => MATH[k].lv) : near(all.filter(k => MATH[k].lv <= Math.max(c.lv - 1, 1)), k => c.lv - MATH[k].lv + (MATH[k].sk.slice(-2) === c.sk.slice(-2) ? 0 : .5));
   return k ? {...fill(build('math:' + k, land)), branch: why, lead: why === '读题' ? '🔀 你会算！这次我们慢慢读题。' : '🔀 我们先练一个容易的，看着算式做。'} : null;
 }
 function settle(c, a) {   // called once, when a question is over: move the level and remember misses

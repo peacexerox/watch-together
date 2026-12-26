@@ -171,9 +171,9 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=20"></script>
-<script src="bank.js?v=20"></script>
-<script src="quest.js?v=20"></script>
+<script src="pinyin.js?v=21"></script>
+<script src="bank.js?v=21"></script>
+<script src="quest.js?v=21"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -267,6 +267,54 @@ const VIDEOS = [
     {at:435, auto:'math'},
     {at:480, type:'say', pic:'🐿️', q:'跟我说这个词。', py:'sōngshǔ', en:'Say this word with me: squirrel', word:'松鼠', words:{'跟我说':'gēn wǒ shuō · say it with me','词':'cí · word'},
      easy:'先听一听，再大声说：松鼠。', why:'可以这样用：松鼠喜欢爬树。'}
+  ]},
+  {id:'g9Gj8JE72O4', fresh:true, title:"会说话的鸟 Birds that Talk!", cues:[
+    {at:66, up:{type:'choice', test:true, pic:"🦜", q:"有的鹦鹉会学人说话，（　）不一定懂意思。哪个词最合适？", en:"Some parrots can copy people’s words, (   ) they may not know what they mean. Which word fits best?", words:{"鹦鹉": "yīngwǔ · parrot", "不一定": "bù yídìng · not necessarily", "懂": "dǒng · understand"}, easy:"会说，可是不一定懂。意思转弯了。", options:["但是", "所以", "因为"], tip:"前面是好消息，后面不一样了。", why:"意思转弯了，用“但是”。"}, type:'choice', test:true, pic:"🦜", q:"女孩说一句，小鸟也跟着说一句。小鸟在做什么？", en:"The girl says something and the bird says it too. What is the bird doing?", words:{"女孩": "nǚhái · girl", "小鸟": "xiǎo niǎo · bird", "跟着": "gēnzhe · following"}, easy:"女孩说什么，小鸟也说什么。", options:["学人说话", "睡觉", "吃东西"], pics:["🗣️", "😴", "😋"], tip:"它们说的话一样吗？", why:"有的鸟会学人说话。"},
+    {at:128, up:{type:'choice', test:true, pic:"📖", q:"一只鹦鹉每个星期学会 3 个新词。学会 24 个词要几个星期？", en:"A parrot learns 3 new words each week. How many weeks does it take to learn 24 words?", words:{"每个星期": "měi gè xīngqī · each week", "学会": "xuéhuì · learn", "新词": "xīn cí · new word"}, easy:"每个星期 3 个。24 里面有几个 3？", options:["8 个星期", "6 个星期", "21 个星期"], tip:"想一想：3 乘几等于 24？", why:"24 ÷ 3 = 8，要 8 个星期。"}, type:'choice', pic:"🤔", q:"听到有人说话，却找不到人。你会觉得怎么样？", en:"You hear someone talking but cannot find anyone. How would you feel?", words:{"听到": "tīngdào · hear", "找不到": "zhǎo bú dào · cannot find", "觉得": "juéde · feel"}, easy:"到处都有声音，可是没有人。", options:["很奇怪", "很饿", "很冷"], pics:["🤔", "😋", "🥶"], tip:"你会想：是谁在说话呢？", why:"不知道是谁在说话，所以觉得很奇怪。"},
+    {at:190, up:{type:'choice', test:true, pic:"👅", q:"成语“鹦鹉学舌”是什么意思？", en:"What does the idiom “a parrot copying speech” mean?", words:{"成语": "chéngyǔ · idiom", "鹦鹉学舌": "yīngwǔ xué shé · parrot copying speech", "意思": "yìsi · meaning"}, easy:"想一想：鹦鹉怎么学说话？", options:["别人说什么，他也说什么", "他唱歌很好听", "他说话很小声"], tip:"“舌”是舌头，这里说的是说话。", why:"鹦鹉学舌，就是别人说什么，自己也跟着说什么。"}, type:'say', pic:"🦜", q:"听一听，再读这个句子。", py:"Yǒude niǎo huì xué rén shuōhuà.", en:"Listen, then read this sentence aloud.", word:"有的鸟会学人说话。", words:{"读": "dú · read aloud", "句子": "jùzi · sentence"}, easy:"一段一段地读：有的鸟……会学人说话。", why:"“有的”就是不是全部，只是一些。"},
+    {at:236, type:'talk', pic:"💬", q:"如果你有一只会说话的鸟，你想让它说什么？", en:"If you had a talking bird, what would you want it to say?", words:{"如果": "rúguǒ · if", "让": "ràng · let, have"}, easy:"让它说你好，还是讲笑话？", tip:"可以这样说：我想让它说……", ideas:[["👋", "问好", "我想让它说：你好！"], ["😂", "讲笑话", "我想让它讲一个笑话。"], ["🎵", "唱歌", "我想让它唱歌。"]]}
+  ], easier:[
+    {at:66, type:'say', pic:"🦜", q:"跟我说这个词。", py:"yīngwǔ", en:"Say this word with me: parrot", word:"鹦鹉", words:{"跟我说": "gēn wǒ shuō · say it with me", "词": "cí · word"}, easy:"先听一听，再大声说：鹦鹉。", why:"可以这样用：鹦鹉会飞。"},
+    {at:128, type:'choice', pic:"🪽", q:"哪一个会飞？", en:"Which one can fly?", words:{"会飞": "huì fēi · can fly"}, easy:"它有翅膀。", options:["鹦鹉", "小猫", "小鱼"], pics:["🦜", "🐱", "🐟"], tip:"它有翅膀，也有羽毛。", why:"鹦鹉有翅膀，会飞。"},
+    {at:236, type:'talk', pic:"❤️", q:"你喜欢鸟吗？为什么？", en:"Do you like birds? Why?", words:{"喜欢": "xǐhuan · like", "为什么": "wèishénme · why"}, easy:"鸟会飞，也会唱歌。", tip:"可以这样说：我喜欢鸟，因为……", ideas:[["🪽", "会飞", "我喜欢鸟，因为它会飞。"], ["🎵", "会唱歌", "我喜欢鸟，因为它会唱歌。"], ["🌈", "很漂亮", "我喜欢鸟，因为它很漂亮。"]]}
+  ]},
+  {id:'JtP4qPzvlxw', fresh:true, title:"乐高煎饼 Lego Pancake", cues:[
+    {at:84, up:{type:'choice', test:true, pic:"🥞", q:"做 4 个煎饼要 2 个鸡蛋。做 12 个煎饼要几个鸡蛋？", en:"4 pancakes need 2 eggs. How many eggs do 12 pancakes need?", words:{"煎饼": "jiānbing · pancake", "鸡蛋": "jīdàn · egg", "要": "yào · need"}, easy:"12 个煎饼是 4 个煎饼的 3 倍。", options:["6 个鸡蛋", "8 个鸡蛋", "10 个鸡蛋"], tip:"煎饼是 3 倍，鸡蛋也是 3 倍。", why:"12 ÷ 4 = 3，2 × 3 = 6，要 6 个鸡蛋。"}, type:'choice', test:true, pic:"🥚", q:"打开一个鸡蛋，中间黄黄的是什么？", en:"Crack an egg open. What is the yellow part in the middle?", words:{"打开": "dǎkāi · open", "鸡蛋": "jīdàn · egg", "中间": "zhōngjiān · middle"}, easy:"圆圆的，黄黄的，在鸡蛋里面。", options:["蛋黄", "蛋壳", "牛奶"], tip:"它的名字里就有“黄”。", why:"中间黄黄的叫蛋黄，外面硬硬的叫蛋壳。"},
+    {at:162, up:{type:'choice', test:true, pic:"🧱", q:"（　）这个煎饼看起来很好吃，（　）它是积木做的，不能吃。哪一组最合适？", en:"(   ) this pancake looks tasty, (   ) it is made of toy bricks and cannot be eaten. Which pair fits best?", words:{"看起来": "kàn qǐlái · looks", "积木": "jīmù · toy bricks"}, easy:"看起来好吃，可是不能吃。", options:["虽然……但是……", "因为……所以……", "不但……而且……"], tip:"前面和后面的意思相反。", why:"意思转弯了，用“虽然……但是……”。"}, type:'choice', pic:"🧱", q:"视频里的煎饼是用什么做的？", en:"What are the pancakes in the video made of?", words:{"视频": "shìpín · video", "煎饼": "jiānbing · pancake", "用": "yòng · use"}, easy:"一小块一小块的，可以拼起来。", options:["积木", "面粉", "水果"], pics:["🧱", "🌾", "🍓"], tip:"你也可以用它拼房子。", why:"它们都是积木，看起来像真的一样。"},
+    {at:225, up:{type:'choice', test:true, pic:"🥞", q:"一个煎饼平均切成 6 块，吃了 1 块。还剩这个煎饼的几分之几？", en:"A pancake is cut into 6 equal pieces and 1 is eaten. What fraction of it is left?", words:{"平均": "píngjūn · equally", "还剩": "hái shèng · still left", "几分之几": "jǐ fēn zhī jǐ · what fraction"}, easy:"先算还剩几块。一共有 6 块。", options:["六分之五", "六分之一", "五分之一"], tip:"6 减 1 等于多少？", why:"还剩 5 块，一共 6 块，就是六分之五。"}, type:'say', pic:"🥞", q:"听一听，再读这个句子。", py:"Zhège jiānbing kàn qǐlái hěn hǎochī, kěshì bù néng chī.", en:"Listen, then read this sentence aloud.", word:"这个煎饼看起来很好吃，可是不能吃。", words:{"读": "dú · read aloud", "句子": "jùzi · sentence"}, easy:"一段一段地读：这个煎饼看起来很好吃……可是不能吃。", why:"“看起来”就是用眼睛看，觉得是这样。"},
+    {at:285, type:'talk', pic:"👩‍🍳", q:"煎饼是怎么做的？用“先……，然后……，最后……”说一说。", en:"How do you make pancakes? Answer with “first…, then…, finally…”.", words:{"煎饼": "jiānbing · pancake", "然后": "ránhòu · then", "最后": "zuìhòu · finally"}, easy:"第一步做什么？第二步呢？", tip:"可以这样说：先打鸡蛋，然后……，最后……", ideas:[["🥚", "打鸡蛋", "先打鸡蛋。"], ["🥣", "加面粉", "然后加面粉和牛奶。"], ["🍳", "煎一煎", "最后放进锅里煎一煎。"]]}
+  ], easier:[
+    {at:84, type:'say', pic:"🥚", q:"跟我说这个词。", py:"jīdàn", en:"Say this word with me: egg", word:"鸡蛋", words:{"跟我说": "gēn wǒ shuō · say it with me", "词": "cí · word"}, easy:"先听一听，再大声说：鸡蛋。", why:"可以这样用：我吃了一个鸡蛋。"},
+    {at:162, type:'choice', pic:"🥞", q:"做煎饼要用哪一个？", en:"Which one do you need to make pancakes?", words:{"煎饼": "jiānbing · pancake", "哪一个": "nǎ yí gè · which one"}, easy:"哪一个可以吃？", options:["鸡蛋", "鞋子", "铅笔"], pics:["🥚", "👟", "✏️"], tip:"它是小鸡的家。", why:"做煎饼要用鸡蛋。"},
+    {at:285, type:'talk', pic:"🥞", q:"你想在煎饼上面放什么？", en:"What would you like to put on your pancake?", words:{"煎饼": "jiānbing · pancake", "上面": "shàngmiàn · on top", "放": "fàng · put"}, easy:"放水果，还是放巧克力？", tip:"可以这样说：我想放……", ideas:[["🍓", "草莓", "我想放草莓。"], ["🍫", "巧克力", "我想放巧克力。"], ["🍯", "蜂蜜", "我想放蜂蜜。"]]}
+  ]},
+  {id:'BmstxZfDXrU', fresh:true, title:"天才鹦鹉 Apollo the Genius Parrot", cues:[
+    {at:34, up:{type:'choice', test:true, pic:"⏱️", q:"鹦鹉三分钟说对了 12 样东西。平均一分钟说对几样？", en:"The parrot named 12 things in three minutes. How many is that per minute on average?", words:{"分钟": "fēnzhōng · minute", "说对": "shuō duì · say correctly", "平均": "píngjūn · on average"}, easy:"把 12 平均分成 3 份。", options:["4 样", "9 样", "6 样"], tip:"12 除以 3 等于多少？", why:"12 ÷ 3 = 4，平均一分钟说对 4 样。"}, type:'choice', pic:"🦜", q:"这只鹦鹉身上大部分是什么颜色？", en:"What color is most of this parrot’s body?", words:{"鹦鹉": "yīngwǔ · parrot", "身上": "shēnshang · on the body", "大部分": "dàbùfen · most"}, easy:"像下雨天的云。", options:["灰色", "绿色", "黄色"], pics:["🩶", "🟢", "🟡"], tip:"大象也是这个颜色。", why:"它身上大部分是灰色的。"},
+    {at:68, up:{type:'choice', test:true, pic:"🧠", q:"（　）鹦鹉天天练习，（　）它记住了很多词。哪一组最合适？", en:"(   ) the parrot practices every day, (   ) it remembers many words. Which pair fits best?", words:{"天天": "tiāntiān · every day", "练习": "liànxí · practice", "记住": "jìzhù · remember"}, easy:"练习是原因，记住是结果。", options:["因为……所以……", "虽然……但是……", "不是……就是……"], tip:"它为什么记住了很多词？", why:"前面是原因，后面是结果，用“因为……所以……”。"}, type:'say', pic:"🦜", q:"听一听，再读这个句子。", py:"Yīngwǔ néng shuō chū dōngxi de míngzi.", en:"Listen, then read this sentence aloud.", word:"鹦鹉能说出东西的名字。", words:{"读": "dú · read aloud", "句子": "jùzi · sentence"}, easy:"一段一段地读：鹦鹉能说出……东西的名字。", why:"“说出”就是把话说出来。"},
+    {at:102, type:'talk', pic:"❓", q:"你想问这只鹦鹉什么问题？", en:"What would you like to ask this parrot?", words:{"问": "wèn · ask", "问题": "wèntí · question"}, easy:"问它的名字，还是问它喜欢吃什么？", tip:"可以这样说：我想问它……", ideas:[["🍎", "吃什么", "我想问它：你喜欢吃什么？"], ["🎂", "几岁", "我想问它：你几岁了？"], ["🎨", "颜色", "我想问它：这是什么颜色？"]]}
+  ], easier:[
+    {at:34, type:'say', pic:"🦜", q:"跟我说这个词。", py:"yīngwǔ", en:"Say this word with me: parrot", word:"鹦鹉", words:{"跟我说": "gēn wǒ shuō · say it with me", "词": "cí · word"}, easy:"先听一听，再大声说：鹦鹉。", why:"可以这样用：鹦鹉会飞。"},
+    {at:68, type:'choice', pic:"🦜", q:"鹦鹉用什么咬东西？", en:"What does a parrot bite things with?", words:{"鹦鹉": "yīngwǔ · parrot", "咬": "yǎo · bite"}, easy:"我们说话、吃饭也用它。", options:["嘴巴", "翅膀", "尾巴"], tip:"它在脸上。", why:"鹦鹉用嘴巴咬东西。"},
+    {at:102, type:'talk', pic:"💭", q:"你觉得这只鹦鹉怎么样？", en:"What do you think of this parrot?", words:{"觉得": "juéde · think", "怎么样": "zěnmeyàng · what is it like"}, easy:"它聪明吗？可爱吗？", tip:"可以这样说：我觉得它很……", ideas:[["🧠", "聪明", "我觉得它很聪明。"], ["😊", "可爱", "我觉得它很可爱。"], ["😂", "好笑", "我觉得它很好笑。"]]}
+  ]},
+  {id:'SEhhJ-ou4CE', fresh:true, title:"包饺子 Making Dumplings", cues:[
+    {at:48, up:{type:'choice', test:true, pic:"🥟", q:"妈妈包了 48 个饺子，每盘放 8 个。吃了 2 盘，还剩几盘？", en:"Mom made 48 dumplings and put 8 on each plate. 2 plates were eaten. How many plates are left?", words:{"饺子": "jiǎozi · dumpling", "每盘": "měi pán · each plate", "还剩": "hái shèng · still left"}, easy:"分两步：先算一共几盘，再减去吃了的。", options:["4 盘", "6 盘", "5 盘"], tip:"48 除以 8，再减 2。", why:"48 ÷ 8 = 6，6 − 2 = 4，还剩 4 盘。"}, type:'choice', pic:"🥟", q:"外面是皮，里面有菜和肉，这是什么吃的？", en:"A wrapper outside, vegetables and meat inside. What food is this?", words:{"外面": "wàimiàn · outside", "里面": "lǐmiàn · inside", "皮": "pí · wrapper, skin"}, easy:"过年的时候，很多家都会包。", options:["饺子", "面条", "米饭"], pics:["🥟", "🍜", "🍚"], tip:"它看起来像一个小月亮。", why:"用皮把菜和肉包起来，就是饺子。"},
+    {at:95, up:{type:'choice', test:true, pic:"👨‍👩‍👧", q:"包饺子（　）好玩，（　）全家人可以一起做。哪一组最合适？", en:"Making dumplings is (   ) fun, (   ) the whole family can do it together. Which pair fits best?", words:{"好玩": "hǎowán · fun", "全家人": "quán jiā rén · whole family", "一起": "yìqǐ · together"}, easy:"两个都是好的地方。", options:["不但……而且……", "虽然……但是……", "因为……所以……"], tip:"好处一个接一个。", why:"两样都是好处，用“不但……而且……”。"}, type:'choice', test:true, pic:"🥬", q:"包在饺子里面的菜和肉叫什么？", en:"What do we call the vegetables and meat inside a dumpling?", words:{"包": "bāo · wrap", "里面": "lǐmiàn · inside", "叫": "jiào · be called"}, easy:"外面的叫皮，里面的叫什么？", options:["饺子馅", "饺子皮", "饺子汤"], tip:"它不在外面，也不是汤。", why:"里面的叫馅，外面的叫皮。"},
+    {at:138, up:{type:'choice', test:true, pic:"🎁", q:"“包饺子”的“包”是一个动作。哪一句的“包”也是动作？", en:"In “bāo jiǎozi”, “bāo” is an action. In which sentence is “bāo” an action too?", words:{"动作": "dòngzuò · action", "句": "jù · sentence"}, easy:"动作就是用手做的事。", options:["他把礼物包起来。", "我的书包很大。", "我买了一个面包。"], tip:"书包和面包都是东西，不是动作。", why:"“把礼物包起来”，这里的“包”是动作。"}, type:'say', pic:"🥟", q:"听一听，再读这个句子。", py:"Xiān bǎ jiǎozi bāo hǎo, zài fàng jìn guō lǐ zhǔ.", en:"Listen, then read this sentence aloud.", word:"先把饺子包好，再放进锅里煮。", words:{"读": "dú · read aloud", "句子": "jùzi · sentence"}, easy:"一段一段地读：先把饺子包好……再放进锅里煮。", why:"“先……再……”说的是做事的顺序。"},
+    {at:164, type:'talk', pic:"👨‍👩‍👧", q:"你想和家人一起做什么吃的？为什么？", en:"What would you like to cook with your family? Why?", words:{"家人": "jiārén · family", "一起": "yìqǐ · together", "为什么": "wèishénme · why"}, easy:"你会做什么？你喜欢吃什么？", tip:"可以这样说：我想和家人一起做……，因为……", ideas:[["🥟", "包饺子", "我想和家人一起包饺子，因为很好玩。"], ["🍜", "煮面条", "我想和家人一起煮面条，因为我会做。"], ["🍰", "做蛋糕", "我想和家人一起做蛋糕，因为它很甜。"]]}
+  ], easier:[
+    {at:48, type:'say', pic:"🥟", q:"跟我说这个词。", py:"jiǎozi", en:"Say this word with me: dumpling", word:"饺子", words:{"跟我说": "gēn wǒ shuō · say it with me", "词": "cí · word"}, easy:"先听一听，再大声说：饺子。", why:"可以这样用：我喜欢吃饺子。"},
+    {at:95, type:'choice', pic:"🥟", q:"吃饺子的时候，用哪一个？", en:"Which one do you use to eat dumplings?", words:{"饺子": "jiǎozi · dumpling", "用": "yòng · use"}, easy:"有两根，一起用。", options:["筷子", "铅笔", "剪刀"], pics:["🥢", "✏️", "✂️"], tip:"吃面条也用它。", why:"我们用筷子吃饺子。"},
+    {at:164, type:'talk', pic:"🥟", q:"你想吃几个饺子？", en:"How many dumplings would you like to eat?", words:{"想吃": "xiǎng chī · want to eat", "饺子": "jiǎozi · dumpling"}, easy:"三个，还是十个？", tip:"可以这样说：我想吃……个饺子。", ideas:[["3️⃣", "三个", "我想吃三个饺子。"], ["5️⃣", "五个", "我想吃五个饺子。"], ["🔟", "十个", "我想吃十个饺子。"]]}
+  ]},
+  {id:'7W7hEUGtv4U', fresh:true, title:"聪明的大鹦鹉 That’s One Smart Bird", cues:[
+    {at:38, up:{type:'choice', test:true, pic:"🎯", q:"它试了 5 次，只有 1 次没成功。成功的占几分之几？", en:"It tried 5 times and only 1 try failed. What fraction of the tries worked?", words:{"试": "shì · try", "成功": "chénggōng · succeed", "占": "zhàn · make up"}, easy:"先算成功了几次。一共试了 5 次。", options:["五分之四", "五分之一", "四分之一"], tip:"5 减 1 等于多少？", why:"成功了 4 次，一共 5 次，就是五分之四。"}, type:'choice', test:true, pic:"🦜", q:"这只鹦鹉的嘴巴是什么样子的？", en:"What is this parrot’s beak like?", words:{"鹦鹉": "yīngwǔ · parrot", "嘴巴": "zuǐba · mouth, beak", "样子": "yàngzi · look, shape"}, easy:"像一个钩子。", options:["又弯又尖", "又圆又软", "又扁又平"], tip:"它不是直的。", why:"它的嘴巴又弯又尖，像钩子一样。"},
+    {at:74, up:{type:'choice', test:true, pic:"💪", q:"试了很多次，也不放弃。哪个成语最合适？", en:"Trying many times and not giving up. Which idiom fits best?", words:{"放弃": "fàngqì · give up", "成语": "chéngyǔ · idiom"}, easy:"一直做下去，不停下来。", options:["坚持不懈", "半途而废", "马马虎虎"], tip:"“坚持”就是一直做。", why:"坚持不懈，就是一直努力，不放弃。"}, type:'say', pic:"🧩", q:"听一听，再读这个句子。", py:"Tā yòng gùnzi xiǎng bànfǎ.", en:"Listen, then read this sentence aloud.", word:"它用棍子想办法。", words:{"读": "dú · read aloud", "句子": "jùzi · sentence"}, easy:"一段一段地读：它用棍子……想办法。", why:"“想办法”就是想一想怎么做。"},
+    {at:96, type:'talk', pic:"🧠", q:"你觉得它聪明吗？用“因为……所以……”说一说。", en:"Do you think it is smart? Answer with “because… so…”.", words:{"觉得": "juéde · think", "聪明": "cōngming · smart", "因为": "yīnwèi · because", "所以": "suǒyǐ · so"}, easy:"它会做什么？", tip:"可以这样说：因为它会……，所以我觉得它很聪明。", ideas:[["🥢", "用棍子", "因为它会用棍子，所以我觉得它很聪明。"], ["💡", "想办法", "因为它会想办法，所以我觉得它很聪明。"], ["💪", "不放弃", "因为它不放弃，所以我觉得它很聪明。"]]}
+  ], easier:[
+    {at:38, type:'say', pic:"👄", q:"跟我说这个词。", py:"zuǐba", en:"Say this word with me: mouth, beak", word:"嘴巴", words:{"跟我说": "gēn wǒ shuō · say it with me", "词": "cí · word"}, easy:"先听一听，再大声说：嘴巴。", why:"可以这样用：鹦鹉的嘴巴弯弯的。"},
+    {at:74, type:'choice', pic:"🪶", q:"鹦鹉身上有什么？", en:"What does a parrot have on its body?", words:{"鹦鹉": "yīngwǔ · parrot", "身上": "shēnshang · on the body"}, easy:"轻轻的，可以帮它飞。", options:["羽毛", "鞋子", "衣服"], pics:["🪶", "👟", "👕"], tip:"小鸡和小鸭身上也有。", why:"鹦鹉身上有很多羽毛。"},
+    {at:96, type:'talk', pic:"🎾", q:"你想和这只鹦鹉玩什么？", en:"What would you like to play with this parrot?", words:{"鹦鹉": "yīngwǔ · parrot", "玩": "wán · play"}, easy:"玩球，还是玩积木？", tip:"可以这样说：我想和它玩……", ideas:[["⚽", "玩球", "我想和它玩球。"], ["🧩", "玩拼图", "我想和它玩拼图。"], ["🧱", "玩积木", "我想和它玩积木。"]]}
   ]}
 ];
 const GENERAL = [
@@ -296,6 +344,244 @@ const GENERAL_EASIER = [
 /* English for every line that can be replayed. A cue with test:true hides the English of its choices
    until it is answered; use that when the question tests what a word means. */
 const EN = {
+  "女孩说什么，小鸟也说什么。": "Whatever the girl says, the bird says too.",
+  "学人说话": "Copying how people talk",
+  "睡觉": "Sleeping",
+  "吃东西": "Eating",
+  "它们说的话一样吗？": "Do they say the same thing?",
+  "有的鸟会学人说话。": "Some birds can copy how people talk.",
+  "会说，可是不一定懂。意思转弯了。": "It can say it, yet it may not understand. The meaning turns.",
+  "前面是好消息，后面不一样了。": "The first part is good news, and then it changes.",
+  "意思转弯了，用“但是”。": "The meaning turns, so we use “but”.",
+  "到处都有声音，可是没有人。": "There are voices all around, but nobody is there.",
+  "很奇怪": "Puzzled",
+  "很饿": "Hungry",
+  "很冷": "Cold",
+  "你会想：是谁在说话呢？": "You would wonder: who is talking?",
+  "不知道是谁在说话，所以觉得很奇怪。": "You do not know who is talking, so it feels strange.",
+  "每个星期 3 个。24 里面有几个 3？": "3 each week. How many 3s are in 24?",
+  "8 个星期": "8 weeks",
+  "6 个星期": "6 weeks",
+  "21 个星期": "21 weeks",
+  "想一想：3 乘几等于 24？": "Think: 3 times what makes 24?",
+  "24 ÷ 3 = 8，要 8 个星期。": "24 ÷ 3 = 8, so 8 weeks.",
+  "一段一段地读：有的鸟……会学人说话。": "Read it bit by bit: some birds… can copy how people talk.",
+  "“有的”就是不是全部，只是一些。": "“Yǒude” means some, not all.",
+  "想一想：鹦鹉怎么学说话？": "Think: how does a parrot learn to talk?",
+  "别人说什么，他也说什么": "He says whatever others say",
+  "他唱歌很好听": "He sings well",
+  "他说话很小声": "He speaks quietly",
+  "“舌”是舌头，这里说的是说话。": "“Shé” is the tongue; here it means speaking.",
+  "鹦鹉学舌，就是别人说什么，自己也跟着说什么。": "It means just repeating what others say.",
+  "让它说你好，还是讲笑话？": "Should it say hello, or tell a joke?",
+  "可以这样说：我想让它说……": "You can say: I want it to say…",
+  "问好": "Say hello",
+  "我想让它说：你好！": "I want it to say: hello!",
+  "讲笑话": "Tell a joke",
+  "我想让它讲一个笑话。": "I want it to tell a joke.",
+  "唱歌": "Sing",
+  "我想让它唱歌。": "I want it to sing.",
+  "鹦鹉": "parrot",
+  "先听一听，再大声说：鹦鹉。": "Listen first, then say it out loud: parrot.",
+  "可以这样用：鹦鹉会飞。": "You can say: parrots can fly.",
+  "它有翅膀。": "It has wings.",
+  "小猫": "kitten",
+  "小鱼": "little fish",
+  "它有翅膀，也有羽毛。": "It has wings and feathers.",
+  "鹦鹉有翅膀，会飞。": "A parrot has wings and can fly.",
+  "鸟会飞，也会唱歌。": "Birds can fly and sing.",
+  "可以这样说：我喜欢鸟，因为……": "You can say: I like birds because…",
+  "会飞": "Can fly",
+  "我喜欢鸟，因为它会飞。": "I like birds because they can fly.",
+  "会唱歌": "Can sing",
+  "我喜欢鸟，因为它会唱歌。": "I like birds because they can sing.",
+  "很漂亮": "Pretty",
+  "我喜欢鸟，因为它很漂亮。": "I like birds because they are pretty.",
+  "圆圆的，黄黄的，在鸡蛋里面。": "Round and yellow, inside the egg.",
+  "蛋黄": "egg yolk",
+  "蛋壳": "eggshell",
+  "牛奶": "milk",
+  "它的名字里就有“黄”。": "Its name has “yellow” in it.",
+  "中间黄黄的叫蛋黄，外面硬硬的叫蛋壳。": "The yellow middle is the yolk, and the hard outside is the shell.",
+  "12 个煎饼是 4 个煎饼的 3 倍。": "12 pancakes is 3 times 4 pancakes.",
+  "6 个鸡蛋": "6 eggs",
+  "8 个鸡蛋": "8 eggs",
+  "10 个鸡蛋": "10 eggs",
+  "煎饼是 3 倍，鸡蛋也是 3 倍。": "3 times the pancakes, so 3 times the eggs.",
+  "12 ÷ 4 = 3，2 × 3 = 6，要 6 个鸡蛋。": "12 ÷ 4 = 3 and 2 × 3 = 6, so 6 eggs.",
+  "一小块一小块的，可以拼起来。": "Little pieces that click together.",
+  "积木": "toy bricks",
+  "面粉": "flour",
+  "水果": "fruit",
+  "你也可以用它拼房子。": "You can also build a house with them.",
+  "它们都是积木，看起来像真的一样。": "They are all toy bricks, and they look real.",
+  "看起来好吃，可是不能吃。": "It looks tasty, but you cannot eat it.",
+  "前面和后面的意思相反。": "The two parts are opposite.",
+  "意思转弯了，用“虽然……但是……”。": "The meaning turns, so we use “although… but…”.",
+  "这个煎饼看起来很好吃，可是不能吃。": "This pancake looks tasty, but you cannot eat it.",
+  "一段一段地读：这个煎饼看起来很好吃……可是不能吃。": "Read it bit by bit: this pancake looks tasty… but you cannot eat it.",
+  "“看起来”就是用眼睛看，觉得是这样。": "“Kàn qǐlái” means how it looks to your eyes.",
+  "先算还剩几块。一共有 6 块。": "First find how many pieces are left. There are 6 in all.",
+  "六分之五": "five sixths",
+  "六分之一": "one sixth",
+  "五分之一": "one fifth",
+  "6 减 1 等于多少？": "What is 6 take away 1?",
+  "还剩 5 块，一共 6 块，就是六分之五。": "5 pieces are left out of 6, so five sixths.",
+  "可以这样说：先打鸡蛋，然后……，最后……": "You can say: first crack the eggs, then…, finally…",
+  "打鸡蛋": "Crack the eggs",
+  "先打鸡蛋。": "First crack the eggs.",
+  "加面粉": "Add flour",
+  "然后加面粉和牛奶。": "Then add flour and milk.",
+  "煎一煎": "Fry it",
+  "最后放进锅里煎一煎。": "Finally fry it in the pan.",
+  "鸡蛋": "egg",
+  "先听一听，再大声说：鸡蛋。": "Listen first, then say it out loud: egg.",
+  "可以这样用：我吃了一个鸡蛋。": "You can say: I ate an egg.",
+  "哪一个可以吃？": "Which one can you eat?",
+  "鞋子": "shoes",
+  "铅笔": "pencil",
+  "它是小鸡的家。": "It is a chick’s home.",
+  "做煎饼要用鸡蛋。": "You need eggs to make pancakes.",
+  "放水果，还是放巧克力？": "Fruit, or chocolate?",
+  "可以这样说：我想放……": "You can say: I want to put on…",
+  "我想放草莓。": "I want to put on strawberries.",
+  "巧克力": "chocolate",
+  "我想放巧克力。": "I want to put on chocolate.",
+  "蜂蜜": "honey",
+  "我想放蜂蜜。": "I want to put on honey.",
+  "像下雨天的云。": "Like clouds on a rainy day.",
+  "灰色": "gray",
+  "绿色": "green",
+  "大象也是这个颜色。": "An elephant is this color too.",
+  "它身上大部分是灰色的。": "Most of its body is gray.",
+  "把 12 平均分成 3 份。": "Split 12 into 3 equal parts.",
+  "4 样": "4 things",
+  "9 样": "9 things",
+  "6 样": "6 things",
+  "12 除以 3 等于多少？": "What is 12 divided by 3?",
+  "12 ÷ 3 = 4，平均一分钟说对 4 样。": "12 ÷ 3 = 4, so 4 things a minute.",
+  "鹦鹉能说出东西的名字。": "The parrot can say the names of things.",
+  "一段一段地读：鹦鹉能说出……东西的名字。": "Read it bit by bit: the parrot can say… the names of things.",
+  "“说出”就是把话说出来。": "“Shuō chū” means to say it out loud.",
+  "练习是原因，记住是结果。": "Practice is the reason, and remembering is the result.",
+  "不是……就是……": "either… or…",
+  "它为什么记住了很多词？": "Why does it remember many words?",
+  "前面是原因，后面是结果，用“因为……所以……”。": "First the reason, then the result: “because… so…”.",
+  "问它的名字，还是问它喜欢吃什么？": "Ask its name, or what it likes to eat?",
+  "可以这样说：我想问它……": "You can say: I want to ask it…",
+  "吃什么": "What it eats",
+  "我想问它：你喜欢吃什么？": "I want to ask it: what do you like to eat?",
+  "几岁": "How old",
+  "我想问它：你几岁了？": "I want to ask it: how old are you?",
+  "颜色": "color",
+  "我想问它：这是什么颜色？": "I want to ask it: what color is this?",
+  "我们说话、吃饭也用它。": "We use it to talk and eat too.",
+  "嘴巴": "mouth, beak",
+  "翅膀": "wings",
+  "尾巴": "tail",
+  "它在脸上。": "It is on the face.",
+  "鹦鹉用嘴巴咬东西。": "A parrot bites things with its beak.",
+  "它聪明吗？可爱吗？": "Is it smart? Is it cute?",
+  "可以这样说：我觉得它很……": "You can say: I think it is very…",
+  "聪明": "smart",
+  "我觉得它很聪明。": "I think it is very smart.",
+  "可爱": "cute",
+  "我觉得它很可爱。": "I think it is very cute.",
+  "好笑": "funny",
+  "我觉得它很好笑。": "I think it is very funny.",
+  "过年的时候，很多家都会包。": "Many families make them at New Year.",
+  "饺子": "dumpling",
+  "面条": "noodles",
+  "米饭": "rice",
+  "它看起来像一个小月亮。": "It looks like a little moon.",
+  "用皮把菜和肉包起来，就是饺子。": "Wrap vegetables and meat in a wrapper and you have a dumpling.",
+  "分两步：先算一共几盘，再减去吃了的。": "Two steps: first how many plates in all, then take away what was eaten.",
+  "4 盘": "4 plates",
+  "6 盘": "6 plates",
+  "5 盘": "5 plates",
+  "48 除以 8，再减 2。": "48 divided by 8, then take away 2.",
+  "48 ÷ 8 = 6，6 − 2 = 4，还剩 4 盘。": "48 ÷ 8 = 6 and 6 − 2 = 4, so 4 plates are left.",
+  "外面的叫皮，里面的叫什么？": "The outside is the wrapper. What is the inside called?",
+  "饺子馅": "dumpling filling",
+  "饺子皮": "dumpling wrapper",
+  "饺子汤": "dumpling soup",
+  "它不在外面，也不是汤。": "It is not on the outside, and it is not soup.",
+  "里面的叫馅，外面的叫皮。": "The inside is the filling, and the outside is the wrapper.",
+  "两个都是好的地方。": "Both are good things.",
+  "好处一个接一个。": "One good thing after another.",
+  "两样都是好处，用“不但……而且……”。": "Both are good things, so we use “not only… but also…”.",
+  "先把饺子包好，再放进锅里煮。": "First wrap the dumplings, then boil them in the pot.",
+  "一段一段地读：先把饺子包好……再放进锅里煮。": "Read it bit by bit: first wrap the dumplings… then boil them in the pot.",
+  "动作就是用手做的事。": "An action is something you do with your hands.",
+  "他把礼物包起来。": "He wraps up the gift.",
+  "我的书包很大。": "My school bag is big.",
+  "我买了一个面包。": "I bought a bread roll.",
+  "书包和面包都是东西，不是动作。": "A school bag and bread are things, not actions.",
+  "“把礼物包起来”，这里的“包”是动作。": "In “wrap up the gift”, “bāo” is an action.",
+  "你会做什么？你喜欢吃什么？": "What can you make? What do you like to eat?",
+  "可以这样说：我想和家人一起做……，因为……": "You can say: I want to make… with my family, because…",
+  "包饺子": "Make dumplings",
+  "我想和家人一起包饺子，因为很好玩。": "I want to make dumplings with my family, because it is fun.",
+  "煮面条": "Cook noodles",
+  "我想和家人一起煮面条，因为我会做。": "I want to cook noodles with my family, because I know how.",
+  "做蛋糕": "Make a cake",
+  "我想和家人一起做蛋糕，因为它很甜。": "I want to make a cake with my family, because it is sweet.",
+  "先听一听，再大声说：饺子。": "Listen first, then say it out loud: dumpling.",
+  "可以这样用：我喜欢吃饺子。": "You can say: I like eating dumplings.",
+  "有两根，一起用。": "There are two, and you use them together.",
+  "筷子": "chopsticks",
+  "剪刀": "scissors",
+  "吃面条也用它。": "You use them for noodles too.",
+  "我们用筷子吃饺子。": "We eat dumplings with chopsticks.",
+  "三个，还是十个？": "Three, or ten?",
+  "可以这样说：我想吃……个饺子。": "You can say: I want to eat … dumplings.",
+  "三个": "three",
+  "我想吃三个饺子。": "I want to eat three dumplings.",
+  "五个": "five",
+  "我想吃五个饺子。": "I want to eat five dumplings.",
+  "十个": "ten",
+  "我想吃十个饺子。": "I want to eat ten dumplings.",
+  "像一个钩子。": "Like a hook.",
+  "又弯又尖": "curved and pointed",
+  "又圆又软": "round and soft",
+  "又扁又平": "flat and level",
+  "它不是直的。": "It is not straight.",
+  "它的嘴巴又弯又尖，像钩子一样。": "Its beak is curved and pointed, like a hook.",
+  "先算成功了几次。一共试了 5 次。": "First find how many tries worked. There were 5 in all.",
+  "五分之四": "four fifths",
+  "四分之一": "one quarter",
+  "5 减 1 等于多少？": "What is 5 take away 1?",
+  "成功了 4 次，一共 5 次，就是五分之四。": "4 tries out of 5 worked, so four fifths.",
+  "它用棍子想办法。": "It uses a stick to find a way.",
+  "一段一段地读：它用棍子……想办法。": "Read it bit by bit: it uses a stick… to find a way.",
+  "“想办法”就是想一想怎么做。": "“Xiǎng bànfǎ” means thinking of how to do it.",
+  "一直做下去，不停下来。": "Keep going and do not stop.",
+  "坚持不懈": "keep at it without letting up",
+  "“坚持”就是一直做。": "“Jiānchí” means to keep doing.",
+  "坚持不懈，就是一直努力，不放弃。": "It means to keep trying and never give up.",
+  "它会做什么？": "What can it do?",
+  "可以这样说：因为它会……，所以我觉得它很聪明。": "You can say: because it can…, so I think it is smart.",
+  "用棍子": "Use a stick",
+  "因为它会用棍子，所以我觉得它很聪明。": "Because it can use a stick, I think it is smart.",
+  "想办法": "Find a way",
+  "因为它会想办法，所以我觉得它很聪明。": "Because it can find a way, I think it is smart.",
+  "不放弃": "Not give up",
+  "因为它不放弃，所以我觉得它很聪明。": "Because it does not give up, I think it is smart.",
+  "先听一听，再大声说：嘴巴。": "Listen first, then say it out loud: mouth.",
+  "可以这样用：鹦鹉的嘴巴弯弯的。": "You can say: a parrot’s beak is curved.",
+  "轻轻的，可以帮它飞。": "They are light and help it fly.",
+  "羽毛": "feathers",
+  "衣服": "clothes",
+  "小鸡和小鸭身上也有。": "Chicks and ducklings have them too.",
+  "鹦鹉身上有很多羽毛。": "A parrot has many feathers.",
+  "玩球，还是玩积木？": "Play with a ball, or with blocks?",
+  "可以这样说：我想和它玩……": "You can say: I want to play … with it.",
+  "玩球": "Play ball",
+  "我想和它玩球。": "I want to play ball with it.",
+  "玩拼图": "Do a puzzle",
+  "我想和它玩拼图。": "I want to do a puzzle with it.",
+  "玩积木": "Play with blocks",
+  "我想和它玩积木。": "I want to play with blocks with it.",
   "88 个小时": "88 hours",
   "32 个": "32",
   "每串 6 个，有 7 串。用乘法。": "6 on each stick, 7 sticks. Multiply.",
@@ -577,7 +863,7 @@ const UI = {
   '我先做给你看，然后你来试一试。做完两三题，就看视频！': 'I show you first, then you try. After 2 or 3 questions, a video!', '出发！': 'chūfā · Go!', '👀 看我做': 'Watch me', '🤝 一起做': 'Let’s do it together',
   '下一步': 'xià yí bù · Next', '我们一起做': 'yìqǐ zuò · Do it together', '我来试一试': 'shì yi shì · Let me try', '我自己来': 'zìjǐ lái · I’ll do it myself', '下一题': 'xià yì tí · Next question', '继续看': 'jìxù kàn · Keep watching', '我看懂了': 'kàn dǒng le · I get it',
   '我不懂': 'bù dǒng · I don’t understand', '还是不懂': 'hái bù dǒng · Still don’t get it', '给我提示': 'tíshì · Give me a hint', '去掉一个': 'Take one away', '我说好了': 'shuō hǎo le · I said it', '确定': 'quèdìng · OK',
-  '① 按数字': '① Press the numbers', '② 按“确定”': '② Now press OK', '👉 点一点你的答案。': 'Tap your answer.', '👉 大声说出来，再按下面的按钮。': 'Say it out loud. Then press “I said it”.',
+  '① 按数字': '① Press the numbers', '② 按“确定”': '② Now press OK', '👉 点一点你的答案。': 'Tap your answer.', '👉 先点一张图，听一听，跟着说。再按下面的按钮。': 'Tap a picture, listen, and say it too. Then press “I said it”.', '👉 大声说出来，再按下面的按钮。': 'Say it out loud. Then press “I said it”.',
   '点有虚线的词，听一听是什么意思。': 'Tap a word with dots under it to hear what it means.', '⭐ 轮到你了！': 'Your turn!', '🔁 又见面了，再试一次！': 'We meet again. Try once more!',
   '🔀 再来一个一样的，你会更熟。': 'One more like it, for practice.', '🔀 换一个容易一点的。': 'Here is an easier one.', '没关系，再想一想。': 'That’s OK. Think again.', '没关系，我们一起看。': 'That’s OK. Let’s look together.', '没关系，看一看这里。': 'That’s OK. Look here.', '现在再试一次，只看算式：': 'Try again with just the numbers:',
   '对了！我们一起做到了。': 'Right! We did it together.', '一次就答对，看得真仔细！': 'Right the first time. You looked carefully!', '答对了！你听懂了。': 'Right! You understood.', '答对了，真专心！': 'Right! Great focus!', '再试一次就对了，没有放弃，真好！': 'You tried again and got it!', '找到了！多想一想就会了。': 'You found it by thinking more!', '谢谢你大声说出来！': 'Thank you for saying it out loud!', '说中文越来越勇敢了！': 'You are getting braver at Chinese!', '你说了，这就是练习！': 'You said it. That is practice!',
@@ -781,7 +1067,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 20;
+const BUILD = 21;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -812,7 +1098,7 @@ function respace(me) {   // the strip was moved in the middle of a video: what w
   me.cues = [...kept, ...ahead]; me.record.total = me.cues.length; drawPath();
 }
 function cuesFor(video, since = 0) {   // the video's own questions, and more in between where the wait would be long
-  const own = ((easierLevel() && video.easier) || video.cues || []).concat((live.cues[video.id] || []).map(c => ({py: pinyin(c.q), words: {}, ...c}))).map(c => ({...c})).sort((a, b) => a.at - b.at);
+  const own = ((easierLevel() && video.easier) || video.cues || []).concat((live.cues[video.id] || []).map(c => ({py: pinyin(c.q), words: {}, ...c}))).map(c => ({py: c.q && pinyin(c.q), ...c})).sort((a, b) => a.at - b.at);
   if (!video.cues || video.reward) return own;
   const o = often(), out = []; let last = since, n = 0;
   for (const [i, c] of own.entries()) {
@@ -1013,14 +1299,14 @@ function ask(i) {
     nodes.push(tools, hint, el('p', {className: 'how', textContent: '👉 点一点你的答案。'}), box);
   } else if (c.type === 'num') {
     nodes.push(tools, hint, keypad(n => {
-      if (n === c.num) { if (answer.tries && c.eq) answer.eq = '会'; const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); teach(); return true; }
+      if (n === c.num) { if (answer.tries && c.eq && !c.bare) answer.eq = '会'; const praise = pick(answer.tries ? PRAISE.again : PRAISE.first); win(praise); explain(c.why); speak(praise + c.why); teach(); return true; }
       timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(String(n));
-      if (answer.tries > 1 && c.eq) answer.eq = '不会';
-      if (answer.tries > 1 || !c.eq) settle(c, answer);   // wait for the bare sum: only then is it clear whether the words or the math were hard
+      if (answer.tries > 1 && c.eq && !c.bare) answer.eq = '不会';
+      if (answer.tries > 1 || !c.eq || c.bare) settle(c, answer);   // wait for the bare sum: only then is it clear whether the words or the math were hard
       record(me);
       if (answer.tries < 2) {   // show how, then ask the same thing as a bare sum: this tells reading trouble from math trouble
         fb.textContent = '没关系，我们一起看。'; more.hidden = false; more.replaceChildren();
-        more.append(example(c), ...(c.eq ? [el('p', {textContent: '现在再试一次，只看算式：'}), el('p', {className: 'eq', textContent: c.eq + ' = ?'})] : []));
+        more.append(example(c), ...(c.eq && !c.bare ? [el('p', {textContent: '现在再试一次，只看算式：'}), el('p', {className: 'eq', textContent: c.eq + ' = ?'})] : []));
         const pad = $('panel').querySelector('.pad'); pad.before(fb, more);
         speak('没关系，我们一起看一个例子。'); return false;
       }
@@ -1035,7 +1321,7 @@ function ask(i) {
     if (c.type === 'talk') explain(c.tip);
     const ideas = c.ideas && el('div', {className: 'ideas'}, ...c.ideas.map(([pic, short, line]) => el('button', {type: 'button', className: 'idea', onclick: () => { explain(line); speak(line, .65); }}, el('span', {className: 'pic', ariaHidden: 'true', textContent: pic}), short)));
     tools.append(said);
-    nodes.push(el('p', {className: 'how', textContent: '👉 大声说出来，再按下面的按钮。'}), tools, hint);
+    nodes.push(el('p', {className: 'how', textContent: c.ideas ? '👉 先点一张图，听一听，跟着说。再按下面的按钮。' : '👉 大声说出来，再按下面的按钮。'}), tools, hint);
     if (ideas) nodes.push(ideas);
   }
   nodes.push(fb, more, el('div', {className: 'row'}, goOn));
@@ -1083,7 +1369,7 @@ function show(name, title) {
 }
 function goHome() {
   closeVideo();
-  $('shelf').replaceChildren(...[...VIDEOS, ...saved()].map(v =>
+  $('shelf').replaceChildren(...[...VIDEOS.filter(v => v.fresh), ...VIDEOS.filter(v => !v.fresh), ...saved()].map(v =>
     el('button', {type: 'button', className: 'vid', onclick: () => openVideo(v)},
       el('img', {src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: ''}),
       el('span', {}, v.title, el('small', {textContent: v.cues ? `${cuesFor(v).length} 个问题` : '边看边说'})))));
