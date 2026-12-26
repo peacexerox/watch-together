@@ -171,9 +171,9 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=21"></script>
-<script src="bank.js?v=21"></script>
-<script src="quest.js?v=21"></script>
+<script src="pinyin.js?v=22"></script>
+<script src="bank.js?v=22"></script>
+<script src="quest.js?v=22"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -863,7 +863,7 @@ const UI = {
   '我先做给你看，然后你来试一试。做完两三题，就看视频！': 'I show you first, then you try. After 2 or 3 questions, a video!', '出发！': 'chūfā · Go!', '👀 看我做': 'Watch me', '🤝 一起做': 'Let’s do it together',
   '下一步': 'xià yí bù · Next', '我们一起做': 'yìqǐ zuò · Do it together', '我来试一试': 'shì yi shì · Let me try', '我自己来': 'zìjǐ lái · I’ll do it myself', '下一题': 'xià yì tí · Next question', '继续看': 'jìxù kàn · Keep watching', '我看懂了': 'kàn dǒng le · I get it',
   '我不懂': 'bù dǒng · I don’t understand', '还是不懂': 'hái bù dǒng · Still don’t get it', '给我提示': 'tíshì · Give me a hint', '去掉一个': 'Take one away', '我说好了': 'shuō hǎo le · I said it', '确定': 'quèdìng · OK',
-  '① 按数字': '① Press the numbers', '② 按“确定”': '② Now press OK', '👉 点一点你的答案。': 'Tap your answer.', '👉 先点一张图，听一听，跟着说。再按下面的按钮。': 'Tap a picture, listen, and say it too. Then press “I said it”.', '👉 大声说出来，再按下面的按钮。': 'Say it out loud. Then press “I said it”.',
+  '① 按数字': '① Press the numbers', '② 按“确定”': '② Now press OK', '👉 点一点你的答案。': 'Tap your answer.', '看答案': 'Show the answer', '再来一个': 'One more', '👉 先点一张图，听一听，跟着说。再按下面的按钮。': 'Tap a picture, listen, and say it too. Then press “I said it”.', '👉 大声说出来，再按下面的按钮。': 'Say it out loud. Then press “I said it”.',
   '点有虚线的词，听一听是什么意思。': 'Tap a word with dots under it to hear what it means.', '⭐ 轮到你了！': 'Your turn!', '🔁 又见面了，再试一次！': 'We meet again. Try once more!',
   '🔀 再来一个一样的，你会更熟。': 'One more like it, for practice.', '🔀 换一个容易一点的。': 'Here is an easier one.', '没关系，再想一想。': 'That’s OK. Think again.', '没关系，我们一起看。': 'That’s OK. Let’s look together.', '没关系，看一看这里。': 'That’s OK. Look here.', '现在再试一次，只看算式：': 'Try again with just the numbers:',
   '对了！我们一起做到了。': 'Right! We did it together.', '一次就答对，看得真仔细！': 'Right the first time. You looked carefully!', '答对了！你听懂了。': 'Right! You understood.', '答对了，真专心！': 'Right! Great focus!', '再试一次就对了，没有放弃，真好！': 'You tried again and got it!', '找到了！多想一想就会了。': 'You found it by thinking more!', '谢谢你大声说出来！': 'Thank you for saying it out loud!', '说中文越来越勇敢了！': 'You are getting braver at Chinese!', '你说了，这就是练习！': 'You said it. That is practice!',
@@ -880,6 +880,7 @@ const gloze = node => {   // put the English on every label the page shows
   }
 };
 new MutationObserver(list => { for (const m of list) if (m.target.nodeType === 1) gloze(m.target); }).observe(document.body, {childList: true, subtree: true});
+const IDEA_NAMES = {算式: '💡 小窍门 Trick', 数字: '🔢 数字窍门 Number trick', 字词: '🖌️ 汉字小秘密 Word secret', 知识: '😮 你知道吗？ Did you know?', 谜语: '🕵️ 猜一猜 Riddle', 想想: '💭 想一想 What do you think?'};
 const PRAISE = {
   first: ['一次就答对，看得真仔细！', '答对了！你听懂了。', '答对了，真专心！'],
   again: ['再试一次就对了，没有放弃，真好！', '找到了！多想一想就会了。'],
@@ -968,8 +969,9 @@ const giveUp = ms => { const c = new AbortController(); setTimeout(() => c.abort
 let sending = false, badPass = false;
 // The passcode is added only when sending, never stored with a record.
 // Wrong choices, time, replays, rewinds, help used and words looked up travel as one line of text in the "wrong" field.
+const ideaNote = t => `小想法：${t.kind}${t.id}${t.secs ? ' ' + t.secs + '秒' : ''}${t.heard ? ' 重听' : ''}${t.opened ? ' 看答案' : ''}${t.more ? ' 再来' : ''}`;   // short, because the receiver keeps 120 characters
 const packed = r => JSON.stringify({...r, pass: read(PASS, ''), answers: r.answers.map(a => ({...a, type: a.type === 'num' ? 'choice' : a.type, wrong: [[
-  a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`, a.probe && '热身', a.branch && `分支：${a.branch}`, a.eq && `看算式后：${a.eq}`, a.auto && '自动帮忙', a.shown && '先看了示范', a.joint && `一起做：${a.joint}`,
+  a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`, ...(a.ideas || []).map(ideaNote), a.probe && '热身', a.branch && `分支：${a.branch}`, a.eq && `看算式后：${a.eq}`, a.auto && '自动帮忙', a.shown && '先看了示范', a.joint && `一起做：${a.joint}`,
     a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.english && `听英文：${a.english} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
 ].filter(Boolean).join('｜')]}))});
 function newRecord(video) {
@@ -1067,7 +1069,7 @@ function noYouTube(why, video) {
 let run = null;   // the video being watched
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 21;
+const BUILD = 22;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -1216,11 +1218,21 @@ function ask(i) {
   const fb = el('p', {className: 'fb'});
   const more = el('div', {className: 'hint', hidden: true});
   const explain = t => { more.hidden = !t; more.replaceChildren(...(t ? [line(t)] : [])); };
-  const teach = () => {   // a short trick after some of the questions
-    const t = trickFor(c);
+  const teach = again => {   // a small idea after some of the questions; what is done with it is noted, to learn which kinds hold attention
+    const t = ideaFor(c, again);
     if (!t) return;
-    EN[t[0]] = t[1]; more.hidden = false; more.append(el('div', {className: 'trick'}, el('b', {textContent: '💡 小窍门 Trick'}), line(t[0])));
-    speak('小窍门。' + t[0], .75, 'zh-CN', true); sayEn('Trick. ' + t[1], true);
+    const seen = Date.now(), log = {kind: t.kind, id: t.id, secs: 0, heard: 0, opened: false, more: false};
+    let liked = false; const like = () => { if (!liked) { liked = true; ideaLiked(t.kind); } };
+    (answer.ideas = answer.ideas || []).push(log);
+    EN[t.zh] = t.en; more.hidden = false;
+    const said = line(t.zh), row = el('div', {className: 'row'}), card = el('div', {className: 'trick'}, el('b', {textContent: IDEA_NAMES[t.kind]}), said, row);
+    said.addEventListener('click', e => { if (e.target.closest('.ear')) { log.heard++; like(); } });
+    if (t.answer) { EN[t.answer] = t.answerEn; row.append(el('button', {type: 'button', textContent: '看答案', onclick: e => { log.opened = true; like(); e.currentTarget.replaceWith(); row.before(line(t.answer)); speak(t.answer, .75); sayEn(t.answerEn, true); record(me); seeNext(); }})); }
+    if (answer.ideas.length < 3) row.append(el('button', {type: 'button', textContent: '再来一个', onclick: e => { log.more = true; like(); left(); e.currentTarget.remove(); hush(); teach(true); record(me); seeNext(); }}));
+    const left = () => { if (!log.secs) log.secs = Math.min(Math.max(Math.round((Date.now() - seen) / 1000), 1), 600); };
+    goOn.addEventListener('click', () => { left(); record(me); }, {once: true, capture: true});
+    more.append(card);
+    speak(t.zh, .75, 'zh-CN', !again); sayEn(t.en, true);
   };
   const goOn = el('button', {type: 'button', textContent: me.quest ? '下一题' : '继续看', onclick: resume});
   const steps = [

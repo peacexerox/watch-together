@@ -374,12 +374,27 @@ function trickOf(c, n) {
   if (c.type === 'choice' && c.sub === 'math') return ['先去掉一定不对的，再从剩下的里面选。', 'First rule out what cannot be right, then choose from what is left.'];
   return null;
 }
-function trickFor(c) {
-  const n = read(TRICK, 0), t = trickOf(c, n >> 1);
-  if (!t) return null;
-  keep(TRICK, n + 1);
-  return c.trick || n % 2 === 0 ? t : null;
+const IDEA = 'watch-together-ideas';   // {seen: {id: times}, kinds: {kind: [shown, liked]}, last: kind}
+const ideaLog = () => ({seen: {}, kinds: {}, last: '', ...read(IDEA, {})});
+function ideaFor(c, again) {   // the next small idea: a trick for this very sum, or something of another kind that was not seen yet
+  const n = read(TRICK, 0);
+  if (!again) { keep(TRICK, n + 1); if (n % 2 && !c.trick) return null; }
+  const log = ideaLog(), sum = !again && trickOf(c, n >> 1);
+  if (sum && (c.trick || (c.eq && log.last !== '数字' && log.last !== '算式'))) return noted(log, {kind: '算式', id: '', zh: sum[0], en: sum[1]});
+  // every kind keeps coming; the ones that held attention come more often
+  const kinds = Object.keys(IDEAS).filter(k => k !== log.last && !(k === '数字' && log.last === '算式'));
+  const like = k => { const [shown, liked] = log.kinds[k] || [0, 0]; return (liked + 1) / (shown + 2); };
+  let x = Math.random() * kinds.reduce((s, k) => s + like(k), 0), kind = kinds[0];
+  for (const k of kinds) { x -= like(k); if (x <= 0) { kind = k; break; } }
+  const least = Math.min(...IDEAS[kind].map(i => log.seen[i[0]] || 0)), [id, zh, en, answer, answerEn] = oneOf(IDEAS[kind].filter(i => (log.seen[i[0]] || 0) === least));
+  return noted(log, {kind, id, zh, en, answer, answerEn});
 }
+function noted(log, t) {
+  if (t.id) log.seen[t.id] = (log.seen[t.id] || 0) + 1;
+  log.kinds[t.kind] = log.kinds[t.kind] || [0, 0]; log.kinds[t.kind][0]++; log.last = t.kind;
+  keep(IDEA, log); return t;
+}
+function ideaLiked(kind) { const log = ideaLog(); if (log.kinds[kind]) { log.kinds[kind][1]++; keep(IDEA, log); } }
 
 /* ---------- Typing a number ---------- */
 function another(c) {   // the same kind of math question with other numbers

@@ -123,3 +123,52 @@ const REWARDS = [
   {id:'_l96FOtqg0Y', title:'太聪明的猫', start:360, end:480},
   {id:'_l96FOtqg0Y', title:'太聪明的猫', start:480, end:600}
 ];
+
+/* Small ideas shown after some questions. Never renumber or reuse an id: the records name them.
+   [id, Chinese, English, answer, answer in English]; the answer is only for riddles.
+   kinds: 数字 number tricks, 字词 word tricks, 知识 surprising facts, 谜语 riddles, 想想 what do you think? */
+const IDEAS = {
+  数字:[
+    ['n1','9 乘 2 到 10，答案的两个数字加起来都是 9。比如 9 × 4 = 36，3 + 6 = 9。','For 9 times 2 up to 10, the two digits of the answer add up to 9. For example, 9 × 4 = 36, and 3 + 6 = 9.'],
+    ['n2','乘 5 有个快办法：先乘 10，再分一半。5 × 14，就是 140 的一半，70。','A fast way to multiply by 5: multiply by 10, then take half. 5 × 14 is half of 140, which is 70.'],
+    ['n3','99 + 47 怎么算最快？把 99 变成 100，再减 1：100 + 47 − 1 = 146。','What is the fastest way to do 99 + 47? Make 99 into 100, then take away 1: 100 + 47 − 1 = 146.'],
+    ['n4','23 × 11 = 253。看中间的 5，它就是 2 + 3！','23 × 11 = 253. Look at the 5 in the middle: it is 2 + 3!'],
+    ['n5','从 1 加到 10，先找朋友：1 和 10，2 和 9，3 和 8……五对都是 11，一共 55。','To add 1 up to 10, find partners: 1 and 10, 2 and 9, 3 and 8… five pairs of 11 make 55.'],
+    ['n6','乘 4 就是翻一倍，再翻一倍。15 × 4：15，30，60！','Times 4 means double, then double again. 15 × 4: 15, 30, 60!']
+  ],
+  字词:[
+    ['w1','“休”是一个人靠着一棵树。他在休息！','“Xiū” is a person leaning on a tree. They are resting!'],
+    ['w2','一个“木”是树，两个是“林”，三个是“森”。树越来越多！','One “mù” is a tree, two make “lín”, and three make “sēn”. More and more trees!'],
+    ['w3','“明”里面有太阳“日”，也有月亮“月”，所以很亮。','“Míng” has the sun and the moon inside, so it means bright.'],
+    ['w4','“河、海、洗”都有三点水。看到三点水，就想一想水。','River, sea and wash all have three drops of water. When you see the three drops, think of water.'],
+    ['w5','“电脑”是电的脑子，“电视”是用电看的，“电话”是用电说的。','A computer is an “electric brain”, a TV is “electric seeing”, and a phone is “electric talk”.'],
+    ['w6','“火山”就是会喷火的山，“火车”以前真的要烧火。','A volcano is a “fire mountain”. And a train is a “fire car”, because trains really did burn fuel in a fire.'],
+    ['w7','“尖”上面小，下面大。看看它的样子，真的是尖尖的！','“Jiān” means pointed: “small” on top and “big” below. It even looks pointed!']
+  ],
+  知识:[
+    ['f1','章鱼有三颗心！','An octopus has three hearts!'],
+    ['f2','蝴蝶用脚尝味道。','Butterflies taste with their feet.'],
+    ['f3','北极熊的毛看起来是白的，皮肤却是黑的。','A polar bear’s fur looks white, yet its skin is black.'],
+    ['f4','海马宝宝是从爸爸的肚子里出来的。','Baby seahorses come out of their dad’s belly.'],
+    ['f5','金星自己转一圈，比它绕太阳一圈还要久。','Venus takes longer to spin around once than to go around the sun.'],
+    ['f6','猫尝不出甜味。蛋糕给它，它也不知道是甜的。','Cats cannot taste sweet things. Give one cake, and it would not know it is sweet.'],
+    ['f7','鹦鹉没有嘴唇，也能学人说话。','Parrots have no lips, and they can still copy how people talk.']
+  ],
+  谜语:[
+    ['r1','猜一猜：什么东西越洗越脏？','Guess: what gets dirtier the more it washes?','水！它洗了别的东西，自己就脏了。','Water! It washes other things and gets dirty itself.'],
+    ['r2','猜一猜：什么东西有很多牙，却不咬人？','Guess: what has many teeth but does not bite?','梳子！','A comb!'],
+    ['r3','猜一猜：什么门没有人能关上？','Guess: which gate can nobody close?','球门！','A soccer goal! In Chinese it is a “ball gate”.'],
+    ['r4','猜一猜：什么东西是你的，别人却常常用？','Guess: what is yours, yet other people use it a lot?','你的名字！','Your name!'],
+    ['r5','猜一猜：什么布剪不断？','Guess: which “bù” can no scissors cut?','瀑布！“布”和“瀑布”的“布”是同一个字。','A waterfall! “Bù” is cloth, and a waterfall is “pùbù”, with the same character.'],
+    ['r6','猜一猜：什么车不能坐，有风才会转？','Guess: which “car” can you not ride, and only turns in the wind?','风车！','A pinwheel! In Chinese it is a “wind car”.'],
+    ['r7','小白像他的哥哥。猜一个成语！','Xiao Bai (Little White) looks like his big brother. Guess an idiom!','真相大白！听起来就像“真像大白”。','“The truth comes out”! It sounds just like “really looks like Big White”.']
+  ],
+  想想:[
+    ['t1','如果你能和动物说话，你最想问谁？问什么？','If you could talk with animals, who would you ask first, and what?'],
+    ['t2','如果天上下的是果汁，你想要什么味道？','If juice fell from the sky, what flavor would you want?'],
+    ['t3','如果一天有三十个小时，你会用多出来的时间做什么？','If a day had thirty hours, what would you do with the extra time?'],
+    ['t4','你觉得鱼知道自己在水里吗？','Do you think fish know they are in water?'],
+    ['t5','给小猫开一家饭店，第一道菜是什么？','If you opened a restaurant for kittens, what would the first dish be?'],
+    ['t6','如果你会飞，你先飞去哪里？','If you could fly, where would you go first?']
+  ]
+};
