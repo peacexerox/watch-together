@@ -267,7 +267,7 @@ function openQuest(k) {
   me.touched = Date.now();
   me.timer = setInterval(() => { if (!document.hidden && Date.now() - me.touched < 120000) me.watched++; }, 1000);
   show('watch', k === 'kit' ? L.zh : '环球任务');
-  drawPath(); drawCard('calm');
+  drawPath(); drawLike(); drawCard('calm');
   EN[L.zh] = L.en;
   panel(false, el('h2', {textContent: `欢迎来到${L.zh}！`}), el('p', {className: 'mut', textContent: `${pinyin(L.zh)} · ${L.en}`}), el('div', {className: 'pair'}, ...replay(L.zh, L.en)),
     el('p', {style: 'margin-top:14px', textContent: '我先做给你看，然后你来试一试。做完两三题，就看视频！'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '出发！', onclick: questNext})));
