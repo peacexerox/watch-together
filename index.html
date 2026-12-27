@@ -23,6 +23,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .mut{color:var(--mut);font-size:16px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:8px}
+.shelf+.sub{margin-top:26px}
+.swipe{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;margin:8px -18px 0;padding:4px 18px 12px;scroll-padding:18px}
+.swipe .vid{flex:0 0 min(270px,74vw);scroll-snap-align:start}
 .vid{padding:0;overflow:hidden;text-align:left;border-radius:20px}
 .vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
 .vid span{display:block;padding:12px 16px 14px}
@@ -133,7 +136,7 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
   <button id="nav" type="button">家长 Parents</button>
 </header>
 <main>
-  <section id="home"><h2 class="sub" id="task"></h2><div class="lands" id="lands"></div><div class="row"><button type="button" id="more">更多国家</button></div><h2 class="sub">看视频</h2><div class="shelf" id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
+  <section id="home"><h2 class="sub" id="task"></h2><div class="lands" id="lands"></div><div class="row"><button type="button" id="more">更多国家</button></div><h2 class="sub">看视频</h2><div id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
 
   <section id="watch" class="watch" hidden>
     <div class="screen" id="screen"></div>
@@ -178,9 +181,10 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=24"></script>
-<script src="bank.js?v=24"></script>
-<script src="quest.js?v=24"></script>
+<script src="pinyin.js?v=25"></script>
+<script src="bank.js?v=25"></script>
+<script src="quest.js?v=25"></script>
+<script src="more.js?v=25"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -324,6 +328,7 @@ const VIDEOS = [
     {at:96, type:'talk', pic:"🎾", q:"你想和这只鹦鹉玩什么？", en:"What would you like to play with this parrot?", words:{"鹦鹉": "yīngwǔ · parrot", "玩": "wán · play"}, easy:"玩球，还是玩积木？", tip:"可以这样说：我想和它玩……", ideas:[["⚽", "玩球", "我想和它玩球。"], ["🧩", "玩拼图", "我想和它玩拼图。"], ["🧱", "玩积木", "我想和它玩积木。"]]}
   ]}
 ];
+VIDEOS.push(...MORE);
 const GENERAL = [
   {type:'talk', pic:'🎬', q:'刚才发生了什么？用“先……，然后……”说一说。', py:'Gāngcái fāshēngle shénme? Yòng “xiān…, ránhòu…” shuō yì shuō.', en:'What just happened? Answer with “first…, then…”.', words:{'刚才':'gāngcái · just now','发生':'fāshēng · happen','然后':'ránhòu · then'},
    easy:'你刚刚看到他们在做什么？', tip:'可以这样说：先……，然后……', ideas:[['💬','说话','先，有人说话。'],['🏃','跑','然后，有人跑了。'],['😄','笑','然后，大家都笑了。']]},
@@ -1076,9 +1081,10 @@ function noYouTube(why, video) {
 }
 
 let run = null;   // the video being watched
+Object.assign(EN, MORE_EN); Object.assign(UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 24;
+const BUILD = 25;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -1382,6 +1388,7 @@ function resume() {
 function finish() {
   const me = run, words = me.cues.filter((c, i) => c.word && c.word.length < 6 && me.stars.has(i)).map(c => c.word);
   me.asking = -1; me.record.ended = true; record(me); drawPath();
+  if (!me.video.reward && !me.quest) { const s = seen(), was = s[me.video.id] || {n: 0}; s[me.video.id] = {n: was.n + 1, last: Date.now()}; keep(SEEN, s); }
   if (me.video.reward) {
     panel(false, el('h2', {textContent: '看完了！今天真棒！'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '好的，再见！', onclick: goHome})));
     return;
@@ -1404,14 +1411,19 @@ function show(name, title) {
   document.body.classList.toggle('in', name !== 'home');
   scrollTo(0, 0);
 }
+/* Videos watched to the end come back in the first row with another picture and a question about what is remembered. */
+const SEEN = 'watch-together-seen', seen = () => ({...Object.fromEntries(SEEN_FIRST.map(id => [id, {n: 1, last: 0}])), ...read(SEEN, {})});
+const remembering = v => ({...v, ...(v.cues ? {cues: [{...REMEMBER, at: (v.start || 0) + REMEMBER.at}, ...v.cues], easier: v.easier && [{...REMEMBER, at: (v.start || 0) + REMEMBER.at}, ...v.easier]} : {})});
 function goHome() {
   closeVideo();
-  const likes = read(LIKES, {}), dull = v => likes[v.id] && likes[v.id] < 3;   // one or two stars: to the end of the shelf
-  const all = [...VIDEOS.filter(v => v.fresh), ...VIDEOS.filter(v => !v.fresh), ...saved()];
-  $('shelf').replaceChildren(...[...all.filter(v => !dull(v)), ...all.filter(dull)].map(v =>
-    el('button', {type: 'button', className: 'vid', onclick: () => openVideo(v)},
-      el('img', {src: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt: ''}),
-      el('span', {}, v.title, el('small', {textContent: v.cues ? `${cuesFor(v).length} 个问题` : '边看边说'}), ...(likes[v.id] ? [el('small', {textContent: '⭐'.repeat(likes[v.id])})] : [])))));
+  const likes = read(LIKES, {}), dull = v => likes[v.id] && likes[v.id] < 3;   // one or two stars: to the end of its row
+  const all = [...VIDEOS, ...saved()], byId = id => all.find(v => v.id === id), s = seen(), grouped = new Set(SETS.flatMap(x => x.ids));
+  const card = (v, again) => el('button', {type: 'button', className: 'vid', onclick: () => openVideo(again ? remembering(v) : v)},
+    el('img', {src: `https://i.ytimg.com/vi/${v.id}/hq${again ? 1 + s[v.id].n % 3 : 'default'}.jpg`, alt: '', loading: 'lazy'}),
+    el('span', {}, v.title, el('small', {textContent: v.cues ? `${cuesFor(v).length} 个问题` : '边看边说'}), ...(likes[v.id] ? [el('small', {textContent: '⭐'.repeat(likes[v.id])})] : [])));
+  const row = (name, list, again) => list.length ? [el('h2', {className: 'sub', textContent: name}), el('div', {className: 'swipe'}, ...[...list.filter(v => !dull(v)), ...list.filter(dull)].map(v => card(v, again)))] : [];
+  const back = Object.keys(s).map(byId).filter(v => v && !dull(v) && Date.now() - s[v.id].last > 20 * 3600e3).sort((a, b) => s[a.id].last - s[b.id].last || s[a.id].n - s[b.id].n).slice(0, 6);   // not again on the same day, longest ago first
+  $('shelf').replaceChildren(...row('🔁 又见面了', back, true), ...SETS.flatMap(x => row(x.name, x.ids.map(byId).filter(Boolean))), ...row('➕ 家长加的', all.filter(v => !grouped.has(v.id))));
   $('lands').replaceChildren(...questShelf());
   show('home', '一起看');
   freshen();
