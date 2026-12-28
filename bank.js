@@ -226,6 +226,10 @@ const IDEAS = {
     ['t3','如果一天有三十个小时，你会用多出来的时间做什么？','If a day had thirty hours, what would you do with the extra time?'],
     ['t4','你觉得鱼知道自己在水里吗？','Do you think fish know they are in water?'],
     ['t5','给小猫开一家饭店，第一道菜是什么？','If you opened a restaurant for kittens, what would the first dish be?'],
-    ['t6','如果你会飞，你先飞去哪里？','If you could fly, where would you go first?']
+    ['t6','如果你会飞，你先飞去哪里？','If you could fly, where would you go first?'],
+    ['t7','三岁的你和现在的你，长得不一样。那是同一个人吗？','You at three looked different from you now. Is that the same person?'],
+    ['t8','如果世界有第一天，那它的前一天是什么？','If the world had a first day, what was the day before it?'],
+    ['t9','侦探也会说“我还不知道”。先记下线索，以后再猜一次。','Detectives also say “I do not know yet”. Note the clue and guess again later.'],
+    ['t10','一个好问题可以想一整年，每次想的都不一样。','A good question can last a whole year, with a new answer each time.']
   ]
 };

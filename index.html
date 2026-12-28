@@ -218,13 +218,14 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=33"></script>
-<script src="bank.js?v=33"></script>
-<script src="quest.js?v=33"></script>
-<script src="voice.js?v=33"></script>
-<script src="more.js?v=33"></script>
-<script src="challenge.js?v=33"></script>
-<script src="news.js?v=33"></script>
+<script src="pinyin.js?v=34"></script>
+<script src="bank.js?v=34"></script>
+<script src="quest.js?v=34"></script>
+<script src="voice.js?v=34"></script>
+<script src="more.js?v=34"></script>
+<script src="challenge.js?v=34"></script>
+<script src="news.js?v=34"></script>
+<script src="warm.js?v=34"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -1124,10 +1125,10 @@ function noYouTube(why, video) {
 }
 
 let run = null;   // the video being watched
-Object.assign(EN, MORE_EN, CHALLENGE_EN); Object.assign(UI, NEWS_UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
+Object.assign(EN, MORE_EN, CHALLENGE_EN, WARM_EN); Object.assign(UI, NEWS_UI, WARM_UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 33;
+const BUILD = 34;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -1155,7 +1156,7 @@ function respace(me) {   // the strip was moved in the middle of a video: what w
   me.later = false;
   const kept = me.cues.slice(0, Math.max(-1, ...me.done) + 1), from = me.last || 0, asked = kept.filter((c, i) => me.done.has(i)).map(c => c.at), old = kept.map(c => c.q).filter(Boolean);
   const ahead = (me.video.cues ? cuesFor(me.video, Math.max(0, ...asked)) : generalCues(me)).filter(c => c.at > Math.max(from + 8, Math.max(0, ...asked) + 30) && !old.includes(c.q));
-  me.cues = [...kept, ...ahead]; me.record.total = me.cues.length; drawPath();
+  me.cues = [...kept, ...withWarm(me, ahead)]; me.record.total = me.cues.length; drawPath();
 }
 function cuesFor(video, since = 0) {   // the video's own questions, and more in between where the wait would be long
   const own = ((easierLevel() && video.easier) || video.cues || []).concat((live.cues[video.id] || []).map(c => ({py: pinyin(c.q), words: {}, ...c}))).map(c => ({py: c.q && pinyin(c.q), ...c})).sort((a, b) => a.at - b.at);
@@ -1175,6 +1176,7 @@ async function openVideo(video) {
   closeVideo();
   const me = run = {video, easy: easierLevel(), cues: cuesFor(video), done: new Set(), stars: new Set(), asking: -1, last: 0, player: null, timer: 0, watched: 0, mark: 0, record: newRecord(video.reward ? {...video, title: '奖励：' + video.title} : video)};
   show('watch', video.title);
+  me.cues = withWarm(me, me.cues);
   drawPath(); drawLike(); drawTell(); idle();
   panel(false, el('h2', {textContent: '正在打开视频…'}));
   try { await loadApi(); } catch (why) { if (run === me) noYouTube(why, video); return; }
@@ -1268,8 +1270,8 @@ function panel(asking, ...nodes) {
   tell.hidden = asking || !run || !!run.quest;   // one thing at a time
   side.scrollTop = 0;
   if (screen === 'watch' && !run?.quest && getComputedStyle(side).overflowY !== 'auto') {   // stacked: the new question starts right under the video
-    const gap = side.getBoundingClientRect().top - $('screen').getBoundingClientRect().bottom;
-    if (gap < 0) scrollBy(0, gap - 12);
+    const up = () => { const gap = side.getBoundingClientRect().top - $('screen').getBoundingClientRect().bottom; if (gap < 0) scrollBy(0, gap - 12); };
+    up(); requestAnimationFrame(up);   // again once a shorter question has settled the length of the page
   }
   moreBelow();
 }
@@ -1286,6 +1288,12 @@ function ask(i) {
   else if (missed(me) && !me.easy && read(LEVEL, 'auto') === 'auto' && !me.cues[i].auto) {   // right after a miss: the easier question for this moment, if there is one
     const kind = (me.video.easier || []).find(c => c.at === me.cues[i].at);
     if (kind) me.cues[i] = {...kind};
+  }
+  if (me.cues[i].warm && !me.cues[i].q) { me.cues[i] = {...warmCue(me.cues[i].warm), at: me.cues[i].at}; warmMet(me.cues[i].warm); }
+  if (me.cues[i].knock && !me.knocked) {   // the joke first, then the question
+    me.knocked = true; me.asking = i; me.pausing = true; me.done.add(i); me.player.pauseVideo(); drawPath();
+    knockFirst((...nodes) => panel(true, ...nodes), () => ask(i), resume);
+    return;
   }
   if (me.cues[i].auto) me.cues[i] = {...nextQuestion(me.cues[i].auto, oneOf(Object.keys(LANDS)), me.keys || []), at: me.cues[i].at};
   const c = me.cues[i];
@@ -1343,7 +1351,7 @@ function ask(i) {
   const tools = el('div', {className: 'row'},
     ...replay(c.word || c.q, c.word ? EN[c.word] : c.en, k => { if (live()) k === 'en' ? answer.english++ : answer.replays++; }), help);
   const seeNext = () => requestAnimationFrame(() => goOn.isConnected && goOn.scrollIntoView({block: 'nearest'}));   // once the explanation is in, keep the button in view above the strip
-  const win = msg => { timed(); answer.result = c.type === 'choice' || c.type === 'num' ? 'right' : 'said'; answer.tries++; me.stars.add(i); settle(c, answer); gateOpened(me, c, answer.said && answer.said[answer.said.length - 1]); record(me); box.querySelectorAll('.later').forEach(b => { b.hidden = false; }); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus({preventScroll: true}); seeNext(); };
+  const win = msg => { timed(); answer.result = c.type === 'choice' || c.type === 'num' ? 'right' : 'said'; answer.tries++; me.stars.add(i); if (c.warm) warmMet(c.warm, true); settle(c, answer); gateOpened(me, c, answer.said && answer.said[answer.said.length - 1]); record(me); box.querySelectorAll('.later').forEach(b => { b.hidden = false; }); drawPath(); fb.textContent = msg; help.remove(); goOn.classList.add('go'); goOn.focus({preventScroll: true}); seeNext(); };
   const gloss = el('p', {className: 'gloss', textContent: '点有虚线的词，听一听是什么意思。'});
   const heading = el('h2');
   let rest = c.q;

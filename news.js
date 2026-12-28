@@ -3,6 +3,7 @@
    Keep it to the last few things: with every release put what is new at the front and drop the oldest. No names or results in here. */
 const NEWS_KEY = 'watch-together-news';   // {shown: highest n shown by itself, done: [ids tried]}
 const NEWS = [
+  {id: 'knock', n: 34, day: '12-28', pic: '🚪', zh: '咚咚咚！想一想的问题', en: 'Knock knock! Questions to think about', say: '视频里有时候会有一个大问题。没有对错，说你想的。', sayEn: 'Sometimes a video has a big question. There is no right or wrong. Say what you think.', go: 'knock'},
   {id: 'videos-2', n: 32, day: '12-28', pic: '🎬', zh: '新视频：小猫闯关、奇怪的食物、乐高、鹦鹉', en: 'New videos: cat challenges, strange food, Lego, parrots', say: '有“新”字的，就是你没看过的视频。', sayEn: 'Videos with this mark are ones you have not seen yet.', go: 'shelf'},
   {id: 'tell', n: 32, day: '12-28', pic: '🎤', zh: '说说这个视频', en: 'Tell about a video', say: '视频下面有三个小提示。点一点，听一听，再说一段话。', sayEn: 'Under each video there are three small hints. Tap them, listen, then tell about the video.', go: 'tell'},
   {id: 'down', n: 32, day: '12-28', pic: '⬇️', zh: '题目自己滚，视频不会跑掉', en: 'Questions scroll, the video stays', say: '下面还有字的时候，按黄色的箭头。试一试，找到小猫！', sayEn: 'When there is more below, press the yellow arrow. Try it and find the cat!', go: 'down'},
@@ -10,6 +11,7 @@ const NEWS = [
 ];
 const NEWS_UI = {
   '🆕 有什么新的': "What's new", '有什么新的？': "What's new?", '点一个，试一试。': 'Tap one and try it.', '先看视频': 'Watch videos first', '✅ 你会了！': 'You can do it!', '试下一个': 'Try the next one', '看新视频': 'See the new videos',
+  '🤔 “我”是谁？': 'Who is “me”?', '看视频的时候，慢慢想。': 'Think about it while you watch.',
   '👉 三个都点一点。': 'Tap all three.', '👉 按黄色的箭头。': 'Press the yellow arrow.', '🐱 找到我了！': 'You found me!', '👉 读线索，选一个。': 'Read the clue and pick one.', '小鸟想吃瓜子，瓜子在盒子里。': 'The bird wants seeds. The seeds are in the box.', '小鸟想吃什么？': 'What does the bird want to eat?', '瓜子': 'seeds', '帽子': 'a hat',
   '👉 再试一试：说“我喜欢小猫”。': 'Now try: say “I like kittens”.', '往下……': 'Down…', '再往下……': 'Further down…', '快到了……': 'Almost there…'
 };
@@ -36,6 +38,7 @@ function tryNews(x) {
     after.scrollIntoView({block: 'nearest'});
   };
   const TRY = {
+    knock: () => { const box = el('div'); knockFirst((...nodes) => box.replaceChildren(...nodes), () => { box.replaceChildren(el('p', {className: 'big', textContent: '🤔 “我”是谁？'}), el('p', {className: 'how', textContent: '看视频的时候，慢慢想。'})); finish(); }); return [box]; },
     shelf: () => { finish(); fb.textContent = ''; return [el('button', {type: 'button', className: 'go', textContent: '看新视频', onclick: () => { goHome(); $('shelf').scrollIntoView(); }})]; },
     tell: () => {
       const hit = new Set();
