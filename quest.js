@@ -28,6 +28,7 @@ const LANDS = {
 };
 /* A place that is not a country. facts: opened one by one, like a country's. */
 const SPOTS = {
+  habit:{zh:'每天的好习惯', en:'Good habits every day', facts:[['早上 Morning','穿衣服，吃早饭，再看视频'],['肚子 Tummy','早上先吃温热的'],['休息 Rest','平板锁上了，就玩别的']]},
   kit:{zh:'小猫厨房', en:'Cat Kitchen', facts:[['猫的舌头 Tongue','猫尝不出甜味'],['睡觉 Sleep','猫一天睡十几个小时'],['胡子 Whiskers','胡子帮猫量宽窄'],['小心 Careful','猫不能吃巧克力']],
     recipe:[['🍜','煮面条','先把水烧开，然后放面条，最后加青菜。','First boil the water, then add the noodles, and at last add the greens.'],['🥪','三明治','先拿两片面包，然后放奶酪，最后盖起来。','First take two slices of bread, then add cheese, and at last close it.']],
     joke:[['🐼','熊猫','什么猫不抓老鼠？熊猫！','Which cat does not catch mice? A panda, the “bear cat”!'],['🎆','烟花','什么花开在天上？烟花！','Which flower opens in the sky? Fireworks, the “smoke flower”!']]}
@@ -51,7 +52,7 @@ function cat(mood) {
   return `<svg viewBox="-4 -4 108 108" class="ball ${mood}"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round"><path d="M12 48L14 14 40 26zM88 48L86 14 60 26z" fill="#f0a04b"/><ellipse cx="50" cy="60" rx="43" ry="37" fill="#f0a04b"/><path d="M28 25q-4-20 12-17 10-14 20 0 16-3 12 17z" fill="#fff"/></g><ellipse cx="50" cy="73" rx="20" ry="14" fill="#fff3e0"/><path d="M46 64h8l-4 5z" fill="#c2515f"/><path d="M50 69q-6 9-12 4M50 69q6 9 12 4M4 62l18 3M4 76l18-3M96 62l-18 3M96 76l-18-3" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>${eye(32)}${eye(68)}</svg>`;
 }
 function ball(k, mood = 'calm') {   // a country as a ball with eyes; mood: calm, happy, think
-  if (k === 'kit') return cat(mood);
+  if (k === 'kit' || k === 'habit') return cat(mood);
   const id = 'ball' + (++balls), look = mood === 'think' ? -4 : 0;
   const eye = x => mood === 'happy' ? `<path d="M${x - 11} 42q11-15 22 0" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`
     : `<ellipse cx="${x}" cy="38" rx="11" ry="13" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="${x + look}" cy="${39 + look}" r="4.5" fill="#111"/>`;
@@ -60,6 +61,8 @@ function ball(k, mood = 'calm') {   // a country as a ball with eyes; mood: calm
 
 /* ---------- Words that can be tapped in any question ---------- */
 const GLOSS = {
+  '坏习惯':'a bad habit','肚子':'tummy','空空的':'empty','冰冻的':'frozen','温热的':'warm','锁上了':'is locked','洗手':'to wash hands','刷牙':'to brush teeth',
+  '好习惯':'a good habit','平板':'tablet','视频':'video','有精神':'full of energy','厕所':'bathroom',
   '鸡蛋':'eggs','面条':'noodles','饺子':'dumplings','盘子':'plates','面粉':'flour','面包':'bread','牛奶':'milk','蛋糕':'cake','分钟':'minutes','老鼠':'mice','筷子':'chopsticks','椅子':'chair','声音':'sound','客人':'guest','厨房':'kitchen','比小猫多':'more than the kitten',
   '朋友':'friends','气球':'balloons','苹果':'apples','小船':'small boats','饼干':'cookies','吃了':'ate','上午':'morning','下午':'afternoon','飞机':'airplane','汽车':'bus, car','买':'buy','付':'pay',
   '平方公里':'square kilometers','平方米':'square meters','四舍五入':'round to the nearest','百位':'hundreds place','万位':'ten-thousands place','面积':'area','周长':'distance all around','最高的山':'highest mountain','相差':'differ by','时差':'time difference','现在':'now','一共':'in total','还剩':'are left','每人':'each person','每天':'every day','每条船':'each boat','至少':'at least','平均分':'share equally','分数':'fraction','小数':'decimal','等于':'equals','一样大':'the same size','质数':'prime number','门票':'ticket','明信片':'postcard','游客':'visitors','长方形':'rectangle','宽':'width','倍':'times as much','快':'ahead','慢':'behind','公里':'kilometers','找回':'get back as change','短文':'short text','句子':'sentence','意思':'meaning','反义词':'opposite word','比喻句':'a sentence comparing two things','首都':'capital city','危险':'dangerous','顺序':'order','比赛':'game, match','博物馆':'museum','适合':'suitable for','形状':'shape','季节':'season','以前':'in the past','富有':'rich','介绍':'introduce','企鹅':'penguin','不但':'not only','而且':'but also','古老':'very old','沙漠':'desert','虽然':'although','不管':'no matter'
@@ -264,18 +267,19 @@ function plan() { const p = progress(); return ['zh', 'math', p.probe.zh || p.pr
 function openQuest(k) {
   closeVideo();
   const L = place(k);
-  const me = run = {quest: k, video: {id: 'quest-' + k, title: '环球任务：' + L.zh}, cues: [], plan: plan(), done: new Set(), stars: new Set(), asking: -1, i: -1, streak: 0, best: 0, keys: [], watched: 0, timer: 0,
+  const me = run = {quest: k, video: {id: 'quest-' + k, title: (k === 'habit' ? '习惯复习：' : '环球任务：') + L.zh}, cues: [], plan: k === 'habit' ? habitPlan() : plan(), done: new Set(), stars: new Set(), asking: -1, i: -1, streak: 0, best: 0, keys: [], watched: 0, timer: 0,
     player: {pauseVideo() {}, playVideo: () => questNext(), getDuration: () => 0, destroy() {}}, record: null};
   me.cues = me.plan.map(() => ({at: 0}));
   me.record = newRecord(me.video);
   me.touched = Date.now();
   me.timer = setInterval(() => { if (!document.hidden && Date.now() - me.touched < 120000) me.watched++; }, 1000);
-  show('watch', k === 'kit' ? L.zh : '环球任务');
+  show('watch', SPOTS[k] ? L.zh : '环球任务');
   drawPath(); drawLike(); drawCard('calm');
   EN[L.zh] = L.en;
-  panel(false, el('h2', {textContent: `欢迎来到${L.zh}！`}), el('p', {className: 'mut', textContent: `${pinyin(L.zh)} · ${L.en}`}), el('div', {className: 'pair'}, ...replay(L.zh, L.en)),
-    el('p', {style: 'margin-top:14px', textContent: '我先做给你看，然后你来试一试。做完两三题，就看视频！'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '出发！', onclick: questNext})));
-  speak(`欢迎来到${L.zh}！`);
+  const hello = k === 'habit' ? '先复习今天的好习惯！' : `欢迎来到${L.zh}！`;
+  panel(false, el('h2', {textContent: hello}), el('p', {className: 'mut', textContent: `${pinyin(L.zh)} · ${L.en}`}), el('div', {className: 'pair'}, ...replay(L.zh, L.en)),
+    el('p', {style: 'margin-top:14px', textContent: k === 'habit' ? '三个小问题，做完就可以看视频。' : '我先做给你看，然后你来试一试。做完两三题，就看视频！'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '出发！', onclick: questNext})));
+  speak(hello);
 }
 function drawCard(mood) {
   const me = run, L = place(me.quest), n = me.stars.size;
@@ -296,7 +300,7 @@ function questNext() {
   if (++me.i >= me.cues.length) { questEnd(); return; }
   const want = me.plan[me.i];
   let c;
-  if (want.branch || want.dare) c = want;
+  if (want.branch || want.dare || want.habit) c = want;
   else if (want === 'talk') c = talkCue(me.quest);
   else c = nextQuestion(want, me.quest, me.keys);
   if (c.key) me.keys.push(c.key);
@@ -305,6 +309,26 @@ function questNext() {
   drawCard('think');
   if (c.sub && !c.branch && !progress().knows[c.sub + c.sk]) demo(c, () => ask(me.i)); else ask(me.i);
 }
+/* ---------- The daily habit review ---------- */
+const HABIT = 'watch-together-habit';   // {n: reviews finished, day: the last one}
+function habitPlan() {   // the same habits every day, asked in another way each day
+  const n = read(HABIT, {}).n || 0;
+  return HABITS.map((h, k) => {
+    const [pic, q, en, o, w, wEn] = h.ask[(n + k) % h.ask.length];
+    const c = fill({pic, q, en, o, w: [w, wEn], sub: '', sk: '好习惯', t: ['想一想：这样做，身体会舒服吗？', 'Think: does this feel good for your body?'], e: ['对身体好、每天都可以做的事，就是好习惯。', 'Something that is good for you and can be done every day is a good habit.']});
+    return {...c, pics: o === GOOD ? ['👍', '👎'] : o === BAD ? ['👎', '👍'] : undefined, habit: true};
+  });
+}
+function habitEnd() {
+  const me = run, h = read(HABIT, {});
+  me.asking = -1; me.i = me.cues.length; me.record.ended = true; me.over = true;
+  keep(HABIT, {n: (h.n || 0) + (h.day === today() ? 0 : 1), day: today()});   // again on the same day: the same questions
+  record(me); drawPath(); drawCard('happy');
+  const say = '今天的好习惯复习好了！';
+  panel(false, el('h2', {textContent: '🌱 ' + say}), el('p', {textContent: '今天选一个，真的做一做。'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '🎬 去看视频', onclick: goHome})));
+  speak(say + '今天选一个，真的做一做。');
+}
+function habitDue() { return read(HABIT, {}).day !== today(); }
 function talkCue(k) {
   if (k === 'kit') return kitchenTalk();
   const L = LANDS[k], hard = progress().zh >= 3;
@@ -336,6 +360,7 @@ function challenge() {   // one more, a level up, only if the child asks for it
   questNext();
 }
 function questEnd() {
+  if (run.quest === 'habit') { habitEnd(); return; }
   const me = run, L = place(me.quest), p = progress(), got = me.stars.size;
   me.asking = -1; me.i = me.cues.length; me.record.ended = true;
   me.over = true;

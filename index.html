@@ -136,7 +136,7 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
   <button id="nav" type="button">家长 Parents</button>
 </header>
 <main>
-  <section id="home"><h2 class="sub" id="task"></h2><div class="lands" id="lands"></div><div class="row"><button type="button" id="more">更多国家</button></div><h2 class="sub">看视频</h2><div id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
+  <section id="home"><div class="row" style="margin:0 0 14px"><button type="button" class="go" id="habit">🌱 复习好习惯</button></div><h2 class="sub" id="task"></h2><div class="lands" id="lands"></div><div class="row"><button type="button" id="more">更多国家</button></div><h2 class="sub">看视频</h2><div id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
 
   <section id="watch" class="watch" hidden>
     <div class="screen" id="screen"></div>
@@ -181,10 +181,10 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=26"></script>
-<script src="bank.js?v=26"></script>
-<script src="quest.js?v=26"></script>
-<script src="more.js?v=26"></script>
+<script src="pinyin.js?v=27"></script>
+<script src="bank.js?v=27"></script>
+<script src="quest.js?v=27"></script>
+<script src="more.js?v=27"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -872,7 +872,7 @@ const EN = {
 const UI = {
   '一起看': 'Watch together', '⬅ 返回': 'fǎnhuí · Back', '看视频': 'Watch a video', '更多国家': 'More countries', '少一点': 'Show fewer', '环球任务': 'World quest', '小猫厨房': 'Cat Kitchen',
   '今天的任务：选一个地方，答两三题，就看视频。': 'Today: pick a place, answer 2 or 3 questions, then watch a video.', '✅ 今天的任务完成了！想玩可以再选一个。': 'Today’s quest is done! Pick another if you like.',
-  '我先做给你看，然后你来试一试。做完两三题，就看视频！': 'I show you first, then you try. After 2 or 3 questions, a video!', '出发！': 'chūfā · Go!', '👀 看我做': 'Watch me', '🤝 一起做': 'Let’s do it together',
+  '我先做给你看，然后你来试一试。做完两三题，就看视频！': 'I show you first, then you try. After 2 or 3 questions, a video!', '🌱 复习好习惯': 'Review good habits', '先复习今天的好习惯！': 'First, today’s good habits!', '三个小问题，做完就可以看视频。': 'Three small questions, then you can watch videos.', '🌱 今天的好习惯复习好了！': 'Good habits done for today!', '今天选一个，真的做一做。': 'Pick one today and really do it.', '🎬 去看视频': 'Go to the videos', '✅ 好习惯复习过了': 'Good habits done', '出发！': 'chūfā · Go!', '👀 看我做': 'Watch me', '🤝 一起做': 'Let’s do it together',
   '下一步': 'xià yí bù · Next', '我们一起做': 'yìqǐ zuò · Do it together', '我来试一试': 'shì yi shì · Let me try', '我自己来': 'zìjǐ lái · I’ll do it myself', '下一题': 'xià yì tí · Next question', '继续看': 'jìxù kàn · Keep watching', '我看懂了': 'kàn dǒng le · I get it',
   '我不懂': 'bù dǒng · I don’t understand', '还是不懂': 'hái bù dǒng · Still don’t get it', '给我提示': 'tíshì · Give me a hint', '去掉一个': 'Take one away', '我说好了': 'shuō hǎo le · I said it', '确定': 'quèdìng · OK',
   '① 按数字': '① Press the numbers', '② 按“确定”': '② Now press OK', '👉 点一点你的答案。': 'Tap your answer.', '看答案': 'Show the answer', '再来一个': 'One more', '👉 先点一张图，听一听，跟着说。再按下面的按钮。': 'Tap a picture, listen, and say it too. Then press “I said it”.', '👉 大声说出来，再按下面的按钮。': 'Say it out loud. Then press “I said it”.',
@@ -892,7 +892,7 @@ const gloze = node => {   // put the English on every label the page shows
   }
 };
 new MutationObserver(list => { for (const m of list) if (m.target.nodeType === 1) gloze(m.target); }).observe(document.body, {childList: true, subtree: true});
-const IDEA_NAMES = {算式: '💡 小窍门 Trick', 数字: '🔢 数字窍门 Number trick', 字词: '🖌️ 汉字小秘密 Word secret', 知识: '😮 你知道吗？ Did you know?', 谜语: '🕵️ 猜一猜 Riddle', 笑话: '😂 讲笑话 Joke', 想想: '💭 想一想 What do you think?'};
+const IDEA_NAMES = {算式: '💡 小窍门 Trick', 数字: '🔢 数字窍门 Number trick', 字词: '🖌️ 汉字小秘密 Word secret', 知识: '😮 你知道吗？ Did you know?', 谜语: '🕵️ 猜一猜 Riddle', 笑话: '😂 讲笑话 Joke', 习惯: '🌱 好习惯 Good habit', 想想: '💭 想一想 What do you think?'};
 const PRAISE = {
   first: ['一次就答对，看得真仔细！', '答对了！你听懂了。', '答对了，真专心！'],
   again: ['再试一次就对了，没有放弃，真好！', '找到了！多想一想就会了。'],
@@ -1084,7 +1084,7 @@ let run = null;   // the video being watched
 Object.assign(EN, MORE_EN); Object.assign(UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 26;
+const BUILD = 27;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -1329,7 +1329,7 @@ function ask(i) {
         if (o === right) {
           box.querySelectorAll('.pick').forEach(x => { x.disabled = true; });
           const praise = pick(answer.tries ? PRAISE.again : PRAISE.first);
-          b.classList.add('right'); win(praise); explain(c.why); speak(praise + (c.pictures ? '' : right + '。') + (c.why || '')); teach();
+          b.classList.add('right'); win(praise); explain(c.why); speak(praise + (c.pictures ? '' : right + '。') + (c.why || '')); if (c.habit) sayEn(EN[c.why], true); else teach();
         } else { timed(); answer.result = 'wrong'; answer.tries++; answer.wrong.push(o); settle(c, answer); record(me); b.disabled = true; fb.textContent = '没关系，再想一想。'; explain(c.tip); if (c.sub && answer.tries === 1) more.append(example(c)); speak('没关系，再想一想。' + (c.tip || '')); }
       };
       if (c.pictures) { b.classList.add('big'); box.append(el('div', {className: 'opt'}, b)); return; }
@@ -1370,7 +1370,7 @@ function ask(i) {
   nodes.push(fb, more, el('div', {className: 'row'}, goOn));
   panel(true, ...nodes);
   speak(c.type === 'say' ? c.q + c.word : c.q, .75);
-  if (c.sub === 'math' || c.type !== 'choice') sayEn(c.en, true);   // math is not a reading test
+  if (c.sub === 'math' || c.habit || c.type !== 'choice') sayEn(c.en, true);   // math is not a reading test
   if (c.type === 'num' && read(KEYS, 0) < 4) { keep(KEYS, read(KEYS, 0) + 1); sayEn('Press the numbers. Then press OK.', true); }
   if (c.type === 'choice' && !c.mute && !c.pictures) speak([...box.querySelectorAll('.pick')].map(b => b.dataset.o + '？').join(''), .7, 'zh-CN', true);
 }
@@ -1424,6 +1424,8 @@ function goHome() {
   const row = (name, list, again) => list.length ? [el('h2', {className: 'sub', textContent: name}), el('div', {className: 'swipe'}, ...[...list.filter(v => !dull(v)), ...list.filter(dull)].map(v => card(v, again)))] : [];
   const back = Object.keys(s).map(byId).filter(v => v && !dull(v) && Date.now() - s[v.id].last > 20 * 3600e3).sort((a, b) => s[a.id].last - s[b.id].last || s[a.id].n - s[b.id].n).slice(0, 6);   // not again on the same day, longest ago first
   $('shelf').replaceChildren(...row('🔁 又见面了', back, true), ...SETS.flatMap(x => row(x.name, x.ids.map(byId).filter(Boolean))), ...row('➕ 家长加的', all.filter(v => !grouped.has(v.id))));
+  $('habit').className = habitDue() ? 'go' : '';
+  $('habit').textContent = habitDue() ? '🌱 复习好习惯' : '✅ 好习惯复习过了';
   $('lands').replaceChildren(...questShelf());
   show('home', '一起看');
   freshen();
@@ -1457,7 +1459,10 @@ $('passform').onsubmit = e => { e.preventDefault(); savePass($('pass').value.tri
 const drawOften = () => { const o = often(); $('often').value = OFTEN.indexOf(o); $('oftenOut').textContent = o.zh; $('oftenOut').append(el('br'), o.en); };
 $('often').oninput = e => { keep(FREQ, +e.target.value); drawOften(); respace(run); if (screen === 'home') goHome(); };
 drawOften();
-goHome(); send(); checkLive(); setInterval(checkLive, 45000);
+$('habit').onclick = () => openQuest('habit');
+const habitsFirst = () => { if (screen === 'home' && !run && habitDue()) openQuest('habit'); };   // each day the page opens with the habit review
+goHome(); habitsFirst(); send(); checkLive(); setInterval(checkLive, 45000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) habitsFirst(); });   // left open overnight
 </script>
 </body>
 </html>
