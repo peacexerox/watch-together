@@ -325,7 +325,7 @@ function habitEnd() {
   keep(HABIT, {n: (h.n || 0) + (h.day === today() ? 0 : 1), day: today()});   // again on the same day: the same questions
   record(me); drawPath(); drawCard('happy');
   const say = '今天的好习惯复习好了！';
-  panel(false, el('h2', {textContent: '🌱 ' + say}), el('p', {textContent: '今天选一个，真的做一做。'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '🎬 去看视频', onclick: goHome})));
+  panel(false, el('h2', {textContent: '🌱 ' + say}), el('p', {textContent: '今天选一个，真的做一做。'}), el('div', {className: 'row'}, el('button', {type: 'button', className: 'go', textContent: '🎬 去看视频', onclick: () => { goHome(); newsFirst(); }})));
   speak(say + '今天选一个，真的做一做。');
 }
 function habitDue() { return read(HABIT, {}).day !== today(); }

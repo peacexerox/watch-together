@@ -2,6 +2,16 @@
    SETS is the order on the shelf: inside a group, later videos come back to words and facts from earlier ones. */
 const SETS = [
  {
+  "name": "🪄 把奇怪的食物做出来",
+  "ids": [
+   "QkYm02MRCc0",
+   "UgpO9Nt5Zb8",
+   "deG6Jb5eTq0",
+   "78041vGgzco",
+   "saBHC5RQsis"
+  ]
+ },
+ {
   "name": "🐱 猫",
   "ids": [
    "_l96FOtqg0Y",
@@ -41,8 +51,7 @@ const SETS = [
    "JtP4qPzvlxw",
    "97Z6E9Zk43I",
    "zik4NhThiSc",
-   "1RMKR8h03iw",
-   "QkYm02MRCc0"
+   "1RMKR8h03iw"
   ]
  },
  {
@@ -84,13 +93,17 @@ const SETS = [
  }
 ];
 /* The newest videos, best first. They stand in the top row and wear a mark until they are opened on this device. Older ones drop out of this list with a later release. */
-const NEW_VIDEOS = ['sTqvRmSwaTo', 'YFXBhV_ou4s', 'exgV10hRrtA', 'J_dEbfzXSn4', 'D-aSjJ751OQ', '0hw8FB2f6p0', 'gZBh00N5Qp0', 'EC1xXS-RqIA', 'NJ9Z6mSIMXk', '2lgWcGIoSVA'];
-const SETS_EN = {"🗾 去旅行": "🗾 Travel", "🆕 新视频": "🆕 New videos", "🐱 猫": "🐱 Cats", "🍭 糖和冰": "🍭 Sugar and ice", "🥟 做吃的": "🥟 Making food", "🦜 鸟": "🦜 Birds", "🎨 画画和手工": "🎨 Drawing and making", "📖 故事和谜语": "📖 Stories and riddles"};
+const NEW_VIDEOS = ['sTqvRmSwaTo', 'UgpO9Nt5Zb8', 'saBHC5RQsis', '78041vGgzco', 'deG6Jb5eTq0', 'YFXBhV_ou4s', 'exgV10hRrtA', 'J_dEbfzXSn4', 'D-aSjJ751OQ', '0hw8FB2f6p0', 'gZBh00N5Qp0', 'EC1xXS-RqIA', 'NJ9Z6mSIMXk', '2lgWcGIoSVA'];
+const SETS_EN = {"🪄 把奇怪的食物做出来": "🪄 Strange food made for real", "🗾 去旅行": "🗾 Travel", "🆕 新视频": "🆕 New videos", "🐱 猫": "🐱 Cats", "🍭 糖和冰": "🍭 Sugar and ice", "🥟 做吃的": "🥟 Making food", "🦜 鸟": "🦜 Birds", "🎨 画画和手工": "🎨 Drawing and making", "📖 故事和谜语": "📖 Stories and riddles"};
 /* Asked first when a video that was already watched comes back. */
 const REMEMBER = {"at": 9, "type": "talk", "pic": "🧠", "q": "这个视频你看过。你还记得什么？", "en": "You have seen this video before. What do you remember?", "words": {"看过": "kànguo · have seen", "记得": "jìde · remember"}, "easy": "里面有谁？他们做了什么？", "tip": "可以这样说：我记得……", "ideas": [["👀", "有谁", "我记得里面有……"], ["🎬", "做什么", "我记得他们在……"], ["⭐", "最好看的", "我记得最好看的是……"]]};
 /* The returning row starts from these, which were on the shelf before; after that each device adds what it plays to the end. */
 const SEEN_FIRST = ['RAmZ2C-C8v8', '_l96FOtqg0Y', 'g9Gj8JE72O4', 'QkYm02MRCc0', 'JtP4qPzvlxw', '7W7hEUGtv4U', 'Dx02-f2yiS0'];
 const MORE = [
+  {"id": "UgpO9Nt5Zb8", "title": "把奇怪的食物做出来 AI Foods Made Real", "cues": [{"at": 90, "type": "talk", "pic": "😮", "q": "你见过最奇怪的食物是什么？", "en": "What is the strangest food you have ever seen?", "words": {"见过": "jiàn guo · have seen", "奇怪": "qí guài · strange"}, "easy": "它是什么颜色？什么样子？", "tip": "可以这样说：我见过……，它……", "ideas": [["🍞", "蓝面包", "我见过蓝色的面包，它看起来很好玩。"], ["🍦", "冰淇淋", "我见过很长很长的冰淇淋，它快要倒了。"]], "why": "说出颜色和样子，别人就能想出来。"}, {"at": 300, "type": "choice", "pic": "💻", "q": "电脑画的食物很漂亮，（　）不一定能吃。哪个词最合适？", "en": "Food drawn by a computer is pretty, (   ) you may not be able to eat it. Which word fits best?", "words": {"电脑": "diàn nǎo · computer", "不一定": "bù yí dìng · not necessarily"}, "easy": "前面是好的，后面变了。", "options": ["但是", "所以", "因为"], "tip": "两句话的意思不一样，用哪个词？", "why": "“但是”告诉我们，后面的意思变了。"}, {"at": 560, "type": "choice", "pic": "🍔", "q": "想让面包变成红色，可以放什么？", "en": "To make bread red, what could you put in?", "words": {"变成": "biàn chéng · turn into"}, "easy": "什么东西本来就是红色的？", "options": ["红色的果汁", "白糖", "清水"], "tip": "找一找颜色。", "why": "红色的果汁会把面包染红。"}, {"at": 820, "type": "choice", "pic": "✨", "q": "“亮晶晶”是什么样子？", "en": "What does “亮晶晶” look like?", "words": {"样子": "yàng zi · look"}, "easy": "想一想星星和宝石。", "options": ["像星星一样亮", "像晚上一样黑", "像石头一样重"], "tip": "“亮”就是有光。", "why": "亮晶晶，就是亮亮的，会发光。"}, {"at": 1080, "type": "choice", "pic": "⏱️", "q": "做一个汉堡用 25 分钟。做 3 个一共用多少分钟？", "en": "One burger takes 25 minutes. How many minutes do 3 take altogether?", "words": {"一共": "yí gòng · altogether"}, "easy": "3 个 25 是多少？", "options": ["75 分钟", "50 分钟", "28 分钟"], "tip": "先算两个：25 加 25 等于 50。", "why": "25 × 3 = 75，一共 75 分钟。"}, {"at": 1340, "type": "talk", "pic": "⚖️", "q": "电脑画的食物和真的食物，你更喜欢哪个？为什么？", "en": "Food drawn by a computer or real food: which do you like more? Why?", "words": {"更": "gèng · more"}, "easy": "哪个好看？哪个能吃？", "tip": "可以这样说：我更喜欢……，因为……", "ideas": [["🍽️", "真的", "我更喜欢真的，因为真的可以吃。"], ["💻", "画的", "我更喜欢画的，因为它更漂亮。"]], "why": "两个都有好的地方，说出原因最重要。"}]},
+  {"id": "deG6Jb5eTq0", "title": "试做网上的甜点 Viral Desserts", "cues": [{"at": 70, "type": "choice", "pic": "🌈", "q": "彩虹蛋糕像彩虹一样。彩虹有几种颜色？", "en": "A rainbow cake is like a rainbow. How many colors has a rainbow?", "words": {"彩虹": "cǎi hóng · rainbow", "颜色": "yán sè · color"}, "easy": "红、橙、黄、绿……后面还有吗？", "options": ["七种", "三种", "十种"], "tip": "红橙黄绿蓝……再数一数。", "why": "彩虹有七种颜色：红、橙、黄、绿、青、蓝、紫。"}, {"at": 260, "type": "talk", "pic": "🍰", "q": "你吃过最好吃的甜点是什么？什么味道？", "en": "What is the best dessert you have eaten? What did it taste like?", "words": {"甜点": "tián diǎn · dessert", "味道": "wèi dào · taste"}, "easy": "软软的，还是脆脆的？", "tip": "可以这样说：我吃过……，它的味道……", "ideas": [["🍓", "糖葫芦", "我吃过糖葫芦，外面脆脆的，里面酸酸的。"], ["🍰", "蛋糕", "我吃过草莓蛋糕，软软的，很甜。"]], "why": "外面、里面都说到了，真清楚！"}, {"at": 450, "type": "choice", "pic": "🥚", "q": "一个蛋糕有 6 层，每层用 2 个鸡蛋。一共用几个鸡蛋？", "en": "A cake has 6 layers, and each layer takes 2 eggs. How many eggs altogether?", "words": {"层": "céng · layer", "一共": "yí gòng · altogether"}, "easy": "6 个 2 是多少？", "options": ["12 个", "8 个", "4 个"], "tip": "用乘法：6 乘 2。", "why": "6 × 2 = 12，一共用 12 个。"}, {"at": 650, "type": "choice", "pic": "🔁", "q": "第一次没有做好，应该怎么办？", "en": "It did not turn out well the first time. What should you do?", "words": {"应该": "yīng gāi · should"}, "easy": "怎样下一次会更好？", "options": ["找到原因，再试一次", "把厨房弄乱", "以后都不做了"], "tip": "会做饭的人，也有做坏的时候。", "why": "找到原因，再试一次，就会越来越好。"}, {"at": 840, "type": "talk", "pic": "👩‍🍳", "q": "你想自己做哪一种甜点？为什么？", "en": "Which dessert would you like to make yourself? Why?", "words": {"自己": "zì jǐ · yourself"}, "easy": "你会做给谁吃？", "tip": "可以这样说：我想做……，因为……", "ideas": [["👨‍👩‍👧", "给家人", "我想做彩虹蛋糕，因为家人会很高兴。"], ["🍪", "饼干", "我想做饼干，因为我会一点点。"]], "why": "自己做的，最好吃！"}]},
+  {"id": "78041vGgzco", "title": "把动画里的食物做出来 Cartoon Foods Made Real", "cues": [{"at": 70, "type": "talk", "pic": "📺", "q": "你在动画片里看过什么好吃的？", "en": "What tasty food have you seen in a cartoon?", "words": {"动画片": "dòng huà piàn · cartoon"}, "easy": "谁在吃？吃的是什么？", "tip": "可以这样说：我看过……", "ideas": [["🍪", "饼干", "我看过会跑的饼干。"], ["🍕", "披萨", "我看过很大很大的披萨。"]], "why": "动画里的食物，什么样子都可以有。"}, {"at": 260, "type": "choice", "pic": "🧃", "q": "果汁冻一个晚上，会变成什么？", "en": "What does juice turn into when it freezes overnight?", "words": {"果汁": "guǒ zhī · juice", "冻": "dòng · freeze"}, "easy": "水冻了，会变成冰。果汁呢？", "options": ["冰棒", "热汤", "面包"], "tip": "夏天常常吃，冷冷的，甜甜的。", "why": "果汁冻硬了，就是冰棒。"}, {"at": 450, "type": "choice", "pic": "🔥", "q": "棉花糖烤一烤，会怎么样？", "en": "What happens when you toast a marshmallow?", "words": {"棉花糖": "mián huā táng · marshmallow", "烤": "kǎo · toast, bake"}, "easy": "它热了以后，还硬吗？", "options": ["变得很软", "变成冰", "变成石头"], "tip": "糖遇到热，会怎么样？", "why": "棉花糖烤热了，里面会变得又软又黏。"}, {"at": 650, "type": "choice", "pic": "🎭", "q": "动画里的食物不能吃，（　）她做的可以吃。哪个词最合适？", "en": "The food in the cartoon cannot be eaten, (   ) the food she made can. Which word fits best?", "words": {"可以": "kě yǐ · can"}, "easy": "前面不能，后面可以，变了。", "options": ["但是", "所以", "如果"], "tip": "意思变了，用哪个词？", "why": "前面和后面不一样，用“但是”。"}, {"at": 860, "type": "talk", "pic": "🔍", "q": "动画里的和真的有什么不一样？用“……比……更……”说一说。", "en": "How is the real one different from the cartoon? Use “… is more … than …”.", "words": {"比": "bǐ · than", "更": "gèng · more"}, "easy": "哪个更大？哪个更好看？", "tip": "可以这样说：真的比动画里的更……", "ideas": [["😋", "香", "真的比动画里的更香。"], ["🎨", "漂亮", "动画里的比真的更漂亮。"]], "why": "用“比”，就能说清楚哪里不一样。"}]},
+  {"id": "saBHC5RQsis", "title": "动画里的家常菜 Studio Ghibli Food", "cues": [{"at": 80, "type": "choice", "pic": "🥢", "q": "吃面的时候，筷子用来做什么？", "en": "When you eat noodles, what are chopsticks for?", "words": {"筷子": "kuài zi · chopsticks"}, "easy": "面条怎么放进嘴里？", "options": ["夹面条", "喝汤", "切肉"], "tip": "喝汤用勺子，切肉用刀。", "why": "用筷子夹面条，用勺子喝汤。"}, {"at": 280, "type": "choice", "pic": "🍜", "q": "面条很烫，吃以前先做什么？", "en": "The noodles are very hot. What do you do before eating?", "words": {"烫": "tàng · very hot", "以前": "yǐ qián · before"}, "easy": "怎么让它凉一点？", "options": ["吹一吹", "一口吃完", "把手放进去"], "tip": "嘴巴可以帮忙。", "why": "先吹一吹，等它凉一点再吃。"}, {"at": 500, "type": "choice", "pic": "🍪", "q": "盘子里有 4 排饼干，每排 6 个。吃了 5 个，还剩几个？", "en": "There are 4 rows of 6 cookies. 5 are eaten. How many are left?", "words": {"每排": "měi pái · each row", "还剩": "hái shèng · are left"}, "easy": "先算一共有几个，再减去吃了的。", "options": ["19 个", "24 个", "29 个"], "tip": "4 个 6 是几？再减 5。", "why": "4 × 6 = 24，24 − 5 = 19。"}, {"at": 760, "type": "choice", "pic": "🍳", "q": "炸东西的时候，为什么要站远一点？", "en": "When frying food, why stand a little further away?", "words": {"炸": "zhá · deep-fry", "站": "zhàn · stand"}, "easy": "锅里的油是热的，还是冷的？", "options": ["热油会跳出来", "油会唱歌", "油很冷"], "tip": "你听，锅里有声音！", "why": "热油会跳出来，会烫到手，所以要站远一点。"}, {"at": 1020, "type": "talk", "pic": "🏡", "q": "如果请朋友来吃饭，你会做什么？", "en": "If you invited a friend to eat, what would you make?", "words": {"如果": "rú guǒ · if", "请": "qǐng · invite"}, "easy": "你会做什么？朋友喜欢吃什么？", "tip": "可以这样说：我会先做……，再做……", "ideas": [["🍜", "面条", "我会先煮面条，再放一个鸡蛋。"], ["🍪", "饼干", "我会先做饼干，再放上果酱。"]], "why": "有好吃的，也有好朋友，真幸福！"}]},
   {"id": "YFXBhV_ou4s", "title": "东京的一天 A Day in Tokyo", "cues": [{"at": 70, "type": "choice", "pic": "👘", "q": "和服是哪个国家的传统衣服？", "en": "Which country’s traditional clothes are kimono?", "words": {"和服": "hé fú · kimono", "传统": "chuán tǒng · traditional"}, "easy": "他们今天在哪个国家玩？", "options": ["日本", "法国", "巴西"], "tip": "东京也在这个国家。", "why": "和服是日本的传统衣服。"}, {"at": 190, "type": "talk", "pic": "🍡", "q": "你想先吃哪一种小吃？为什么？", "en": "Which snack would you eat first? Why?", "words": {"小吃": "xiǎo chī · snack"}, "easy": "你喜欢甜的，还是咸的？", "tip": "可以这样说：我想先吃……，因为……", "ideas": [["🍡", "丸子", "我想先吃丸子，因为它有三种颜色。"], ["🍦", "冰淇淋", "我想先吃抹茶冰淇淋，因为我喜欢甜的。"]], "why": "说出原因，别人就更懂你。"}, {"at": 330, "type": "choice", "pic": "🏮", "q": "在寺庙里参观，应该怎么说话？", "en": "How should you talk when visiting a temple?", "words": {"寺庙": "sì miào · temple", "参观": "cān guān · visit"}, "easy": "那里很安静，很多人在想心事。", "options": ["小声说话", "大声喊叫", "一直唱歌"], "tip": "想一想，在图书馆怎么说话？", "why": "小声说话，是尊重别人。"}, {"at": 460, "type": "talk", "pic": "🎋", "q": "抽签的结果不好，你会怎么想？", "en": "The fortune slip is not a good one. What would you think?", "words": {"抽签": "chōu qiān · draw a fortune slip", "结果": "jié guǒ · result"}, "easy": "你会难过吗？还是笑一笑？", "tip": "可以这样说：没关系，……", "ideas": [["😄", "笑一笑", "没关系，这只是玩一玩。"], ["💪", "再试试", "没关系，我可以自己努力。"]], "why": "签只是好玩，努力要靠自己。"}, {"at": 600, "type": "talk", "pic": "📝", "q": "他们今天做了什么？用“先……，然后……，最后……”说一说。", "en": "What did they do today? Use “first…, then…, last…”.", "words": {"先": "xiān · first", "然后": "rán hòu · then", "最后": "zuì hòu · last"}, "easy": "第一件事是什么？后来呢？", "tip": "可以这样说：先……，然后……，最后……", "ideas": [["👘", "穿和服", "他们先穿和服，然后吃小吃，最后抽签。"]], "why": "按顺序说，别人一听就明白。"}]},
   {"id": "0hw8FB2f6p0", "title": "冰淇淋大集合 Ice Cream Delights", "cues": [{"at": 60, "type": "choice", "pic": "🍦", "q": "冰淇淋放在太阳下面，会怎么样？", "en": "What happens to ice cream left in the sun?", "words": {"太阳": "tài yáng · sun"}, "easy": "太阳很热，冰淇淋很冷。", "options": ["会化掉", "会变大", "会变硬"], "tip": "冰遇到热，会变成水。", "why": "太热了，冰淇淋会化掉，要快一点吃！"}, {"at": 200, "type": "talk", "pic": "😋", "q": "你最喜欢什么味道的冰淇淋？为什么？", "en": "Which ice cream flavor do you like best? Why?", "words": {"味道": "wèi dào · flavor"}, "easy": "水果的，还是巧克力的？", "tip": "可以这样说：我最喜欢……味的，因为……", "ideas": [["🍓", "草莓", "我最喜欢草莓味的，因为它又酸又甜。"], ["🍫", "巧克力", "我最喜欢巧克力味的，因为它很香。"], ["🍵", "抹茶", "我最喜欢抹茶味的，因为它有一点苦。"]], "why": "“又酸又甜”是说两种味道都有。"}, {"at": 340, "type": "choice", "pic": "🍨", "q": "一盒冰淇淋有 12 个球，4 个人平分。每个人吃几个？", "en": "One box has 12 scoops, shared equally by 4 people. How many does each person eat?", "words": {"平分": "píng fēn · share equally"}, "easy": "把 12 个分成 4 份。", "options": ["3 个", "4 个", "8 个"], "tip": "4 乘几等于 12？", "why": "12 ÷ 4 = 3，每个人 3 个。"}, {"at": 480, "type": "choice", "pic": "🔥", "q": "炸冰淇淋外面是热的，里面（　）是冰的。哪个词最合适？", "en": "Fried ice cream is hot outside, (   ) it is icy inside. Which word fits best?", "words": {"外面": "wài miàn · outside", "里面": "lǐ miàn · inside"}, "easy": "外面和里面不一样，让人想不到。", "options": ["却", "就", "才"], "tip": "后面的事让人想不到，用哪个词？", "why": "“却”告诉我们：里面和外面不一样。"}, {"at": 690, "type": "talk", "pic": "👩‍🍳", "q": "如果你来做冰淇淋，你会放什么？", "en": "If you made ice cream, what would you put in it?", "words": {"如果": "rú guǒ · if"}, "easy": "放水果，还是放饼干？", "tip": "可以这样说：我会放……，还会放……", "ideas": [["🍪", "饼干", "我会放饼干，还会放草莓。"], ["🥭", "芒果", "我会放芒果，还会放牛奶。"]], "why": "听起来真好吃！"}]},
   {"id": "exgV10hRrtA", "title": "谁能打开机关？Parrot Puzzle", "cues": [{"at": 60, "type": "choice", "pic": "🦜", "q": "鹦鹉用什么来拿东西？", "en": "What do parrots use to pick things up?", "words": {"鹦鹉": "yīng wǔ · parrot", "拿": "ná · hold, pick up"}, "easy": "它没有手，看看它的脸和脚。", "options": ["嘴巴和爪子", "翅膀", "尾巴"], "tip": "它站在树上，用什么抓住树枝？", "why": "鹦鹉的嘴巴和爪子都很灵活。"}, {"at": 200, "type": "talk", "pic": "🤔", "q": "有的鹦鹉会打开，有的不会。你觉得为什么？", "en": "Some parrots can open it and some cannot. Why do you think so?", "words": {"有的": "yǒu de · some"}, "easy": "它们都学过吗？都试过吗？", "tip": "可以这样说：我觉得是因为……", "ideas": [["👀", "看别人", "我觉得是因为它看过别的鹦鹉做。"], ["🔁", "试得多", "我觉得是因为它试了很多次。"]], "why": "科学家也是先猜一猜，再去看一看。"}, {"at": 350, "type": "choice", "pic": "📦", "q": "它试了很多次，（　）打开了盒子。哪个词最合适？", "en": "It tried many times and (   ) opened the box. Which word fits best?", "words": {"试": "shì · try", "盒子": "hé zi · box"}, "easy": "等了很久，好事来了。", "options": ["终于", "可是", "因为"], "tip": "很久以后做到了，用哪个词？", "why": "“终于”是说，努力了很久，做到了。"}, {"at": 500, "type": "choice", "pic": "🌟", "q": "学一个新本领，最好的办法是什么？", "en": "What is the best way to learn a new skill?", "words": {"本领": "běn lǐng · skill", "办法": "bàn fǎ · way"}, "easy": "第一次不会，怎么办？", "options": ["多练习几次", "马上放弃", "等别人来做"], "tip": "鹦鹉是怎么学会的？", "why": "多练习几次，就会越来越熟。"}, {"at": 650, "type": "choice", "pic": "🔢", "q": "每个机关试 7 次，一共有 4 个机关。要试多少次？", "en": "Each puzzle takes 7 tries, and there are 4 puzzles. How many tries is that?", "words": {"机关": "jī guān · puzzle lock", "一共": "yí gòng · altogether"}, "easy": "4 个 7 是多少？", "options": ["28 次", "11 次", "24 次"], "tip": "用乘法：7 乘 4。", "why": "7 × 4 = 28，要试 28 次。"}, {"at": 800, "type": "talk", "pic": "🚲", "q": "你学会过什么很难的事？怎么学会的？", "en": "What hard thing have you learned to do? How did you learn it?", "words": {"学会": "xué huì · learn to do"}, "easy": "骑车？游泳？做饭？", "tip": "可以这样说：我学会了……，因为我……", "ideas": [["🍜", "煮面", "我学会了煮面，因为我试了好几次。"], ["🚲", "骑车", "我学会了骑车，因为我每天练习。"]], "why": "你和鹦鹉一样，不放弃！"}, {"at": 930, "type": "talk", "pic": "💬", "q": "鹦鹉为什么能打开盒子？用“因为……，所以……”说一说。", "en": "Why can the parrot open the box? Use “because…, so…”.", "words": {"因为": "yīn wèi · because", "所以": "suǒ yǐ · so"}, "easy": "它聪明吗？它试了几次？", "tip": "可以这样说：因为它……，所以它……", "ideas": [["🧠", "聪明", "因为它很聪明，所以它能打开盒子。"], ["💪", "不放弃", "因为它不放弃，所以它打开了盒子。"]], "why": "先说原因，再说结果，很清楚！"}]},
@@ -129,6 +142,124 @@ const MORE = [
   {"id": "Ll-n4rHfOyo", "fresh": true, "title": "画蛇添足 Drawing Feet on a Snake", "cues": [{"at": 50, "type": "choice", "test": true, "pic": "🐍", "q": "“画蛇添足”是说一个人怎么样？", "en": "What does “huà shé tiān zú” say about a person?", "words": {"画蛇添足": "huà shé tiān zú · draw feet on a snake"}, "easy": "蛇有脚吗？", "options": ["做了多余的事", "画得最漂亮", "跑得最快"], "tip": "画好了，又多画了几笔。", "why": "蛇没有脚，添上脚就不对了。"}, {"at": 98, "type": "talk", "pic": "🎨", "q": "你画画的时候，怎么知道已经画好了？", "en": "When you draw, how do you know it is finished?", "words": {"画画": "huà huà · draw", "已经": "yǐjīng · already"}, "easy": "看一看，还少什么吗？", "tip": "可以这样说：我觉得……，就画好了。", "ideas": [["👀", "看一看", "我看一看，什么都不少，就画好了。"], ["🌈", "有颜色", "都有颜色了，就画好了。"], ["😊", "喜欢", "我自己喜欢了，就画好了。"]]}], "easier": [{"at": 50, "type": "say", "pic": "🐍", "q": "跟我说这个词。", "en": "Say this word with me: snake", "word": "蛇", "words": {"跟我说": "gēn wǒ shuō · say it with me", "词": "cí · word"}, "easy": "先听一听，再大声说：蛇。", "why": "可以这样用：蛇没有脚。"}, {"at": 98, "type": "talk", "pic": "🎨", "q": "你画画的时候，怎么知道已经画好了？", "en": "When you draw, how do you know it is finished?", "words": {"画画": "huà huà · draw", "已经": "yǐjīng · already"}, "easy": "看一看，还少什么吗？", "tip": "可以这样说：我觉得……，就画好了。", "ideas": [["👀", "看一看", "我看一看，什么都不少，就画好了。"], ["🌈", "有颜色", "都有颜色了，就画好了。"], ["😊", "喜欢", "我自己喜欢了，就画好了。"]]}]}
 ];
 const MORE_EN = {
+ "因为": "because",
+ "可以这样说：我想把果酱放在……上。": "You could say: I would put the jam on …",
+ "我想把果酱放在面包上。": "I would put the jam on bread.",
+ "我想把果酱放在冰淇淋上。": "I would put the jam on ice cream.",
+ "“把”字句，你会用了！": "You can use a “把” sentence!",
+ "它是什么颜色？什么样子？": "What color was it? What did it look like?",
+ "可以这样说：我见过……，它……": "You could say: I have seen …, it …",
+ "我见过蓝色的面包，它看起来很好玩。": "I have seen blue bread, and it looks fun.",
+ "我见过很长很长的冰淇淋，它快要倒了。": "I have seen a very, very tall ice cream, and it was about to fall.",
+ "说出颜色和样子，别人就能想出来。": "Say the color and the shape, and others can picture it.",
+ "前面是好的，后面变了。": "The first part is good, then it changes.",
+ "但是": "but",
+ "所以": "so",
+ "两句话的意思不一样，用哪个词？": "The two parts disagree: which word?",
+ "“但是”告诉我们，后面的意思变了。": "“但是” tells us the meaning turns around.",
+ "什么东西本来就是红色的？": "Which of these is red already?",
+ "红色的果汁": "red juice",
+ "白糖": "white sugar",
+ "清水": "plain water",
+ "找一找颜色。": "Look for the color.",
+ "红色的果汁会把面包染红。": "Red juice dyes the bread red.",
+ "想一想星星和宝石。": "Think of stars and jewels.",
+ "像星星一样亮": "bright like a star",
+ "像晚上一样黑": "dark like the night",
+ "像石头一样重": "heavy like a stone",
+ "“亮”就是有光。": "“亮” means there is light.",
+ "亮晶晶，就是亮亮的，会发光。": "亮晶晶 means bright and shiny.",
+ "3 个 25 是多少？": "What are 3 twenty-fives?",
+ "75 分钟": "75 minutes",
+ "50 分钟": "50 minutes",
+ "28 分钟": "28 minutes",
+ "先算两个：25 加 25 等于 50。": "Two first: 25 plus 25 is 50.",
+ "25 × 3 = 75，一共 75 分钟。": "25 × 3 = 75, so 75 minutes.",
+ "哪个好看？哪个能吃？": "Which is prettier? Which can you eat?",
+ "可以这样说：我更喜欢……，因为……": "You could say: I like … more, because…",
+ "我更喜欢真的，因为真的可以吃。": "I like the real one more, because you can eat it.",
+ "我更喜欢画的，因为它更漂亮。": "I like the drawn one more, because it is prettier.",
+ "两个都有好的地方，说出原因最重要。": "Both have good points. Giving a reason matters most.",
+ "红、橙、黄、绿……后面还有吗？": "Red, orange, yellow, green… any more?",
+ "七种": "seven",
+ "三种": "three",
+ "十种": "ten",
+ "红橙黄绿蓝……再数一数。": "Red, orange, yellow, green, blue… count again.",
+ "彩虹有七种颜色：红、橙、黄、绿、青、蓝、紫。": "A rainbow has seven colors: red, orange, yellow, green, cyan, blue, violet.",
+ "软软的，还是脆脆的？": "Soft, or crunchy?",
+ "可以这样说：我吃过……，它的味道……": "You could say: I have eaten …, it tasted…",
+ "我吃过糖葫芦，外面脆脆的，里面酸酸的。": "I have eaten tanghulu, crunchy outside and sour inside.",
+ "我吃过草莓蛋糕，软软的，很甜。": "I have eaten strawberry cake, soft and very sweet.",
+ "外面、里面都说到了，真清楚！": "You told about the outside and the inside. Very clear!",
+ "6 个 2 是多少？": "What are 6 twos?",
+ "12 个": "12",
+ "用乘法：6 乘 2。": "Multiply: 6 times 2.",
+ "6 × 2 = 12，一共用 12 个。": "6 × 2 = 12, so 12 eggs.",
+ "怎样下一次会更好？": "How can it be better next time?",
+ "找到原因，再试一次": "find out why and try again",
+ "把厨房弄乱": "mess up the kitchen",
+ "以后都不做了": "never do it again",
+ "会做饭的人，也有做坏的时候。": "Good cooks get it wrong sometimes too.",
+ "找到原因，再试一次，就会越来越好。": "Find out why and try again, and it gets better and better.",
+ "你会做给谁吃？": "Who would you make it for?",
+ "可以这样说：我想做……，因为……": "You could say: I would like to make …, because…",
+ "我想做彩虹蛋糕，因为家人会很高兴。": "I would like to make a rainbow cake, because my family would be happy.",
+ "我想做饼干，因为我会一点点。": "I would like to make cookies, because I know how a little.",
+ "自己做的，最好吃！": "What you make yourself tastes best!",
+ "谁在吃？吃的是什么？": "Who was eating? What was it?",
+ "可以这样说：我看过……": "You could say: I have seen…",
+ "我看过会跑的饼干。": "I have seen cookies that run.",
+ "我看过很大很大的披萨。": "I have seen a very, very big pizza.",
+ "动画里的食物，什么样子都可以有。": "In cartoons, food can look like anything.",
+ "水冻了，会变成冰。果汁呢？": "Water freezes into ice. And juice?",
+ "冰棒": "a popsicle",
+ "热汤": "hot soup",
+ "夏天常常吃，冷冷的，甜甜的。": "You often eat it in summer. It is cold and sweet.",
+ "果汁冻硬了，就是冰棒。": "Frozen juice is a popsicle.",
+ "它热了以后，还硬吗？": "When it is hot, is it still firm?",
+ "变得很软": "it gets very soft",
+ "变成冰": "it turns to ice",
+ "变成石头": "it turns to stone",
+ "糖遇到热，会怎么样？": "What does sugar do when it is hot?",
+ "棉花糖烤热了，里面会变得又软又黏。": "A hot marshmallow is soft and sticky inside.",
+ "前面不能，后面可以，变了。": "First it cannot, then it can. It changed.",
+ "如果": "if",
+ "意思变了，用哪个词？": "The meaning turned around: which word?",
+ "前面和后面不一样，用“但是”。": "The two parts are different, so use “但是”.",
+ "哪个更大？哪个更好看？": "Which is bigger? Which is prettier?",
+ "可以这样说：真的比动画里的更……": "You could say: the real one is … than the cartoon one",
+ "真的比动画里的更香。": "The real one smells better than the cartoon one.",
+ "动画里的比真的更漂亮。": "The cartoon one is prettier than the real one.",
+ "用“比”，就能说清楚哪里不一样。": "With “比” you can say exactly what is different.",
+ "面条怎么放进嘴里？": "How do the noodles get to your mouth?",
+ "夹面条": "to pick up the noodles",
+ "喝汤": "to drink the soup",
+ "切肉": "to cut meat",
+ "喝汤用勺子，切肉用刀。": "A spoon is for soup and a knife is for meat.",
+ "用筷子夹面条，用勺子喝汤。": "Chopsticks for the noodles, a spoon for the soup.",
+ "怎么让它凉一点？": "How can you cool it a little?",
+ "吹一吹": "blow on it",
+ "一口吃完": "eat it in one bite",
+ "把手放进去": "put your hand in",
+ "嘴巴可以帮忙。": "Your mouth can help.",
+ "先吹一吹，等它凉一点再吃。": "Blow on it first, and eat when it is a little cooler.",
+ "先算一共有几个，再减去吃了的。": "First work out how many there are, then take away the ones eaten.",
+ "19 个": "19",
+ "24 个": "24",
+ "29 个": "29",
+ "4 个 6 是几？再减 5。": "What are 4 sixes? Then take away 5.",
+ "4 × 6 = 24，24 − 5 = 19。": "4 × 6 = 24, and 24 − 5 = 19.",
+ "锅里的油是热的，还是冷的？": "Is the oil in the pan hot or cold?",
+ "热油会跳出来": "hot oil can jump out",
+ "油会唱歌": "oil can sing",
+ "油很冷": "the oil is cold",
+ "你听，锅里有声音！": "Listen, the pan is making a sound!",
+ "热油会跳出来，会烫到手，所以要站远一点。": "Hot oil can jump out and burn your hand, so stand back.",
+ "你会做什么？朋友喜欢吃什么？": "What can you make? What does your friend like?",
+ "可以这样说：我会先做……，再做……": "You could say: first I would make …, then …",
+ "我会先煮面条，再放一个鸡蛋。": "First I would cook noodles, then add an egg.",
+ "我会先做饼干，再放上果酱。": "First I would make cookies, then put jam on them.",
+ "有好吃的，也有好朋友，真幸福！": "Good food and a good friend. How happy!",
  "他们今天在哪个国家玩？": "Which country are they visiting today?",
  "日本": "Japan",
  "法国": "France",
@@ -1034,3 +1165,5 @@ const MORE_EN = {
 };
 Object.assign(PINYIN, {"刚": "gāng", "告": "gào", "诉": "sù", "直": "zhí", "敲": "qiāo", "缸": "gāng", "结": "jié", "擦": "cā", "吧": "ba", "今": "jīn", "离": "lí", "圣": "shèng", "诞": "dàn", "减": "jiǎn", "九": "jiǔ", "写": "xiě", "心": "xīn", "失": "shī", "望": "wàng", "骄": "jiāo", "傲": "ào", "空": "kōng", "烤": "kǎo", "画": "huà", "谢": "xiè", "鸭": "yā", "照": "zhào", "顾": "gù", "儿": "ér", "橙": "chéng", "维": "wéi", "素": "sù", "咖": "kā", "啡": "fēi", "瓶": "píng", "倒": "dào", "故": "gù", "脸": "liǎn", "休": "xiū", "息": "xī", "橘": "jú", "钓": "diào", "蝴": "hú", "蝶": "dié", "专": "zhuān", "搭": "dā", "识": "shí", "脚": "jiǎo", "垫": "diàn", "硬": "yìng", "摸": "mō", "静": "jìng", "些": "xiē", "藏": "cáng", "跳": "tiào", "灵": "líng", "折": "zhé", "纸": "zhǐ", "眼": "yǎn", "睛": "jīng", "棒": "bàng", "器": "qì", "乘": "chéng", "拿": "ná", "甜": "tián", "屏": "píng", "幕": "mù", "味": "wèi", "力": "lì", "柠": "níng", "檬": "méng", "酸": "suān", "紫": "zǐ", "遇": "yù", "融": "róng", "化": "huà", "云": "yún", "谁": "shuí", "龙": "lóng", "爷": "yé", "己": "jǐ", "搅": "jiǎo", "口": "kǒu", "溶": "róng", "浇": "jiāo", "淇": "qí", "淋": "lín", "摇": "yáo", "饮": "yǐn", "料": "liào", "份": "fèn", "呢": "ne", "轻": "qīng", "泡": "pào", "冻": "dòng", "渴": "kě", "够": "gòu", "层": "céng", "脆": "cuì", "薄": "báo", "忘": "wàng", "芒": "máng", "或": "huò", "者": "zhě", "蔬": "shū", "那": "nà", "捏": "niē", "细": "xì", "法": "fǎ", "千": "qiān", "近": "jìn", "青": "qīng", "保": "bǎo", "护": "hù", "骤": "zhòu", "急": "jí", "蜡": "là", "留": "liú", "芯": "xīn", "叶": "yè", "削": "xiāo", "涂": "tú", "掉": "diào", "另": "lìng", "板": "bǎn", "裂": "liè", "缝": "fèng", "蛇": "shé", "棵": "kē", "蛙": "wā", "盲": "máng", "挡": "dǎng", "毁": "huǐ", "努": "nǔ", "坑": "kēng", "修": "xiū", "装": "zhuāng", "满": "mǎn", "工": "gōng", "墙": "qiáng", "兔": "tù", "狐": "hú", "狸": "lí", "谜": "mí", "圈": "quān", "响": "xiǎng", "针": "zhēn", "伞": "sǎn", "织": "zhī", "断": "duàn", "滴": "dī", "关": "guān", "系": "xì", "选": "xuǎn", "琴": "qín", "添": "tiān", "足": "zú", "重要": "zhòng yào", "觉得": "jué de", "还记得": "hái jì de", "记得": "jì de", "不见了": "bú jiàn le", "不对": "bú duì", "不懈": "bú xiè", "而废": "ér fèi", "一心一意": "yì xīn yí yì", "三心二意": "sān xīn èr yì", "一直": "yì zhí", "一步一步": "yí bù yí bù", "一会儿": "yí huì r", "一根": "yì gēn", "一点点": "yì diǎn diǎn", "一样": "yí yàng", "一半": "yí bàn", "更难": "gèng nán", "好几天": "hǎo jǐ tiān", "喜欢": "xǐ huan", "看过": "kàn guo", "折过": "zhé guo", "等过": "děng guo", "越来越": "yuè lái yuè", "哪些": "nǎ xiē", "不想": "bù xiǎng", "不一样": "bù yí yàng", "不见": "bú jiàn", "两只": "liǎng zhī", "一地": "yí dì", "一件": "yí jiàn", "一圈": "yì quān"});
 Object.assign(PINYIN, {"柔": "róu", "传": "chuán", "统": "tǒng", "寺": "sì", "庙": "miào", "参": "cān", "观": "guān", "喊": "hǎn", "抽": "chōu", "签": "qiān", "炸": "zhá", "爪": "zhuǎ", "终": "zhōng", "领": "lǐng", "办": "bàn", "酱": "jiàng", "土": "tǔ", "盐": "yán", "配": "pèi", "厂": "chǎng", "爱": "ài", "烛": "zhú", "灭": "miè", "体": "tǐ", "注": "zhù", "碰": "pèng", "靠": "kào", "顿": "dùn", "披": "pī", "萨": "sà", "群": "qún", "教": "jiāo", "和服": "hé fú", "衣服": "yī fu", "一盒": "yì hé", "混一混": "hùn yi hùn", "爪子": "zhuǎ zi", "土豆": "tǔ dòu", "地生活": "de shēng huó"});
+Object.assign(PINYIN, {"电脑": "diàn nǎo", "不一定": "bù yí dìng", "见过": "jiàn guo", "晶": "jīng", "棒": "bàng", "炸": "zhá"});
+Object.assign(PINYIN, {"汉": "hàn", "堡": "bǎo", "彩": "cǎi", "虹": "hóng", "乱": "luàn", "夹": "jiā", "以前先": "yǐ qián xiān"});

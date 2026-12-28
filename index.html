@@ -30,6 +30,10 @@ button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
 .vid span{display:block;padding:12px 16px 14px}
 .new{display:inline-block;background:var(--gold);color:#1b2350;border-radius:8px;padding:0 8px;margin-right:6px;font-size:14px}
+.fresh{border-color:var(--gold);background:var(--glow)}
+.newslist{display:grid;gap:12px;max-width:760px;margin:12px 0}.newsitem{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 18px}.newsitem p{flex:1;font-size:20px}.newsitem .qpic{font-size:36px}
+.trynews{background:var(--card);border-radius:20px;padding:20px;max-width:760px;display:grid;gap:12px}.big{font-size:24px;font-weight:700}
+.trynews .pick small{font-size:22px}.wellbox{position:relative;max-width:420px}.well{height:130px;overflow-y:auto;border:2px solid var(--line);border-radius:14px;padding:12px 16px}.well p{height:110px;margin:0}.arrow{position:absolute;right:10px;bottom:10px;width:52px;padding:0;border-radius:50%;background:var(--gold);border-color:var(--gold);color:#1b2350;font-size:22px}
 .vid small{display:block;font-weight:400;color:var(--mut);font-size:15px}
 .watch{display:flex;flex-direction:column;gap:18px}
 .watch>.screen:not(.quest){position:sticky;top:0;z-index:3;flex:none}
@@ -158,7 +162,7 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
   <button id="nav" type="button">家长 Parents</button>
 </header>
 <main>
-  <section id="home"><div class="row" style="margin:0 0 14px"><button type="button" class="go" id="habit">🌱 复习好习惯</button></div><h2 class="sub" id="task"></h2><div class="lands" id="lands"></div><div class="row"><button type="button" id="more">更多国家</button></div><h2 class="sub">看视频</h2><div id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
+  <section id="home"><div class="row" style="margin:0 0 14px"><button type="button" class="go" id="habit">🌱 复习好习惯</button><button type="button" id="whatsnew">🆕 有什么新的</button></div><h2 class="sub" id="task"></h2><div class="lands" id="lands"></div><div class="row"><button type="button" id="more">更多国家</button></div><h2 class="sub">看视频</h2><div id="shelf"></div><p class="mut" id="needpass" style="margin-top:18px" hidden>请家长点右上角，输入家庭口令，记录才能保存。</p></section>
 
   <section id="watch" class="watch" hidden>
     <div class="screen" id="screen"></div>
@@ -170,6 +174,8 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
       <div class="down"><button type="button" id="down" aria-label="往下看 More below" hidden>⬇</button></div>
     </div>
   </section>
+
+  <section id="news" hidden></section>
 
   <section id="parent" hidden>
     <form id="add">
@@ -212,12 +218,13 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=31"></script>
-<script src="bank.js?v=31"></script>
-<script src="quest.js?v=31"></script>
-<script src="voice.js?v=31"></script>
-<script src="more.js?v=31"></script>
-<script src="challenge.js?v=31"></script>
+<script src="pinyin.js?v=32"></script>
+<script src="bank.js?v=32"></script>
+<script src="quest.js?v=32"></script>
+<script src="voice.js?v=32"></script>
+<script src="more.js?v=32"></script>
+<script src="challenge.js?v=32"></script>
+<script src="news.js?v=32"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -1117,10 +1124,10 @@ function noYouTube(why, video) {
 }
 
 let run = null;   // the video being watched
-Object.assign(EN, MORE_EN, CHALLENGE_EN); Object.assign(UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
+Object.assign(EN, MORE_EN, CHALLENGE_EN); Object.assign(UI, NEWS_UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 31;
+const BUILD = 32;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -1489,7 +1496,7 @@ function shuffle(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const
 let screen = 'home';
 function show(name, title) {
   screen = name;
-  for (const s of ['home', 'watch', 'parent']) $(s).hidden = s !== name;
+  for (const s of ['home', 'watch', 'news', 'parent']) $(s).hidden = s !== name;
   $('title').textContent = title;
   $('nav').textContent = name === 'home' ? '家长 Parents' : '⬅ 返回';
   document.body.classList.toggle('in', name !== 'home'); document.body.classList.toggle('watching', name === 'watch');
@@ -1509,6 +1516,7 @@ function goHome() {
   const row = (name, list, again) => list.length ? [el('h2', {className: 'sub', textContent: name}), el('div', {className: 'swipe'}, ...[...list.filter(v => !dull(v)), ...list.filter(dull)].map(v => card(v, again)))] : [];
   const back = Object.keys(s).map(byId).filter(v => v && !dull(v) && Date.now() - s[v.id].last > 20 * 3600e3).sort((a, b) => s[a.id].last - s[b.id].last || s[a.id].n - s[b.id].n).slice(0, 6);   // not again on the same day, longest ago first
   $('shelf').replaceChildren(...row('🆕 新视频', NEW_VIDEOS.filter(id => isNew(id) && !LONG.some(v => v.id === id)).map(byId).filter(Boolean)), ...row('🧩 长任务：一关一关往前走', LONG), ...row('🔁 又见面了', back, true), ...SETS.flatMap(x => row(x.name, x.ids.map(byId).filter(Boolean))), ...row('➕ 家长加的', all.filter(v => !grouped.has(v.id))));
+  $('whatsnew').className = newsLeft().length ? 'fresh' : '';
   $('habit').className = habitDue() ? 'go' : '';
   $('habit').textContent = habitDue() ? '🌱 复习好习惯' : '✅ 好习惯复习过了';
   $('lands').replaceChildren(...questShelf());
@@ -1548,8 +1556,9 @@ const drawOften = () => { const o = often(); $('often').value = OFTEN.indexOf(o)
 $('often').oninput = e => { keep(FREQ, +e.target.value); drawOften(); respace(run); if (screen === 'home') goHome(); };
 drawOften();
 $('habit').onclick = () => openQuest('habit');
+$('whatsnew').onclick = goNews;
 const habitsFirst = () => { if (screen === 'home' && !run && habitDue()) openQuest('habit'); };   // each day the page opens with the habit review
-goHome(); habitsFirst(); send(); checkLive(); setInterval(checkLive, 45000);
+goHome(); habitsFirst(); newsFirst(); send(); checkLive(); setInterval(checkLive, 45000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) habitsFirst(); });   // left open overnight
 $('side').addEventListener('scroll', moreBelow, {passive: true}); addEventListener('resize', moreBelow);
 if (window.ResizeObserver) new ResizeObserver(moreBelow).observe($('panel'));
