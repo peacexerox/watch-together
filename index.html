@@ -181,10 +181,10 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=25"></script>
-<script src="bank.js?v=25"></script>
-<script src="quest.js?v=25"></script>
-<script src="more.js?v=25"></script>
+<script src="pinyin.js?v=26"></script>
+<script src="bank.js?v=26"></script>
+<script src="quest.js?v=26"></script>
+<script src="more.js?v=26"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -892,7 +892,7 @@ const gloze = node => {   // put the English on every label the page shows
   }
 };
 new MutationObserver(list => { for (const m of list) if (m.target.nodeType === 1) gloze(m.target); }).observe(document.body, {childList: true, subtree: true});
-const IDEA_NAMES = {算式: '💡 小窍门 Trick', 数字: '🔢 数字窍门 Number trick', 字词: '🖌️ 汉字小秘密 Word secret', 知识: '😮 你知道吗？ Did you know?', 谜语: '🕵️ 猜一猜 Riddle', 想想: '💭 想一想 What do you think?'};
+const IDEA_NAMES = {算式: '💡 小窍门 Trick', 数字: '🔢 数字窍门 Number trick', 字词: '🖌️ 汉字小秘密 Word secret', 知识: '😮 你知道吗？ Did you know?', 谜语: '🕵️ 猜一猜 Riddle', 笑话: '😂 讲笑话 Joke', 想想: '💭 想一想 What do you think?'};
 const PRAISE = {
   first: ['一次就答对，看得真仔细！', '答对了！你听懂了。', '答对了，真专心！'],
   again: ['再试一次就对了，没有放弃，真好！', '找到了！多想一想就会了。'],
@@ -1084,7 +1084,7 @@ let run = null;   // the video being watched
 Object.assign(EN, MORE_EN); Object.assign(UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 25;
+const BUILD = 26;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
