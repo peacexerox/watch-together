@@ -211,12 +211,12 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=29"></script>
-<script src="bank.js?v=29"></script>
-<script src="quest.js?v=29"></script>
-<script src="voice.js?v=29"></script>
-<script src="more.js?v=29"></script>
-<script src="challenge.js?v=29"></script>
+<script src="pinyin.js?v=30"></script>
+<script src="bank.js?v=30"></script>
+<script src="quest.js?v=30"></script>
+<script src="voice.js?v=30"></script>
+<script src="more.js?v=30"></script>
+<script src="challenge.js?v=30"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -360,8 +360,8 @@ const VIDEOS = [
     {at:96, type:'talk', pic:"🎾", q:"你想和这只鹦鹉玩什么？", en:"What would you like to play with this parrot?", words:{"鹦鹉": "yīngwǔ · parrot", "玩": "wán · play"}, easy:"玩球，还是玩积木？", tip:"可以这样说：我想和它玩……", ideas:[["⚽", "玩球", "我想和它玩球。"], ["🧩", "玩拼图", "我想和它玩拼图。"], ["🧱", "玩积木", "我想和它玩积木。"]]}
   ]}
 ];
-CHALLENGE.easier = CHALLENGE.cues.map(c => ({py: pinyin(c.q), ...c}));   // the same stops at every level
-VIDEOS.push(...MORE, CHALLENGE);
+for (const v of LONG) v.easier = v.cues.map(c => ({py: pinyin(c.q), ...c}));   // the same stops at every level
+VIDEOS.push(...MORE, ...LONG);
 const GENERAL = [
   {type:'talk', pic:'🎬', q:'刚才发生了什么？用“先……，然后……”说一说。', py:'Gāngcái fāshēngle shénme? Yòng “xiān…, ránhòu…” shuō yì shuō.', en:'What just happened? Answer with “first…, then…”.', words:{'刚才':'gāngcái · just now','发生':'fāshēng · happen','然后':'ránhòu · then'},
    easy:'你刚刚看到他们在做什么？', tip:'可以这样说：先……，然后……', ideas:[['💬','说话','先，有人说话。'],['🏃','跑','然后，有人跑了。'],['😄','笑','然后，大家都笑了。']]},
@@ -1115,10 +1115,10 @@ function noYouTube(why, video) {
 }
 
 let run = null;   // the video being watched
-Object.assign(EN, MORE_EN, CHALLENGE_EN); Object.assign(UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关打开盒子': '🧩 Long challenge: open the box, door by door'});
+Object.assign(EN, MORE_EN, CHALLENGE_EN); Object.assign(UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 29;
+const BUILD = 30;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -1366,7 +1366,7 @@ function ask(i) {
     passage.push(el('div', {className: 'read'}, el('p', {textContent: zh}), sub, el('div', {className: 'pair'}, ...pair)));
   }
   const kept = gatesOf(me.video);
-  if (kept) passage.unshift(el('div', {className: 'gates', innerHTML: gateBox(kept.n)}), ...(c.recall && kept.guess ? [el('p', {className: 'mut', textContent: '你一开始猜的：'}), el('p', {className: 'heard', textContent: `“${kept.guess}”`})] : []));
+  if (kept) passage.unshift(el('div', {className: 'gates', innerHTML: gateBox(kept.n, me.video)}), ...(c.recall && kept.guess ? [el('p', {className: 'mut', textContent: '你一开始猜的：'}), el('p', {className: 'heard', textContent: `“${kept.guess}”`})] : []));
   const lead = c.lead ? [el('p', {className: 'mut', textContent: c.lead}), ...(c.branch === '读题' ? [el('div', {className: 'hint'}, line(c.easy), ...(!c.art && c.aid ? [el('div', {innerHTML: c.aid})] : []))] : c.branch === '计算' && c.eq ? [el('p', {className: 'eq', textContent: c.eq + ' = ?'})] : [])] : [];
   const nodes = [...lead, ...(c.sub && !me.quest && !progress().knows[c.sub + c.sk] ? [example(c)] : []), ...(answer.shown ? [el('p', {className: 'mut', textContent: '👉 轮到你了！'})] : []), ...(c.isReview ? [el('p', {className: 'mut', textContent: '🔁 又见面了，再试一次！'})] : []), ...passage, el('div', {className: 'q'}, el('span', {className: 'qpic', ariaHidden: 'true', textContent: c.pic}), heading), ...(c.mute || !c.py ? [] : [el('p', {className: 'say', textContent: c.py})]), el('p', {className: 'say', textContent: c.en}), gloss, ...(c.art ? [el('div', {innerHTML: c.art})] : [])];
   gloss.hidden = !Object.keys(c.words).length;
@@ -1498,13 +1498,13 @@ const remembering = v => ({...v, ...(v.cues ? {cues: [{...REMEMBER, at: (v.start
 function goHome() {
   closeVideo();
   const likes = read(LIKES, {}), dull = v => likes[v.id] && likes[v.id] < 3;   // one or two stars: to the end of its row
-  const all = [...VIDEOS, ...saved()], byId = id => all.find(v => v.id === id), s = seen(), grouped = new Set([CHALLENGE.id, ...SETS.flatMap(x => x.ids)]);
+  const all = [...VIDEOS, ...saved()], byId = id => all.find(v => v.id === id), s = seen(), grouped = new Set([...LONG.map(v => v.id), ...SETS.flatMap(x => x.ids)]);
   const card = (v, again) => el('button', {type: 'button', className: 'vid', onclick: () => openVideo(again ? remembering(v) : v)},
     el('img', {src: `https://i.ytimg.com/vi/${v.id}/hq${again ? 1 + s[v.id].n % 3 : 'default'}.jpg`, alt: '', loading: 'lazy'}),
     el('span', {}, v.title, el('small', {textContent: v.cues ? `${cuesFor(v).length} 个问题` : '边看边说'}), ...(likes[v.id] ? [el('small', {textContent: '⭐'.repeat(likes[v.id])})] : [])));
   const row = (name, list, again) => list.length ? [el('h2', {className: 'sub', textContent: name}), el('div', {className: 'swipe'}, ...[...list.filter(v => !dull(v)), ...list.filter(dull)].map(v => card(v, again)))] : [];
   const back = Object.keys(s).map(byId).filter(v => v && !dull(v) && Date.now() - s[v.id].last > 20 * 3600e3).sort((a, b) => s[a.id].last - s[b.id].last || s[a.id].n - s[b.id].n).slice(0, 6);   // not again on the same day, longest ago first
-  $('shelf').replaceChildren(...row('🧩 长任务：一关一关打开盒子', [CHALLENGE]), ...row('🔁 又见面了', back, true), ...SETS.flatMap(x => row(x.name, x.ids.map(byId).filter(Boolean))), ...row('➕ 家长加的', all.filter(v => !grouped.has(v.id))));
+  $('shelf').replaceChildren(...row('🧩 长任务：一关一关往前走', LONG), ...row('🔁 又见面了', back, true), ...SETS.flatMap(x => row(x.name, x.ids.map(byId).filter(Boolean))), ...row('➕ 家长加的', all.filter(v => !grouped.has(v.id))));
   $('habit').className = habitDue() ? 'go' : '';
   $('habit').textContent = habitDue() ? '🌱 复习好习惯' : '✅ 好习惯复习过了';
   $('lands').replaceChildren(...questShelf());

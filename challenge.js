@@ -11,6 +11,17 @@ const CHALLENGE = {id: '2lgWcGIoSVA', title: '帮鹦鹉拿瓜子 Help Popeye', g
   {at: 650, type: 'talk', pic: '🤔', clue: ['最后一个门推不动，也拉不动。门上有一个圆圆的东西。', 'The last door cannot be pushed or pulled. There is something round on it.'], q: '你会怎么试？用“先……，再……”说一说。', en: 'What would you try? Use “first…, then…”.', words: {'试': 'shì · try'}, easy: '圆圆的东西，可以转吗？', tip: '可以这样说：我先看一看，再转一转。', ideas: [['🔄', '转一转', '我先看一看，再转一转。'], ['👂', '听一听', '我先敲一敲，再听一听。'], ['🙋', '请人帮忙', '我先自己试，再请人帮忙。']], why: '门开了！会想办法的人最厉害。'},
   {at: 775, type: 'talk', recall: true, pic: '✏️', clue: ['六个门都开了，瓜子拿到了！现在你来当设计师。', 'All six doors are open, and we have the seeds! Now you are the designer.'], q: '你想做一个什么样的盒子？怎么打开？', en: 'What kind of box would you make? How does it open?', words: {'打开': 'dǎ kāi · open'}, easy: '里面放什么？用推的，还是用转的？', tip: '可以先在纸上画一画，再说一说。', ideas: [['🚪', '推开', '我的盒子要推开小门。'], ['🔑', '钥匙', '我的盒子要用钥匙打开。'], ['🧩', '拼图', '我的盒子要先拼好拼图，才能打开。']], why: '你的盒子真特别！画下来，给家人看一看。'}
 ]};
+/* The second long one: a food passport, one stamp for each question. The facts about each dish are common knowledge, not taken from the film. */
+const PASSPORT = {id: 'sTqvRmSwaTo', title: '美食护照：13 个国家的菜 Food Passport', gates: 6, stamps: ['🧳', '🇯🇵', '🇰🇷', '🇮🇳', '🇵🇭', '🇻🇳'], cues: [
+  {"at": 15, "type": "talk", "pic": "🧳", "clue": ["这个视频里有很多国家的菜。我们有一本美食护照，答一题，盖一个章！", "This video has food from many countries. We have a food passport. Answer a question and get a stamp!"], "q": "你最想吃哪个国家的菜？为什么？", "en": "Which country’s food do you most want to eat? Why?", "words": {"国家": "guó jiā · country", "菜": "cài · dish, food"}, "easy": "你吃过哪些国家的菜？", "tip": "可以这样说：我最想吃……的菜，因为……", "ideas": [["🍣", "日本", "我最想吃日本的菜，因为寿司很好吃。"], ["🥟", "中国", "我最想吃中国的菜，因为我喜欢饺子。"], ["🍕", "意大利", "我最想吃意大利的菜，因为我喜欢比萨。"]], "why": "记住你说的，最后我们再看看。"},
+  {"at": 150, "type": "choice", "pic": "🇯🇵", "clue": ["纳豆是日本的食物，是用黄豆做的。用筷子一拉，会拉出长长的丝。", "Natto is a food from Japan. It is made from soybeans. Pull it with chopsticks and you get long strings."], "q": "纳豆是用什么做的？", "en": "What is natto made from?", "words": {"用": "yòng · use, with"}, "easy": "找一找线索里的“用……做的”。", "tip": "再读第一句话。", "options": ["黄豆", "牛奶", "鸡蛋"], "why": "纳豆是用黄豆做的，黏黏的，会拉丝。"},
+  {"at": 290, "type": "choice", "pic": "🇰🇷", "clue": ["韩国人把白菜和辣椒放在一起，等几天，白菜就变酸了。这就是泡菜。", "Koreans put cabbage and chili together and wait some days. The cabbage turns sour. That is kimchi."], "q": "做泡菜，为什么要等几天？", "en": "Why do you wait some days when making kimchi?", "words": {"等": "děng · wait", "为什么": "wèi shén me · why"}, "easy": "等了以后，白菜变成什么味道？", "tip": "再读一读：等几天，白菜就怎么样了？", "options": ["等白菜变酸", "等白菜长大", "等白菜变甜"], "why": "等几天，白菜才会变酸。做好吃的，有时候要慢慢等。"},
+  {"at": 430, "type": "num", "pic": "🇮🇳", "clue": ["印度有一种脆脆的小圆球，里面放酸酸辣辣的水。一盘有 8 个，我们买了 3 盘，吃了 10 个。", "India has crispy little round balls with sour, spicy water inside. One plate has 8. We bought 3 plates and ate 10."], "q": "还剩几个小圆球？", "en": "How many little balls are left?", "words": {"还剩": "hái shèng · are left", "圆球": "yuán qiú · round ball"}, "easy": "先算一共有几个，再减去吃了的。", "tip": "3 个 8 是几？再减 10。", "sub": "math", "sk": "两步应用题", "lv": 4, "key": "math:kBoth", "num": 14, "eq": "3 × 8 − 10", "why": "3 × 8 = 24，24 − 10 = 14。"},
+  {"at": 570, "type": "choice", "pic": "🇵🇭", "clue": ["菲律宾有一种冰，名字的意思是“混一混”。碗里有冰、水果和豆子。", "The Philippines has an ice dessert whose name means “mix-mix”. In the bowl are ice, fruit and beans."], "q": "吃这种冰以前，应该先做什么？", "en": "What should you do before eating this ice?", "words": {"以前": "yǐ qián · before", "应该": "yīng gāi · should"}, "easy": "它的名字是什么意思？", "tip": "名字里就有答案。", "options": ["混一混", "煮一煮", "洗一洗"], "why": "混一混，每一口都有冰、水果和豆子。"},
+  {"at": 710, "type": "talk", "pic": "🇻🇳", "clue": ["越南河粉是一大碗热汤，里面有米做的粉、肉和青菜。", "Vietnamese pho is a big bowl of hot soup with rice noodles, meat and greens."], "q": "你会怎么吃？用“先……，再……”说一说。", "en": "How would you eat it? Use “first…, then…”.", "words": {"怎么": "zěn me · how"}, "easy": "你先喝汤，还是先吃粉？", "tip": "可以这样说：我先喝汤，再吃粉。", "ideas": [["🍲", "喝汤", "我先喝一口汤，再吃粉。"], ["🥬", "青菜", "我先吃青菜，再吃肉。"], ["🌬️", "吹一吹", "我先吹一吹，再慢慢吃。"]], "why": "每个人的吃法都不一样，真有意思！"},
+  {"at": 890, "type": "talk", "pic": "🏅", "clue": ["护照盖满了！日本、韩国、印度、菲律宾、越南，我们都去过了。", "The passport is full! Japan, Korea, India, the Philippines, Vietnam: we have been to them all."], "q": "现在你最想试哪一道菜？为什么？", "en": "Now which dish do you most want to try? Why?", "words": {"试": "shì · try", "一道菜": "yí dào cài · one dish"}, "easy": "哪一道看起来最好吃？哪一道最奇怪？", "tip": "可以这样说：我最想试……，因为……", "recall": true, "ideas": [["🧊", "混一混的冰", "我最想试混一混的冰，因为天热的时候很凉快。"], ["🥬", "泡菜", "我最想试泡菜，因为我喜欢酸酸辣辣的。"], ["🫘", "纳豆", "我最想试纳豆，因为它会拉丝，很好玩。"]], "why": "你是美食小专家了！给家人介绍一下这道菜。"}
+]};
+const LONG = [CHALLENGE, PASSPORT];
 const CHALLENGE_EN = {
   '它聪明吗？它的嘴巴有力气吗？': 'Is it clever? Is its beak strong?', '可以这样说：我觉得它能，因为……': 'You could say: I think it can, because…', '我觉得它能，因为它很聪明。': 'I think it can, because it is very clever.', '我觉得它不能，因为盒子太难了。': 'I think it cannot, because the box is too hard.', '记住你猜的，最后我们再看看。': 'Remember your guess. We will look at it again at the end.',
   '是什么挡住了瓜子？': 'What is blocking the seeds?', '黄色的小棍子': 'the small yellow stick', '桌子的腿': 'the leg of the table', '鹦鹉的羽毛': 'the parrot’s feathers', '再读一读线索，找一找颜色。': 'Read the clue again and look for the color.', '小棍子一动，瓜子就掉下来一层。': 'Move the stick, and the seeds drop one level.',
@@ -18,9 +29,53 @@ const CHALLENGE_EN = {
   '先算一共有几粒，再减去吃了的。': 'First work out how many there are, then take away the ones eaten.', '4 个 6 是几？再减 9。': 'What are 4 sixes? Then take away 9.', '6 × 4 = 24，24 − 9 = 15。': '6 × 4 = 24, and 24 − 9 = 15.',
   '打不开的时候，它走了吗？': 'Did it leave when the box did not open?', '不放弃': 'it does not give up', '很害怕': 'it is very scared', '很生气': 'it is very angry', '它又试了一次，说明什么？': 'It tried again. What does that tell you?', '一个办法不行，就换一个。这就是不放弃！': 'If one way does not work, try another. That is not giving up!',
   '圆圆的东西，可以转吗？': 'Can you turn something round?', '可以这样说：我先看一看，再转一转。': 'You could say: first I look, then I turn it.', '我先看一看，再转一转。': 'First I look, then I turn it.', '我先敲一敲，再听一听。': 'First I knock, then I listen.', '我先自己试，再请人帮忙。': 'First I try by myself, then I ask for help.', '门开了！会想办法的人最厉害。': 'The door is open! People who find a way are the best.',
-  '里面放什么？用推的，还是用转的？': 'What goes inside? Do you push it or turn it?', '可以先在纸上画一画，再说一说。': 'You can draw it on paper first, then tell about it.', '我的盒子要推开小门。': 'You push open the little door of my box.', '我的盒子要用钥匙打开。': 'My box opens with a key.', '我的盒子要先拼好拼图，才能打开。': 'My box opens only after you finish the puzzle.', '你的盒子真特别！画下来，给家人看一看。': 'Your box is really special! Draw it and show your family.'
+  '里面放什么？用推的，还是用转的？': 'What goes inside? Do you push it or turn it?', '可以先在纸上画一画，再说一说。': 'You can draw it on paper first, then tell about it.', '我的盒子要推开小门。': 'You push open the little door of my box.', '我的盒子要用钥匙打开。': 'My box opens with a key.', '我的盒子要先拼好拼图，才能打开。': 'My box opens only after you finish the puzzle.', '你的盒子真特别！画下来，给家人看一看。': 'Your box is really special! Draw it and show your family.',
+  "你吃过哪些国家的菜？": "Which countries’ food have you eaten?",
+  "可以这样说：我最想吃……的菜，因为……": "You could say: I most want to eat food from…, because…",
+  "记住你说的，最后我们再看看。": "Remember what you said. We will look again at the end.",
+  "我最想吃日本的菜，因为寿司很好吃。": "I most want Japanese food, because sushi is delicious.",
+  "我最想吃中国的菜，因为我喜欢饺子。": "I most want Chinese food, because I like dumplings.",
+  "我最想吃意大利的菜，因为我喜欢比萨。": "I most want Italian food, because I like pizza.",
+  "找一找线索里的“用……做的”。": "Look for “made from…” in the clue.",
+  "再读第一句话。": "Read the first sentence again.",
+  "纳豆是用黄豆做的，黏黏的，会拉丝。": "Natto is made from soybeans. It is sticky and stringy.",
+  "黄豆": "soybeans",
+  "牛奶": "milk",
+  "鸡蛋": "eggs",
+  "等了以后，白菜变成什么味道？": "After waiting, what does the cabbage taste like?",
+  "再读一读：等几天，白菜就怎么样了？": "Read again: after some days, what happens to the cabbage?",
+  "等几天，白菜才会变酸。做好吃的，有时候要慢慢等。": "The cabbage turns sour only after some days. Good food sometimes takes time.",
+  "等白菜变酸": "wait until the cabbage turns sour",
+  "等白菜长大": "wait until the cabbage grows bigger",
+  "等白菜变甜": "wait until the cabbage turns sweet",
+  "先算一共有几个，再减去吃了的。": "First work out how many there are, then take away the ones eaten.",
+  "3 个 8 是几？再减 10。": "What are 3 eights? Then take away 10.",
+  "3 × 8 = 24，24 − 10 = 14。": "3 × 8 = 24, and 24 − 10 = 14.",
+  "它的名字是什么意思？": "What does its name mean?",
+  "名字里就有答案。": "The answer is in the name.",
+  "混一混，每一口都有冰、水果和豆子。": "Mix it, and every bite has ice, fruit and beans.",
+  "混一混": "mix it",
+  "煮一煮": "boil it",
+  "洗一洗": "wash it",
+  "你先喝汤，还是先吃粉？": "Soup first, or noodles first?",
+  "可以这样说：我先喝汤，再吃粉。": "You could say: first I drink the soup, then I eat the noodles.",
+  "每个人的吃法都不一样，真有意思！": "Everyone eats it differently. How interesting!",
+  "我先喝一口汤，再吃粉。": "First I take a sip of soup, then I eat the noodles.",
+  "我先吃青菜，再吃肉。": "First I eat the greens, then the meat.",
+  "我先吹一吹，再慢慢吃。": "First I blow on it, then I eat slowly.",
+  "哪一道看起来最好吃？哪一道最奇怪？": "Which looks the tastiest? Which is the strangest?",
+  "可以这样说：我最想试……，因为……": "You could say: I most want to try…, because…",
+  "你是美食小专家了！给家人介绍一下这道菜。": "You are a little food expert now! Tell your family about this dish.",
+  "我最想试混一混的冰，因为天热的时候很凉快。": "I most want to try the mix-mix ice, because it is nice and cool on a hot day.",
+  "我最想试泡菜，因为我喜欢酸酸辣辣的。": "I most want to try kimchi, because I like sour and spicy things.",
+  "我最想试纳豆，因为它会拉丝，很好玩。": "I most want to try natto, because the strings are fun."
 };
-function gateBox(open) {   // the box: opened doors are gone, and the seeds have dropped as far as they can
+function stampBook(video, open) {   // the passport: a stamp for each question answered
+  const n = video.gates, at = Math.min(open, n);
+  return `<svg viewBox="0 0 470 84" role="img" aria-label="护照有 ${n} 个章，盖了 ${at} 个" style="width:100%;max-width:470px;display:block">${video.stamps.map((s, i) => { const x = 40 + i * 78; return `<circle cx="${x}" cy="42" r="32" fill="${i < at ? '#fff2b8' : 'none'}" stroke="${i < at ? '#c2515f' : '#8fb7d8'}" stroke-width="4" ${i < at ? '' : 'stroke-dasharray="6 6"'}/><text x="${x}" y="${i < at ? 54 : 50}" font-size="${i < at ? 34 : 22}" text-anchor="middle" fill="currentColor">${i < at ? s : i + 1}</text>`; }).join('')}</svg>`;
+}
+function gateBox(open, video = CHALLENGE) {   // the box: opened doors are gone, and the seeds have dropped as far as they can
+  if (video.stamps) return stampBook(video, open);
   const n = CHALLENGE.gates, w = 60, at = Math.min(open, n);
   const doors = Array.from({length: n}, (_, i) => { const x = 20 + (i + 1) * w, y = 38 + i * 9; return i < at ? `<path d="M${x} ${y - 24}v-10" stroke="#f5b301" stroke-width="7" stroke-linecap="round"/>` : `<path d="M${x} ${y - 22}V${y + 10}" stroke="#f5b301" stroke-width="7" stroke-linecap="round"/><text x="${x}" y="${y + 34}" font-size="15" text-anchor="middle" fill="currentColor">${i + 1}</text>`; }).join('');
   const sx = 34 + at * w, sy = 28 + at * 9;
@@ -31,9 +86,9 @@ function gatesOf(video) { return video.gates ? read(GATES, {})[video.id] || {n: 
 function gateOpened(me, c, said) {   // a question was answered: one more door, and the place is kept
   if (!me.video.gates) return;
   const all = read(GATES, {}), g = all[me.video.id] || {n: 0, at: 0};
-  g.n = Math.max(g.n, CHALLENGE.cues.findIndex(x => x.at === c.at) + 1); g.at = c.at;
-  if (said && c.at === CHALLENGE.cues[0].at) g.guess = said;
+  g.n = Math.max(g.n, me.video.cues.findIndex(x => x.at === c.at) + 1); g.at = c.at;
+  if (said && c.at === me.video.cues[0].at) g.guess = said;
   if (g.n > me.video.gates) delete all[me.video.id]; else all[me.video.id] = g;   // finished: next time from the start
   keep(GATES, all);
-  const box = document.querySelector('.gates'); if (box) box.innerHTML = gateBox(g.n);
+  const box = document.querySelector('.gates'); if (box) box.innerHTML = gateBox(g.n, me.video);
 }
