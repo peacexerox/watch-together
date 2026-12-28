@@ -14,6 +14,9 @@ const SETS = [
  {
   "name": "🐱 猫",
   "ids": [
+   "7Nn7NZI_LN4",
+   "tzcamFb21Ro",
+   "U6kyOLARFWQ",
    "_l96FOtqg0Y",
    "4rb8aOzy9t4",
    "p9CfJJW_lEI",
@@ -93,13 +96,16 @@ const SETS = [
  }
 ];
 /* The newest videos, best first. They stand in the top row and wear a mark until they are opened on this device. Older ones drop out of this list with a later release. */
-const NEW_VIDEOS = ['sTqvRmSwaTo', 'UgpO9Nt5Zb8', 'saBHC5RQsis', '78041vGgzco', 'deG6Jb5eTq0', 'YFXBhV_ou4s', 'exgV10hRrtA', 'J_dEbfzXSn4', 'D-aSjJ751OQ', '0hw8FB2f6p0', 'gZBh00N5Qp0', 'EC1xXS-RqIA', 'NJ9Z6mSIMXk', '2lgWcGIoSVA'];
+const NEW_VIDEOS = ['7Nn7NZI_LN4', 'tzcamFb21Ro', 'U6kyOLARFWQ', 'sTqvRmSwaTo', 'UgpO9Nt5Zb8', 'saBHC5RQsis', '78041vGgzco', 'deG6Jb5eTq0', 'YFXBhV_ou4s', 'exgV10hRrtA', 'J_dEbfzXSn4', 'D-aSjJ751OQ', '0hw8FB2f6p0', 'gZBh00N5Qp0', 'EC1xXS-RqIA', 'NJ9Z6mSIMXk', '2lgWcGIoSVA'];
 const SETS_EN = {"🪄 把奇怪的食物做出来": "🪄 Strange food made for real", "🗾 去旅行": "🗾 Travel", "🆕 新视频": "🆕 New videos", "🐱 猫": "🐱 Cats", "🍭 糖和冰": "🍭 Sugar and ice", "🥟 做吃的": "🥟 Making food", "🦜 鸟": "🦜 Birds", "🎨 画画和手工": "🎨 Drawing and making", "📖 故事和谜语": "📖 Stories and riddles"};
 /* Asked first when a video that was already watched comes back. */
 const REMEMBER = {"at": 9, "type": "talk", "pic": "🧠", "q": "这个视频你看过。你还记得什么？", "en": "You have seen this video before. What do you remember?", "words": {"看过": "kànguo · have seen", "记得": "jìde · remember"}, "easy": "里面有谁？他们做了什么？", "tip": "可以这样说：我记得……", "ideas": [["👀", "有谁", "我记得里面有……"], ["🎬", "做什么", "我记得他们在……"], ["⭐", "最好看的", "我记得最好看的是……"]]};
 /* The returning row starts from these, which were on the shelf before; after that each device adds what it plays to the end. */
 const SEEN_FIRST = ['RAmZ2C-C8v8', '_l96FOtqg0Y', 'g9Gj8JE72O4', 'QkYm02MRCc0', 'JtP4qPzvlxw', '7W7hEUGtv4U', 'Dx02-f2yiS0'];
 const MORE = [
+  {"id": "7Nn7NZI_LN4", "title": "小猫和多米诺 Cats and Domino", "cues": [{"at": 60, "type": "choice", "pic": "🁢", "q": "推倒第一块多米诺，后面的会怎么样？", "en": "You push over the first domino. What happens to the rest?", "words": {"推倒": "tuī dǎo · push over", "后面": "hòu miàn · behind, the rest"}, "easy": "第一块会碰到谁？", "options": ["一块一块倒下去", "一起飞起来", "变成小猫"], "tip": "一块碰一块。", "why": "一块碰一块，就都倒下去了。"}, {"at": 125, "type": "choice", "pic": "🐾", "q": "小猫（　）碰了一下，多米诺就全倒了。哪个词最合适？", "en": "The cat touched it (   ), and all the dominoes fell. Which word fits best?", "words": {"碰": "pèng · touch, bump"}, "easy": "它用力了吗？", "options": ["轻轻", "已经", "常常"], "tip": "没有用力，用哪个词？", "why": "“轻轻”就是不用力，一碰就倒了。"}, {"at": 190, "type": "talk", "pic": "📝", "q": "小猫和多米诺发生了什么事？用“先……，然后……，最后……”说一说。", "en": "What happened with the cat and the dominoes? Use “first…, then…, last…”.", "words": {"先": "xiān · first", "然后": "rán hòu · then", "最后": "zuì hòu · last"}, "easy": "第一件事是什么？后来呢？", "tip": "可以这样说：先……，然后……，最后……", "ideas": [["🐱", "说一说", "先有人排好多米诺，然后小猫来了，最后多米诺都倒了。"]], "why": "按顺序说，别人一听就明白。"}]},
+  {"id": "tzcamFb21Ro", "title": "小猫过球池 Ball Pool Challenge", "cues": [{"at": 60, "type": "talk", "pic": "🤔", "q": "你猜小猫敢不敢走进球池？为什么？", "en": "Do you think the cats dare to walk into the ball pool? Why?", "words": {"猜": "cāi · guess", "敢": "gǎn · dare", "球池": "qiú chí · ball pool"}, "easy": "小球会动，小猫会怕吗？", "tip": "可以这样说：我猜它敢，因为……", "ideas": [["👍", "敢", "我猜它敢，因为它很喜欢玩球。"], ["👎", "不敢", "我猜它不敢，因为球会动。"]], "why": "先猜一猜，再看看对不对。"}, {"at": 170, "type": "choice", "pic": "🎾", "q": "小猫为什么先用爪子碰一碰球？", "en": "Why does a cat touch the balls with its paw first?", "words": {"碰一碰": "pèng yi pèng · touch lightly"}, "easy": "它知道球里面有什么吗？", "options": ["想知道安全不安全", "想把球吃掉", "想睡觉"], "tip": "你下水以前，会先用脚试一试吗？", "why": "小猫很小心，先试一试再走。"}, {"at": 290, "type": "choice", "pic": "🔢", "q": "球池里有 90 个球，小猫弄出来 25 个。还剩几个？", "en": "There are 90 balls in the pool and the cat knocks out 25. How many are left?", "words": {"还剩": "hái shèng · are left"}, "easy": "从 90 里拿走 25。", "options": ["65 个", "75 个", "55 个"], "tip": "先减 20，再减 5。", "why": "90 − 20 = 70，70 − 5 = 65。"}, {"at": 400, "type": "choice", "pic": "🐈", "q": "有的小猫走过去，有的小猫跳过去。它们的办法（　）。", "en": "Some cats walk across and some jump across. Their ways are (   ).", "words": {"办法": "bàn fǎ · way"}, "easy": "走和跳一样吗？", "options": ["不一样", "一样", "没有"], "tip": "一个走，一个跳。", "why": "每只猫都有自己的办法。"}, {"at": 480, "type": "talk", "pic": "🏆", "q": "你最喜欢哪一只猫？为什么？", "en": "Which cat do you like best? Why?", "words": {"最喜欢": "zuì xǐ huan · like best"}, "easy": "它是什么颜色？它做了什么？", "tip": "可以这样说：我最喜欢……的猫，因为……", "ideas": [["🩶", "灰猫", "我最喜欢灰色的猫，因为它很勇敢。"], ["🤍", "白猫", "我最喜欢白色的猫，因为它很可爱。"]], "why": "说出颜色和原因，真清楚！"}]},
+  {"id": "U6kyOLARFWQ", "title": "小猫闯关 Cat Obstacle Challenge", "cues": [{"at": 60, "type": "choice", "pic": "🫧", "q": "小猫的脚踩在新东西上，走得很慢。这说明它很（　）。", "en": "The cat steps on something new and walks very slowly. This shows it is very (   ).", "words": {"踩": "cǎi · step on", "说明": "shuō míng · show"}, "easy": "它怕不怕？它会不会乱跑？", "options": ["小心", "生气", "饿"], "tip": "走得很慢，看得很仔细。", "why": "走得慢，看得仔细，就是小心。"}, {"at": 130, "type": "choice", "pic": "🎯", "q": "（　）前面有很多东西，（　）小猫还是走过去了。哪一组最合适？", "en": "(   ) there are many things in the way, (   ) the cat still walks across. Which pair fits best?", "words": {"前面": "qián miàn · in front", "还是": "hái shì · still"}, "easy": "很难，可是它做到了。", "options": ["虽然……但是……", "因为……所以……", "如果……就……"], "tip": "前面说难，后面说做到了。", "why": "“虽然……但是……”告诉我们，很难也做到了。"}, {"at": 210, "type": "talk", "pic": "🧱", "q": "如果你给小猫做一关，你会放什么？", "en": "If you made an obstacle for the cats, what would you put there?", "words": {"如果": "rú guǒ · if", "一关": "yì guān · one stage"}, "easy": "放软的，还是会响的？", "tip": "可以这样说：我会放……，小猫要……", "ideas": [["📦", "纸箱", "我会放纸箱，小猫要钻过去。"], ["🧸", "软垫", "我会放软垫，小猫要跳过去。"]], "why": "小猫一定很想试一试！"}]},
   {"id": "UgpO9Nt5Zb8", "title": "把奇怪的食物做出来 AI Foods Made Real", "cues": [{"at": 90, "type": "talk", "pic": "😮", "q": "你见过最奇怪的食物是什么？", "en": "What is the strangest food you have ever seen?", "words": {"见过": "jiàn guo · have seen", "奇怪": "qí guài · strange"}, "easy": "它是什么颜色？什么样子？", "tip": "可以这样说：我见过……，它……", "ideas": [["🍞", "蓝面包", "我见过蓝色的面包，它看起来很好玩。"], ["🍦", "冰淇淋", "我见过很长很长的冰淇淋，它快要倒了。"]], "why": "说出颜色和样子，别人就能想出来。"}, {"at": 300, "type": "choice", "pic": "💻", "q": "电脑画的食物很漂亮，（　）不一定能吃。哪个词最合适？", "en": "Food drawn by a computer is pretty, (   ) you may not be able to eat it. Which word fits best?", "words": {"电脑": "diàn nǎo · computer", "不一定": "bù yí dìng · not necessarily"}, "easy": "前面是好的，后面变了。", "options": ["但是", "所以", "因为"], "tip": "两句话的意思不一样，用哪个词？", "why": "“但是”告诉我们，后面的意思变了。"}, {"at": 560, "type": "choice", "pic": "🍔", "q": "想让面包变成红色，可以放什么？", "en": "To make bread red, what could you put in?", "words": {"变成": "biàn chéng · turn into"}, "easy": "什么东西本来就是红色的？", "options": ["红色的果汁", "白糖", "清水"], "tip": "找一找颜色。", "why": "红色的果汁会把面包染红。"}, {"at": 820, "type": "choice", "pic": "✨", "q": "“亮晶晶”是什么样子？", "en": "What does “亮晶晶” look like?", "words": {"样子": "yàng zi · look"}, "easy": "想一想星星和宝石。", "options": ["像星星一样亮", "像晚上一样黑", "像石头一样重"], "tip": "“亮”就是有光。", "why": "亮晶晶，就是亮亮的，会发光。"}, {"at": 1080, "type": "choice", "pic": "⏱️", "q": "做一个汉堡用 25 分钟。做 3 个一共用多少分钟？", "en": "One burger takes 25 minutes. How many minutes do 3 take altogether?", "words": {"一共": "yí gòng · altogether"}, "easy": "3 个 25 是多少？", "options": ["75 分钟", "50 分钟", "28 分钟"], "tip": "先算两个：25 加 25 等于 50。", "why": "25 × 3 = 75，一共 75 分钟。"}, {"at": 1340, "type": "talk", "pic": "⚖️", "q": "电脑画的食物和真的食物，你更喜欢哪个？为什么？", "en": "Food drawn by a computer or real food: which do you like more? Why?", "words": {"更": "gèng · more"}, "easy": "哪个好看？哪个能吃？", "tip": "可以这样说：我更喜欢……，因为……", "ideas": [["🍽️", "真的", "我更喜欢真的，因为真的可以吃。"], ["💻", "画的", "我更喜欢画的，因为它更漂亮。"]], "why": "两个都有好的地方，说出原因最重要。"}]},
   {"id": "deG6Jb5eTq0", "title": "试做网上的甜点 Viral Desserts", "cues": [{"at": 70, "type": "choice", "pic": "🌈", "q": "彩虹蛋糕像彩虹一样。彩虹有几种颜色？", "en": "A rainbow cake is like a rainbow. How many colors has a rainbow?", "words": {"彩虹": "cǎi hóng · rainbow", "颜色": "yán sè · color"}, "easy": "红、橙、黄、绿……后面还有吗？", "options": ["七种", "三种", "十种"], "tip": "红橙黄绿蓝……再数一数。", "why": "彩虹有七种颜色：红、橙、黄、绿、青、蓝、紫。"}, {"at": 260, "type": "talk", "pic": "🍰", "q": "你吃过最好吃的甜点是什么？什么味道？", "en": "What is the best dessert you have eaten? What did it taste like?", "words": {"甜点": "tián diǎn · dessert", "味道": "wèi dào · taste"}, "easy": "软软的，还是脆脆的？", "tip": "可以这样说：我吃过……，它的味道……", "ideas": [["🍓", "糖葫芦", "我吃过糖葫芦，外面脆脆的，里面酸酸的。"], ["🍰", "蛋糕", "我吃过草莓蛋糕，软软的，很甜。"]], "why": "外面、里面都说到了，真清楚！"}, {"at": 450, "type": "choice", "pic": "🥚", "q": "一个蛋糕有 6 层，每层用 2 个鸡蛋。一共用几个鸡蛋？", "en": "A cake has 6 layers, and each layer takes 2 eggs. How many eggs altogether?", "words": {"层": "céng · layer", "一共": "yí gòng · altogether"}, "easy": "6 个 2 是多少？", "options": ["12 个", "8 个", "4 个"], "tip": "用乘法：6 乘 2。", "why": "6 × 2 = 12，一共用 12 个。"}, {"at": 650, "type": "choice", "pic": "🔁", "q": "第一次没有做好，应该怎么办？", "en": "It did not turn out well the first time. What should you do?", "words": {"应该": "yīng gāi · should"}, "easy": "怎样下一次会更好？", "options": ["找到原因，再试一次", "把厨房弄乱", "以后都不做了"], "tip": "会做饭的人，也有做坏的时候。", "why": "找到原因，再试一次，就会越来越好。"}, {"at": 840, "type": "talk", "pic": "👩‍🍳", "q": "你想自己做哪一种甜点？为什么？", "en": "Which dessert would you like to make yourself? Why?", "words": {"自己": "zì jǐ · yourself"}, "easy": "你会做给谁吃？", "tip": "可以这样说：我想做……，因为……", "ideas": [["👨‍👩‍👧", "给家人", "我想做彩虹蛋糕，因为家人会很高兴。"], ["🍪", "饼干", "我想做饼干，因为我会一点点。"]], "why": "自己做的，最好吃！"}]},
   {"id": "78041vGgzco", "title": "把动画里的食物做出来 Cartoon Foods Made Real", "cues": [{"at": 70, "type": "talk", "pic": "📺", "q": "你在动画片里看过什么好吃的？", "en": "What tasty food have you seen in a cartoon?", "words": {"动画片": "dòng huà piàn · cartoon"}, "easy": "谁在吃？吃的是什么？", "tip": "可以这样说：我看过……", "ideas": [["🍪", "饼干", "我看过会跑的饼干。"], ["🍕", "披萨", "我看过很大很大的披萨。"]], "why": "动画里的食物，什么样子都可以有。"}, {"at": 260, "type": "choice", "pic": "🧃", "q": "果汁冻一个晚上，会变成什么？", "en": "What does juice turn into when it freezes overnight?", "words": {"果汁": "guǒ zhī · juice", "冻": "dòng · freeze"}, "easy": "水冻了，会变成冰。果汁呢？", "options": ["冰棒", "热汤", "面包"], "tip": "夏天常常吃，冷冷的，甜甜的。", "why": "果汁冻硬了，就是冰棒。"}, {"at": 450, "type": "choice", "pic": "🔥", "q": "棉花糖烤一烤，会怎么样？", "en": "What happens when you toast a marshmallow?", "words": {"棉花糖": "mián huā táng · marshmallow", "烤": "kǎo · toast, bake"}, "easy": "它热了以后，还硬吗？", "options": ["变得很软", "变成冰", "变成石头"], "tip": "糖遇到热，会怎么样？", "why": "棉花糖烤热了，里面会变得又软又黏。"}, {"at": 650, "type": "choice", "pic": "🎭", "q": "动画里的食物不能吃，（　）她做的可以吃。哪个词最合适？", "en": "The food in the cartoon cannot be eaten, (   ) the food she made can. Which word fits best?", "words": {"可以": "kě yǐ · can"}, "easy": "前面不能，后面可以，变了。", "options": ["但是", "所以", "如果"], "tip": "意思变了，用哪个词？", "why": "前面和后面不一样，用“但是”。"}, {"at": 860, "type": "talk", "pic": "🔍", "q": "动画里的和真的有什么不一样？用“……比……更……”说一说。", "en": "How is the real one different from the cartoon? Use “… is more … than …”.", "words": {"比": "bǐ · than", "更": "gèng · more"}, "easy": "哪个更大？哪个更好看？", "tip": "可以这样说：真的比动画里的更……", "ideas": [["😋", "香", "真的比动画里的更香。"], ["🎨", "漂亮", "动画里的比真的更漂亮。"]], "why": "用“比”，就能说清楚哪里不一样。"}]},
@@ -142,6 +148,64 @@ const MORE = [
   {"id": "Ll-n4rHfOyo", "fresh": true, "title": "画蛇添足 Drawing Feet on a Snake", "cues": [{"at": 50, "type": "choice", "test": true, "pic": "🐍", "q": "“画蛇添足”是说一个人怎么样？", "en": "What does “huà shé tiān zú” say about a person?", "words": {"画蛇添足": "huà shé tiān zú · draw feet on a snake"}, "easy": "蛇有脚吗？", "options": ["做了多余的事", "画得最漂亮", "跑得最快"], "tip": "画好了，又多画了几笔。", "why": "蛇没有脚，添上脚就不对了。"}, {"at": 98, "type": "talk", "pic": "🎨", "q": "你画画的时候，怎么知道已经画好了？", "en": "When you draw, how do you know it is finished?", "words": {"画画": "huà huà · draw", "已经": "yǐjīng · already"}, "easy": "看一看，还少什么吗？", "tip": "可以这样说：我觉得……，就画好了。", "ideas": [["👀", "看一看", "我看一看，什么都不少，就画好了。"], ["🌈", "有颜色", "都有颜色了，就画好了。"], ["😊", "喜欢", "我自己喜欢了，就画好了。"]]}], "easier": [{"at": 50, "type": "say", "pic": "🐍", "q": "跟我说这个词。", "en": "Say this word with me: snake", "word": "蛇", "words": {"跟我说": "gēn wǒ shuō · say it with me", "词": "cí · word"}, "easy": "先听一听，再大声说：蛇。", "why": "可以这样用：蛇没有脚。"}, {"at": 98, "type": "talk", "pic": "🎨", "q": "你画画的时候，怎么知道已经画好了？", "en": "When you draw, how do you know it is finished?", "words": {"画画": "huà huà · draw", "已经": "yǐjīng · already"}, "easy": "看一看，还少什么吗？", "tip": "可以这样说：我觉得……，就画好了。", "ideas": [["👀", "看一看", "我看一看，什么都不少，就画好了。"], ["🌈", "有颜色", "都有颜色了，就画好了。"], ["😊", "喜欢", "我自己喜欢了，就画好了。"]]}]}
 ];
 const MORE_EN = {
+ "第一块会碰到谁？": "What does the first one hit?",
+ "一块一块倒下去": "they fall one by one",
+ "一起飞起来": "they all fly up",
+ "变成小猫": "they turn into cats",
+ "一块碰一块。": "Each one hits the next.",
+ "一块碰一块，就都倒下去了。": "Each hits the next, so they all fall.",
+ "它用力了吗？": "Did it use force?",
+ "轻轻": "gently",
+ "已经": "already",
+ "常常": "often",
+ "都": "all",
+ "还": "still",
+ "没有用力，用哪个词？": "No force at all: which word?",
+ "“轻轻”就是不用力，一碰就倒了。": "“轻轻” means without force: one touch and down they went.",
+ "先有人排好多米诺，然后小猫来了，最后多米诺都倒了。": "First someone set up the dominoes, then the cat came, and last they all fell.",
+ "小球会动，小猫会怕吗？": "The balls move. Would a cat be scared?",
+ "可以这样说：我猜它敢，因为……": "You could say: I guess it dares, because…",
+ "我猜它敢，因为它很喜欢玩球。": "I guess it dares, because it loves playing with balls.",
+ "我猜它不敢，因为球会动。": "I guess it does not dare, because the balls move.",
+ "先猜一猜，再看看对不对。": "Guess first, then see if you were right.",
+ "它知道球里面有什么吗？": "Does it know what is in there?",
+ "想知道安全不安全": "to find out if it is safe",
+ "想把球吃掉": "to eat the balls",
+ "想睡觉": "to go to sleep",
+ "你下水以前，会先用脚试一试吗？": "Do you test the water with your foot first?",
+ "小猫很小心，先试一试再走。": "Cats are careful: they test first and then walk.",
+ "从 90 里拿走 25。": "Take 25 away from 90.",
+ "65 个": "65",
+ "75 个": "75",
+ "55 个": "55",
+ "先减 20，再减 5。": "Take away 20 first, then 5.",
+ "90 − 20 = 70，70 − 5 = 65。": "90 − 20 = 70, and 70 − 5 = 65.",
+ "走和跳一样吗？": "Are walking and jumping the same?",
+ "不一样": "different",
+ "没有": "none",
+ "一个走，一个跳。": "One walks and one jumps.",
+ "每只猫都有自己的办法。": "Every cat has its own way.",
+ "它是什么颜色？它做了什么？": "What color is it? What did it do?",
+ "可以这样说：我最喜欢……的猫，因为……": "You could say: I like the … cat best, because…",
+ "我最喜欢灰色的猫，因为它很勇敢。": "I like the gray cat best, because it is brave.",
+ "我最喜欢白色的猫，因为它很可爱。": "I like the white cat best, because it is cute.",
+ "说出颜色和原因，真清楚！": "The color and the reason: very clear!",
+ "它怕不怕？它会不会乱跑？": "Is it unsure? Does it run around?",
+ "小心": "careful",
+ "生气": "angry",
+ "饿": "hungry",
+ "走得很慢，看得很仔细。": "It walks slowly and looks closely.",
+ "走得慢，看得仔细，就是小心。": "Slow steps and a close look: that is being careful.",
+ "很难，可是它做到了。": "It is hard, but it did it.",
+ "虽然……但是……": "although… (but)…",
+ "因为……所以……": "because… so…",
+ "前面说难，后面说做到了。": "First it says hard, then it says done.",
+ "“虽然……但是……”告诉我们，很难也做到了。": "“虽然……但是……” tells us it was hard and still done.",
+ "放软的，还是会响的？": "Something soft, or something that makes a sound?",
+ "可以这样说：我会放……，小猫要……": "You could say: I would put …, and the cat has to…",
+ "我会放纸箱，小猫要钻过去。": "I would put a box, and the cat has to crawl through.",
+ "我会放软垫，小猫要跳过去。": "I would put a cushion, and the cat has to jump over.",
+ "小猫一定很想试一试！": "The cats would love to try it!",
  "因为": "because",
  "可以这样说：我想把果酱放在……上。": "You could say: I would put the jam on …",
  "我想把果酱放在面包上。": "I would put the jam on bread.",
@@ -1167,3 +1231,4 @@ Object.assign(PINYIN, {"刚": "gāng", "告": "gào", "诉": "sù", "直": "zhí
 Object.assign(PINYIN, {"柔": "róu", "传": "chuán", "统": "tǒng", "寺": "sì", "庙": "miào", "参": "cān", "观": "guān", "喊": "hǎn", "抽": "chōu", "签": "qiān", "炸": "zhá", "爪": "zhuǎ", "终": "zhōng", "领": "lǐng", "办": "bàn", "酱": "jiàng", "土": "tǔ", "盐": "yán", "配": "pèi", "厂": "chǎng", "爱": "ài", "烛": "zhú", "灭": "miè", "体": "tǐ", "注": "zhù", "碰": "pèng", "靠": "kào", "顿": "dùn", "披": "pī", "萨": "sà", "群": "qún", "教": "jiāo", "和服": "hé fú", "衣服": "yī fu", "一盒": "yì hé", "混一混": "hùn yi hùn", "爪子": "zhuǎ zi", "土豆": "tǔ dòu", "地生活": "de shēng huó"});
 Object.assign(PINYIN, {"电脑": "diàn nǎo", "不一定": "bù yí dìng", "见过": "jiàn guo", "晶": "jīng", "棒": "bàng", "炸": "zhá"});
 Object.assign(PINYIN, {"汉": "hàn", "堡": "bǎo", "彩": "cǎi", "虹": "hóng", "乱": "luàn", "夹": "jiā", "以前先": "yǐ qián xiān"});
+Object.assign(PINYIN, {"敢": "gǎn", "池": "chí", "踩": "cǎi", "推倒": "tuī dǎo", "倒下": "dǎo xià", "全倒": "quán dǎo", "都倒": "dōu dǎo", "敢不敢": "gǎn bu gǎn"});

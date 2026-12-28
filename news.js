@@ -3,7 +3,7 @@
    Keep it to the last few things: with every release put what is new at the front and drop the oldest. No names or results in here. */
 const NEWS_KEY = 'watch-together-news';   // {shown: highest n shown by itself, done: [ids tried]}
 const NEWS = [
-  {id: 'videos', n: 32, day: '12-28', pic: '🎬', zh: '新视频：做奇怪的食物、乐高、鹦鹉、东京', en: 'New videos: strange food, Lego, parrots, Tokyo', say: '有“新”字的，就是你没看过的视频。', sayEn: 'Videos with this mark are ones you have not seen yet.', go: 'shelf'},
+  {id: 'videos-2', n: 32, day: '12-28', pic: '🎬', zh: '新视频：小猫闯关、奇怪的食物、乐高、鹦鹉', en: 'New videos: cat challenges, strange food, Lego, parrots', say: '有“新”字的，就是你没看过的视频。', sayEn: 'Videos with this mark are ones you have not seen yet.', go: 'shelf'},
   {id: 'tell', n: 32, day: '12-28', pic: '🎤', zh: '说说这个视频', en: 'Tell about a video', say: '视频下面有三个小提示。点一点，听一听，再说一段话。', sayEn: 'Under each video there are three small hints. Tap them, listen, then tell about the video.', go: 'tell'},
   {id: 'down', n: 32, day: '12-28', pic: '⬇️', zh: '题目自己滚，视频不会跑掉', en: 'Questions scroll, the video stays', say: '下面还有字的时候，按黄色的箭头。试一试，找到小猫！', sayEn: 'When there is more below, press the yellow arrow. Try it and find the cat!', go: 'down'},
   {id: 'long', n: 32, day: '12-28', pic: '🧩', zh: '长任务：开门、盖章', en: 'Long challenges: doors and stamps', say: '先读线索，再回答。答一题，就开一扇门。', sayEn: 'Read the clue, then answer. Each answer opens one door.', go: 'long'}
