@@ -29,6 +29,7 @@ button.go{background:var(--blue);border-color:var(--blue);color:#fff}
 .vid{padding:0;overflow:hidden;text-align:left;border-radius:20px}
 .vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
 .vid span{display:block;padding:12px 16px 14px}
+.new{display:inline-block;background:var(--gold);color:#1b2350;border-radius:8px;padding:0 8px;margin-right:6px;font-size:14px}
 .vid small{display:block;font-weight:400;color:var(--mut);font-size:15px}
 .watch{display:flex;flex-direction:column;gap:18px}
 .watch>.screen:not(.quest){position:sticky;top:0;z-index:3;flex:none}
@@ -211,12 +212,12 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=30"></script>
-<script src="bank.js?v=30"></script>
-<script src="quest.js?v=30"></script>
-<script src="voice.js?v=30"></script>
-<script src="more.js?v=30"></script>
-<script src="challenge.js?v=30"></script>
+<script src="pinyin.js?v=31"></script>
+<script src="bank.js?v=31"></script>
+<script src="quest.js?v=31"></script>
+<script src="voice.js?v=31"></script>
+<script src="more.js?v=31"></script>
+<script src="challenge.js?v=31"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -361,6 +362,7 @@ const VIDEOS = [
   ]}
 ];
 for (const v of LONG) v.easier = v.cues.map(c => ({py: pinyin(c.q), ...c}));   // the same stops at every level
+for (const v of MORE) v.easier = v.easier || v.cues.map(c => c.type === 'choice' ? {...c, options: c.options.slice(0, 2)} : c);   // no simpler set written: two choices instead of three
 VIDEOS.push(...MORE, ...LONG);
 const GENERAL = [
   {type:'talk', pic:'🎬', q:'刚才发生了什么？用“先……，然后……”说一说。', py:'Gāngcái fāshēngle shénme? Yòng “xiān…, ránhòu…” shuō yì shuō.', en:'What just happened? Answer with “first…, then…”.', words:{'刚才':'gāngcái · just now','发生':'fāshēng · happen','然后':'ránhòu · then'},
@@ -1118,7 +1120,7 @@ let run = null;   // the video being watched
 Object.assign(EN, MORE_EN, CHALLENGE_EN); Object.assign(UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 30;
+const BUILD = 31;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
@@ -1184,6 +1186,7 @@ async function openVideo(video) {
 }
 function closeVideo() {
   if (!run) return;
+  if (!run.quest && run.watched >= 60 && isNew(run.video.id)) keep(OPENED, [...read(OPENED, []), run.video.id]);
   clearInterval(run.timer); hush(); record(run); videoSettled(run);
   if (run.asking >= 0 && run.answer && (run.quest && run.answer.result === 'open' || run.answer.result === 'wrong')) settle(run.cues[run.asking], run.answer);   // left in the middle: next time starts easier
   if (run.player && run.player.destroy) run.player.destroy();
@@ -1493,6 +1496,7 @@ function show(name, title) {
   scrollTo(0, 0);
 }
 /* Videos watched to the end come back in the first row with another picture and a question about what is remembered. */
+const OPENED = 'watch-together-opened', isNew = id => NEW_VIDEOS.includes(id) && !read(OPENED, []).includes(id);   // new until it was played for a minute here
 const SEEN = 'watch-together-seen', seen = () => ({...Object.fromEntries(SEEN_FIRST.map(id => [id, {n: 1, last: 0}])), ...read(SEEN, {})});
 const remembering = v => ({...v, ...(v.cues ? {cues: [{...REMEMBER, at: (v.start || 0) + REMEMBER.at}, ...v.cues], easier: v.easier && [{...REMEMBER, at: (v.start || 0) + REMEMBER.at}, ...v.easier]} : {})});
 function goHome() {
@@ -1501,10 +1505,10 @@ function goHome() {
   const all = [...VIDEOS, ...saved()], byId = id => all.find(v => v.id === id), s = seen(), grouped = new Set([...LONG.map(v => v.id), ...SETS.flatMap(x => x.ids)]);
   const card = (v, again) => el('button', {type: 'button', className: 'vid', onclick: () => openVideo(again ? remembering(v) : v)},
     el('img', {src: `https://i.ytimg.com/vi/${v.id}/hq${again ? 1 + s[v.id].n % 3 : 'default'}.jpg`, alt: '', loading: 'lazy'}),
-    el('span', {}, v.title, el('small', {textContent: v.cues ? `${cuesFor(v).length} 个问题` : '边看边说'}), ...(likes[v.id] ? [el('small', {textContent: '⭐'.repeat(likes[v.id])})] : [])));
+    el('span', {}, ...(isNew(v.id) ? [el('b', {className: 'new', textContent: '新 NEW'})] : []), v.title, el('small', {textContent: v.cues ? `${cuesFor(v).length} 个问题` : '边看边说'}), ...(likes[v.id] ? [el('small', {textContent: '⭐'.repeat(likes[v.id])})] : [])));
   const row = (name, list, again) => list.length ? [el('h2', {className: 'sub', textContent: name}), el('div', {className: 'swipe'}, ...[...list.filter(v => !dull(v)), ...list.filter(dull)].map(v => card(v, again)))] : [];
   const back = Object.keys(s).map(byId).filter(v => v && !dull(v) && Date.now() - s[v.id].last > 20 * 3600e3).sort((a, b) => s[a.id].last - s[b.id].last || s[a.id].n - s[b.id].n).slice(0, 6);   // not again on the same day, longest ago first
-  $('shelf').replaceChildren(...row('🧩 长任务：一关一关往前走', LONG), ...row('🔁 又见面了', back, true), ...SETS.flatMap(x => row(x.name, x.ids.map(byId).filter(Boolean))), ...row('➕ 家长加的', all.filter(v => !grouped.has(v.id))));
+  $('shelf').replaceChildren(...row('🆕 新视频', NEW_VIDEOS.filter(id => isNew(id) && !LONG.some(v => v.id === id)).map(byId).filter(Boolean)), ...row('🧩 长任务：一关一关往前走', LONG), ...row('🔁 又见面了', back, true), ...SETS.flatMap(x => row(x.name, x.ids.map(byId).filter(Boolean))), ...row('➕ 家长加的', all.filter(v => !grouped.has(v.id))));
   $('habit').className = habitDue() ? 'go' : '';
   $('habit').textContent = habitDue() ? '🌱 复习好习惯' : '✅ 好习惯复习过了';
   $('lands').replaceChildren(...questShelf());
