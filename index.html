@@ -105,6 +105,7 @@ a{color:inherit}
 .sub{margin:22px 0 10px;font-size:22px}
 .lands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
 .land{display:grid;justify-items:center;gap:2px;padding:14px 8px;border-radius:20px}
+.change{display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px}.change figure{margin:0}.change figcaption{font-size:16px;color:var(--mut)}.change .face{display:flex;justify-content:center}.change .ball{width:min(150px,28vw);flex:none}.change .ball.twin,.change .ball:not(:only-child){width:min(116px,21vw)}.change .ball.small{width:min(84px,16vw)}.change .ball.grown{width:min(200px,42vw)}.twos{grid-template-columns:1fr 1fr!important}.idea.on{background:var(--glow);border-color:var(--gold)}
 .land small{color:var(--mut);font-weight:400;font-size:15px}
 .land .ball{width:88px;height:88px;display:block}
 .speak{display:grid;gap:8px;margin:12px 0}.speak .row{margin:0}.mic{font-size:22px;padding:14px 22px}.mic.on{animation:nudge 1s infinite alternate;outline:4px solid var(--sun,#f5b301)}
@@ -218,14 +219,15 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=34"></script>
-<script src="bank.js?v=34"></script>
-<script src="quest.js?v=34"></script>
-<script src="voice.js?v=34"></script>
-<script src="more.js?v=34"></script>
-<script src="challenge.js?v=34"></script>
-<script src="news.js?v=34"></script>
-<script src="warm.js?v=34"></script>
+<script src="pinyin.js?v=35"></script>
+<script src="bank.js?v=35"></script>
+<script src="quest.js?v=35"></script>
+<script src="voice.js?v=35"></script>
+<script src="more.js?v=35"></script>
+<script src="challenge.js?v=35"></script>
+<script src="news.js?v=35"></script>
+<script src="warm.js?v=35"></script>
+<script src="game.js?v=35"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -1029,7 +1031,7 @@ const ideaNote = t => `小想法：${t.kind}${t.id}${t.secs ? ' ' + t.secs + '�
 // The stars for "how much do you like it" travel as one more line, number 50, with no kind and no result, so the sheet's counts of answers leave it out.
 const likeLine = r => r.liked ? [{n: 50, at: Math.min(r.watched, 86400), type: '', q: '喜欢几颗星', word: '', result: '', tries: 0, wrong: [`喜欢：${r.liked} 颗星（满分 5 颗）`]}] : [];
 const packed = r => JSON.stringify({...r, pass: read(PASS, ''), total: r.total + likeLine(r).length + tellLines(r).length, answers: r.answers.map(a => ({...a, type: a.type === 'num' ? 'choice' : a.type, wrong: [[
-  a.said && a.said.length && `说的：${a.said.join(' / ').slice(0, 80)}`, a.peek && '看了选项', a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`, ...(a.ideas || []).map(ideaNote), a.probe && '热身', a.branch && `分支：${a.branch}`, a.eq && `看算式后：${a.eq}`, a.auto && '自动帮忙', a.shown && '先看了示范', a.joint && `一起做：${a.joint}`,
+  a.said && a.said.length && `说的：${a.said.join(' / ').slice(0, 80)}`, a.picked, a.peek && '看了选项', a.sub && `科目：${a.sub === 'zh' ? '语文' : '数学'}`, a.sk && `知识点：${a.sk}`, a.lv && `级别：${a.lv}`, ...(a.ideas || []).map(ideaNote), a.probe && '热身', a.branch && `分支：${a.branch}`, a.eq && `看算式后：${a.eq}`, a.auto && '自动帮忙', a.shown && '先看了示范', a.joint && `一起做：${a.joint}`,
     a.wrong.length && '选错：' + a.wrong.join('、'), a.secs && `用时：${a.secs} 秒`, a.replays && `重听：${a.replays} 次`, a.english && `听英文：${a.english} 次`, a.rewinds && `倒回重看：${a.rewinds} 次`, a.help && `看了提示：${a.help} 步`, a.words && a.words.length && '点词：' + a.words.join('、')
 ].filter(Boolean).join('｜')]})).concat(likeLine(r), tellLines(r))});
 function newRecord(video) {
@@ -1125,10 +1127,10 @@ function noYouTube(why, video) {
 }
 
 let run = null;   // the video being watched
-Object.assign(EN, MORE_EN, CHALLENGE_EN, WARM_EN); Object.assign(UI, NEWS_UI, WARM_UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
+Object.assign(EN, MORE_EN, CHALLENGE_EN, WARM_EN, GAME_EN); Object.assign(UI, NEWS_UI, WARM_UI, GAME_UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 34;
+const BUILD = 35;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {

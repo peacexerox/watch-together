@@ -282,6 +282,7 @@ function openQuest(k) {
   speak(hello);
 }
 function drawCard(mood) {
+  if (run.game) { drawGame(); return; }
   const me = run, L = place(me.quest), n = me.stars.size;
   const facts = L.facts || [['首都 Capital', L.cap.join(' ')], ['人口 People', `大约 ${L.pop[0]}（${L.pop[1]}）`], ['面积 Area', `${L.area} 平方公里`], ['最高点 Highest point', `${L.hi[0]}，${L.hi[2]} 米`]];
   const box = el('div', {className: 'post'});
@@ -291,6 +292,7 @@ function drawCard(mood) {
   $('screen').classList.add('quest'); $('screen').replaceChildren(box);
 }
 function questNext() {
+  if (run && run.game) { gameNext(); return; }
   const me = run;
   if (!me || !me.quest) return;
   me.touched = Date.now();
@@ -381,8 +383,9 @@ function questShelf() {   // three to choose from, so there is no long list to f
   const p = progress(), keys = Object.keys(LANDS), at = (p.visits || 0) * 2 % keys.length;
   $('task').textContent = p.done === today() ? '✅ 今天的任务完成了！想玩可以再选一个。' : '今天的任务：选一个地方，答两三题，就看视频。';
   $('more').textContent = allLands ? '少一点' : '更多国家';
-  return ['kit', ...(allLands ? keys : [0, 1].map(i => keys[(at + i) % keys.length]))].map(k => el('button', {type: 'button', className: 'land', onclick: () => openQuest(k)},
+  const places = ['kit', ...(allLands ? keys : [0, 1].map(i => keys[(at + i) % keys.length]))].map(k => el('button', {type: 'button', className: 'land', onclick: () => openQuest(k)},
     el('span', {innerHTML: ball(k, p.stamps[k] ? 'happy' : 'calm')}), el('b', {textContent: place(k).zh}), el('small', {textContent: p.stamps[k] ? '✅ 去过了' : place(k).en})));
+  return [places[0], ...gameShelf(), ...places.slice(1)];
 }
 
 /* ---------- Short tricks ---------- */

@@ -1233,3 +1233,4 @@ Object.assign(PINYIN, {"电脑": "diàn nǎo", "不一定": "bù yí dìng", "�
 Object.assign(PINYIN, {"汉": "hàn", "堡": "bǎo", "彩": "cǎi", "虹": "hóng", "乱": "luàn", "夹": "jiā", "以前先": "yǐ qián xiān"});
 Object.assign(PINYIN, {"敢": "gǎn", "池": "chí", "踩": "cǎi", "推倒": "tuī dǎo", "倒下": "dǎo xià", "全倒": "quán dǎo", "都倒": "dōu dǎo", "敢不敢": "gǎn bu gǎn"});
 Object.assign(PINYIN, {"安静地": "ān jìng de"});
+Object.assign(PINYIN, {"同一只": "tóng yì zhī", "一模一样": "yì mú yí yàng"});
