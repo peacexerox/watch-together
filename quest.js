@@ -480,6 +480,7 @@ function keypad(done) {
   const step = () => { pad.classList.toggle('ready', !!v); tell.textContent = v ? '② 按“确定”' : '① 按数字'; };
   const ok = el('button', {type: 'button', className: 'go', textContent: '确定', onclick: () => { if (v) { const n = v; v = ''; if (done(+n) !== false) { out.textContent = n; pad.querySelectorAll('button').forEach(b => { b.disabled = true; }); tell.remove(); } else out.textContent = '?'; step(); } }});
   const pad = el('div', {className: 'pad'}, tell, out, ...'1234567890'.split('').concat('⌫').map(d => el('button', {type: 'button', textContent: d, ariaLabel: d === '⌫' ? '删掉一个数字' : d, onclick: () => put(d)})), ok);
+  pad.say = n => { v = String(n).slice(0, 8); ok.onclick(); };
   pad.tabIndex = -1;
   pad.onkeydown = e => { if (/^\d$/.test(e.key)) put(e.key); else if (e.key === 'Backspace') put('⌫'); else if (e.key === 'Enter' && e.target === pad) ok.click(); else return; e.preventDefault(); };
   return pad;
