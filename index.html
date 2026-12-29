@@ -219,15 +219,15 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=35"></script>
-<script src="bank.js?v=35"></script>
-<script src="quest.js?v=35"></script>
-<script src="voice.js?v=35"></script>
-<script src="more.js?v=35"></script>
-<script src="challenge.js?v=35"></script>
-<script src="news.js?v=35"></script>
-<script src="warm.js?v=35"></script>
-<script src="game.js?v=35"></script>
+<script src="pinyin.js?v=36"></script>
+<script src="bank.js?v=36"></script>
+<script src="quest.js?v=36"></script>
+<script src="voice.js?v=36"></script>
+<script src="more.js?v=36"></script>
+<script src="challenge.js?v=36"></script>
+<script src="news.js?v=36"></script>
+<script src="warm.js?v=36"></script>
+<script src="game.js?v=36"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -264,8 +264,8 @@ const VIDEOS = [
     {at:121, type:'talk', pic:'🥣', q:'你早上吃什么？', py:'Nǐ zǎoshang chī shénme?', en:'What do you eat in the morning?', words:{'早上':'zǎoshang · morning','吃':'chī · eat'}, easy:'你吃面包，还是吃鸡蛋？', tip:'可以这样说：我早上吃……', ideas:[['🍞','面包','我早上吃面包。'],['🥚','鸡蛋','我早上吃鸡蛋。'],['🥛','牛奶','我早上喝牛奶。']]}
   ]},
   {id:'QkYm02MRCc0', title:'十种奇怪的食物 10 AI Foods in Real Life', cues:[
-    {at:91, up:{type:'choice', test:true, pic:"🌍", q:"地球表面大约十分之七是海，其他是陆地。陆地大约占多少？", en:"About seven tenths of the Earth’s surface is sea; the rest is land. About how much is land?", words:{"表面": "biǎomiàn · surface", "陆地": "lùdì · land", "占": "zhàn · take up"}, easy:"把地球表面分成十份，海是七份。", options:["十分之三", "十分之七", "七分之三"], tip:"十份减去七份，还有几份？", why:"十份里有三份是陆地，就是十分之三。"}, type:'choice', test:true, pic:'🌍', q:'这个蓝色和绿色的球，看起来像什么？', py:'Zhège lánsè hé lǜsè de qiú, kàn qǐlái xiàng shénme?', en:'What does this blue and green ball look like?', words:{'球':'qiú · ball','看起来':'kàn qǐlái · looks','像':'xiàng · be like'}, easy:'蓝色是海，绿色是地。我们都住在上面。', options:['地球','月亮','太阳'], pics:['🌍','🌕','☀️'], tip:'我们都住在上面。', why:'可以说：它看起来像地球。'},
-    {at:271, up:{type:'choice', test:true, pic:"🍰", q:"一个蛋糕平均切成 8 块，吃了 3 块。还剩这个蛋糕的几分之几？", en:"A cake is cut into 8 equal pieces and 3 are eaten. What fraction of the cake is left?", words:{"平均": "píngjūn · equally", "几分之几": "jǐ fēn zhī jǐ · what fraction"}, easy:"先算还剩几块。一共有 8 块。", options:["八分之五", "八分之三", "五分之三"], tip:"8 减 3 等于多少？", why:"还剩 5 块，一共 8 块，就是八分之五。"}, type:'choice', test:true, pic:'🍰', q:'蛋糕上面（　）有草莓，（　）有蓝莓。哪一组最合适？', py:'Dàngāo shàngmiàn (   ) yǒu cǎoméi, (   ) yǒu lánméi. Nǎ yì zǔ zuì héshì?', en:'On the cake there are (   ) strawberries (   ) blueberries. Which pair fits best?', words:{'蛋糕':'dàngāo · cake','蓝莓':'lánméi · blueberry','一组':'yì zǔ · a pair, a set'}, easy:'两种水果都有。', options:['不但……而且……','因为……所以……','虽然……但是……'], tip:'草莓有，蓝莓也有。', why:'两样都有，用“不但……而且……”。'},
+    {at:91, up:{type:'choice', test:true, pic:"🌍", q:"地球表面大约十分之七是海，其他是陆地。陆地大约占多少？", en:"About seven tenths of the Earth’s surface is sea; the rest is land. About how much is land?", words:{"表面": "biǎomiàn · surface", "陆地": "lùdì · land", "占": "zhàn · take up"}, easy:"把地球表面分成十份，海是七份。", options:["十分之三", "十分之七", "七分之三"], tip:"十份减去七份，还有三份。先说一共几份，再说有几份。", why:"十份里有三份是陆地，就是十分之三。"}, type:'choice', test:true, pic:'🌍', q:'这个蓝色和绿色的球，看起来像什么？', py:'Zhège lánsè hé lǜsè de qiú, kàn qǐlái xiàng shénme?', en:'What does this blue and green ball look like?', words:{'球':'qiú · ball','看起来':'kàn qǐlái · looks','像':'xiàng · be like'}, easy:'蓝色是海，绿色是地。我们都住在上面。', options:['地球','月亮','太阳'], pics:['🌍','🌕','☀️'], tip:'我们都住在上面。', why:'可以说：它看起来像地球。'},
+    {at:271, up:{type:'choice', test:true, pic:"🍰", q:"一个蛋糕平均切成 8 块，吃了 3 块。还剩这个蛋糕的几分之几？", en:"A cake is cut into 8 equal pieces and 3 are eaten. What fraction of the cake is left?", words:{"平均": "píngjūn · equally", "几分之几": "jǐ fēn zhī jǐ · what fraction"}, easy:"先算还剩几块。一共有 8 块。", options:["八分之五", "八分之三", "五分之三"], tip:"还剩 5 块。先说一共几块，再说还剩几块。", why:"一共 8 块，还剩 5 块，就是八分之五。"}, type:'choice', test:true, pic:'🍰', q:'蛋糕上面（　）有草莓，（　）有蓝莓。哪一组最合适？', py:'Dàngāo shàngmiàn (   ) yǒu cǎoméi, (   ) yǒu lánméi. Nǎ yì zǔ zuì héshì?', en:'On the cake there are (   ) strawberries (   ) blueberries. Which pair fits best?', words:{'蛋糕':'dàngāo · cake','蓝莓':'lánméi · blueberry','一组':'yì zǔ · a pair, a set'}, easy:'两种水果都有。', options:['不但……而且……','因为……所以……','虽然……但是……'], tip:'草莓有，蓝莓也有。', why:'两样都有，用“不但……而且……”。'},
     {at:466, up:{type:'choice', test:true, pic:"🥝", q:"哪一个“把”字句是对的？", en:"Which “bǎ” sentence is correct?", words:{"句": "jù · sentence"}, easy:"先说谁，再说“把”和东西，最后说怎么样了。", options:["她把猕猴桃切开了。", "她切开了把猕猴桃。", "把猕猴桃她切开了。"], tip:"“把”放在“切”的前面。", why:"谁＋把＋东西＋怎么样：她把猕猴桃切开了。"}, type:'say', pic:'🥝', q:'听一听，再读这个句子。', py:'Míhóutáo lǐmiàn shì lǜsè de, hái yǒu hěn duō hēi zǐr.', en:'Listen, then read this sentence aloud.', word:'猕猴桃里面是绿色的，还有很多黑籽儿。', words:{'读':'dú · read aloud','句子':'jùzi · sentence'}, easy:'一段一段地读：猕猴桃里面是绿色的……还有很多黑籽儿。', why:'猕猴桃就是英文的 kiwi。'},
     {at:680, type:'talk', pic:'🤔', q:'哪一种食物最奇怪？为什么？', py:'Nǎ yì zhǒng shíwù zuì qíguài? Wèishénme?', en:'Which food is the strangest? Why?', words:{'食物':'shíwù · food','奇怪':'qíguài · strange','为什么':'wèishénme · why'}, easy:'你看到了哪些吃的？哪个不像吃的？', tip:'可以这样说：我觉得……最奇怪，因为……', ideas:[['🌍','地球','我觉得地球最奇怪，因为球不能吃。'],['🫧','泡泡','我觉得泡泡最奇怪，因为它是透明的。'],['🥝','猕猴桃','我觉得猕猴桃最奇怪，因为它像玻璃。']]}
   ], easier:[
@@ -682,7 +682,9 @@ const EN = {
   "七分之三": "three sevenths",
   "先算还剩几块。一共有 8 块。": "First find how many pieces are left. There were 8.",
   "8 减 3 等于多少？": "What is 8 minus 3?",
-  "还剩 5 块，一共 8 块，就是八分之五。": "5 of the 8 pieces are left: five eighths.",
+  "一共 8 块，还剩 5 块，就是八分之五。": "8 pieces in all, 5 are left: five eighths.",
+  "还剩 5 块。先说一共几块，再说还剩几块。": "5 are left. In Chinese, first say how many in all, then how many are left.",
+  "十份减去七份，还有三份。先说一共几份，再说有几份。": "Ten parts minus seven leaves three. In Chinese, first say how many parts in all, then how many you have.",
   "八分之五": "five eighths",
   "八分之三": "three eighths",
   "五分之三": "three fifths",
@@ -1130,7 +1132,7 @@ let run = null;   // the video being watched
 Object.assign(EN, MORE_EN, CHALLENGE_EN, WARM_EN, GAME_EN); Object.assign(UI, NEWS_UI, WARM_UI, GAME_UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 35;
+const BUILD = 36;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
