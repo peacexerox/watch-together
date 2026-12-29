@@ -21,8 +21,54 @@ const PASSPORT = {id: 'sTqvRmSwaTo', title: '美食护照：13 个国家的菜 F
   {"at": 710, "type": "talk", "pic": "🇻🇳", "clue": ["越南河粉是一大碗热汤，里面有米做的粉、肉和青菜。", "Vietnamese pho is a big bowl of hot soup with rice noodles, meat and greens."], "q": "你会怎么吃？用“先……，再……”说一说。", "en": "How would you eat it? Use “first…, then…”.", "words": {"怎么": "zěn me · how"}, "easy": "你先喝汤，还是先吃粉？", "tip": "可以这样说：我先喝汤，再吃粉。", "ideas": [["🍲", "喝汤", "我先喝一口汤，再吃粉。"], ["🥬", "青菜", "我先吃青菜，再吃肉。"], ["🌬️", "吹一吹", "我先吹一吹，再慢慢吃。"]], "why": "每个人的吃法都不一样，真有意思！"},
   {"at": 890, "type": "talk", "pic": "🏅", "clue": ["护照盖满了！日本、韩国、印度、菲律宾、越南，我们都去过了。", "The passport is full! Japan, Korea, India, the Philippines, Vietnam: we have been to them all."], "q": "现在你最想试哪一道菜？为什么？", "en": "Now which dish do you most want to try? Why?", "words": {"试": "shì · try", "一道菜": "yí dào cài · one dish"}, "easy": "哪一道看起来最好吃？哪一道最奇怪？", "tip": "可以这样说：我最想试……，因为……", "recall": true, "ideas": [["🧊", "混一混的冰", "我最想试混一混的冰，因为天热的时候很凉快。"], ["🥬", "泡菜", "我最想试泡菜，因为我喜欢酸酸辣辣的。"], ["🫘", "纳豆", "我最想试纳豆，因为它会拉丝，很好玩。"]], "why": "你是美食小专家了！给家人介绍一下这道菜。"}
 ]};
-const LONG = [CHALLENGE, PASSPORT];
+/* The third: a small mystery of our own, one badge for each clue. The story is ours and does not come from the film. */
+const DETECTIVE = {id: "jlHOCCGYedY", title: "小猫侦探：谁拿走了小鱼干？ Cat Detective", gates: 6, stamps: ["🔍", "🐢", "🐶", "🐟", "🪶", "🐱"], cues: [
+  {"at": 15, "type": "talk", "pic": "🕵️", "q": "你猜是谁拿走的？为什么？", "en": "Who do you think took it? Why?", "words": {"猜": "cāi · guess", "拿走": "ná zǒu · take away"}, "easy": "谁最喜欢吃鱼？", "tip": "可以这样说：我猜是……，因为……", "ideas": [["🐱", "小猫", "我猜是小猫，因为它最喜欢吃鱼。"], ["🦜", "鹦鹉", "我猜是鹦鹉，因为它会飞。"]], "why": "好侦探先猜一猜，再找线索。", "clue": ["桌子上的小鱼干不见了！家里有小猫、小狗、鹦鹉和乌龟。你来当侦探。", "The dried fish on the table is gone! At home are a cat, a dog, a parrot and a turtle. You are the detective."]},
+  {"at": 110, "type": "choice", "pic": "🐢", "q": "谁不可能拿到小鱼干？", "en": "Who could not have reached the dried fish?", "words": {"不可能": "bù kě néng · not possible"}, "easy": "桌子很高。谁上不去？", "options": ["乌龟", "小猫", "鹦鹉"], "tip": "再读一读线索，找“爬不上去”。", "why": "乌龟爬不上去，所以不是它。", "clue": ["小鱼干放在高高的桌子上。乌龟走得很慢，也爬不上去。", "The dried fish was on a high table. The turtle is slow and cannot climb up."]},
+  {"at": 215, "type": "choice", "pic": "🐾", "q": "为什么不是小狗？", "en": "Why was it not the dog?", "words": {"为什么": "wèi shén me · why"}, "easy": "脚印是湿的，小狗的脚呢？", "options": ["它的脚是干的", "它不会走路", "它的脚很大"], "tip": "比一比：脚印和小狗的脚，一样吗？", "why": "脚印是湿的，小狗的脚是干的，所以不是它。", "clue": ["外面在下雨，地上有湿湿的脚印。小狗一直在家里睡觉，脚是干的。", "It is raining outside, and there are wet footprints on the floor. The dog has been asleep at home, and its feet are dry."]},
+  {"at": 320, "type": "num", "pic": "🐟", "q": "少了几条小鱼干？", "en": "How many dried fish are missing?", "words": {"少了": "shǎo le · are missing"}, "easy": "先算本来一共有几条，再减去现在剩下的。", "tip": "4 个 8 是几？再减 19。", "why": "4 × 8 = 32，32 − 19 = 13。", "clue": ["本来有 4 盘小鱼干，每盘 8 条。现在一共只剩 19 条。", "There were 4 plates of dried fish with 8 on each. Now only 19 are left in all."], "sub": "math", "sk": "两步应用题", "lv": 4, "key": "math:kBoth", "num": 13, "eq": "4 × 8 − 19"},
+  {"at": 430, "type": "choice", "pic": "🪶", "q": "这根毛告诉我们什么？", "en": "What does this hair tell us?", "words": {"毛": "máo · hair", "告诉": "gào sù · tell"}, "easy": "谁的身上有羽毛？", "options": ["不是鹦鹉拿的", "是鹦鹉拿的", "小鱼干有毛"], "tip": "鹦鹉身上是羽毛，这根是羽毛吗？", "why": "不是羽毛，就不是鹦鹉。只剩下一个了！", "clue": ["桌子旁边有一根软软的白毛。它不是羽毛。", "Beside the table is one soft white hair. It is not a feather."]},
+  {"at": 540, "type": "talk", "pic": "💡", "q": "是谁拿走的？用“因为……，所以……”说一说。", "en": "Who took it? Use “because…, so…”.", "words": {"因为": "yīn wèi · because", "所以": "suǒ yǐ · so"}, "easy": "四个里面，还剩下谁？", "tip": "可以这样说：因为不是……，所以是……", "ideas": [["🐱", "小猫", "因为不是乌龟、小狗和鹦鹉，所以是小猫。"], ["🐾", "脚印和白毛", "因为有湿脚印和白毛，所以是小猫。"]], "why": "对了，是小猫！你把线索都放在一起了。", "clue": ["不是乌龟，不是小狗，也不是鹦鹉。地上有湿脚印，桌子旁边有白毛。", "Not the turtle, not the dog, not the parrot. There are wet footprints on the floor and a white hair by the table."]},
+  {"at": 640, "type": "talk", "pic": "🎁", "q": "你觉得小猫做得对吗？它应该先做什么？", "en": "Do you think the cat did right? What should it have done first?", "words": {"应该": "yīng gāi · should"}, "easy": "没有问就拿走，别人会怎么想？", "tip": "可以这样说：我觉得……，它应该先……", "ideas": [["🙋", "先问一问", "我觉得它是好心，可是它应该先问一问。"], ["💌", "留一张纸条", "我觉得它应该先留一张纸条。"]], "why": "案子破了！你是真正的小侦探。", "clue": ["小猫说：“我没有偷吃！我把小鱼干藏起来，想给大家一个惊喜。”", "The cat says: “I did not eat them! I hid the dried fish as a surprise for everyone.”"], "recall": true}
+]};
+const LONG = [DETECTIVE, PASSPORT, CHALLENGE];
 const CHALLENGE_EN = {
+  "谁最喜欢吃鱼？": "Who likes fish best?",
+  "可以这样说：我猜是……，因为……": "You could say: I guess it was…, because…",
+  "好侦探先猜一猜，再找线索。": "A good detective guesses first, then looks for clues.",
+  "我猜是小猫，因为它最喜欢吃鱼。": "I guess it was the cat, because it likes fish best.",
+  "我猜是鹦鹉，因为它会飞。": "I guess it was the parrot, because it can fly.",
+  "桌子很高。谁上不去？": "The table is high. Who cannot get up there?",
+  "再读一读线索，找“爬不上去”。": "Read the clue again and look for “cannot climb up”.",
+  "乌龟爬不上去，所以不是它。": "The turtle cannot climb up, so it was not the turtle.",
+  "乌龟": "the turtle",
+  "小猫": "the cat",
+  "鹦鹉": "the parrot",
+  "脚印是湿的，小狗的脚呢？": "The prints are wet. What about the dog’s feet?",
+  "比一比：脚印和小狗的脚，一样吗？": "Compare the prints with the dog’s feet. Are they the same?",
+  "脚印是湿的，小狗的脚是干的，所以不是它。": "The prints are wet and the dog’s feet are dry, so it was not the dog.",
+  "它的脚是干的": "its feet are dry",
+  "它不会走路": "it cannot walk",
+  "它的脚很大": "its feet are big",
+  "先算本来一共有几条，再减去现在剩下的。": "First work out how many there were, then take away what is left.",
+  "4 个 8 是几？再减 19。": "What are 4 eights? Then take away 19.",
+  "4 × 8 = 32，32 − 19 = 13。": "4 × 8 = 32, and 32 − 19 = 13.",
+  "谁的身上有羽毛？": "Who has feathers?",
+  "鹦鹉身上是羽毛，这根是羽毛吗？": "A parrot has feathers. Is this a feather?",
+  "不是羽毛，就不是鹦鹉。只剩下一个了！": "Not a feather, so not the parrot. Only one is left!",
+  "不是鹦鹉拿的": "the parrot did not take it",
+  "是鹦鹉拿的": "the parrot took it",
+  "小鱼干有毛": "dried fish has hair",
+  "四个里面，还剩下谁？": "Of the four, who is left?",
+  "可以这样说：因为不是……，所以是……": "You could say: because it was not…, it was…",
+  "对了，是小猫！你把线索都放在一起了。": "Yes, it was the cat! You put all the clues together.",
+  "因为不是乌龟、小狗和鹦鹉，所以是小猫。": "Because it was not the turtle, the dog or the parrot, it was the cat.",
+  "因为有湿脚印和白毛，所以是小猫。": "Because there were wet footprints and a white hair, it was the cat.",
+  "没有问就拿走，别人会怎么想？": "It took them without asking. How would others feel?",
+  "可以这样说：我觉得……，它应该先……": "You could say: I think…, it should first…",
+  "案子破了！你是真正的小侦探。": "Case solved! You are a real detective.",
+  "我觉得它是好心，可是它应该先问一问。": "I think it meant well, but it should ask first.",
+  "我觉得它应该先留一张纸条。": "I think it should leave a note first.",
   '它聪明吗？它的嘴巴有力气吗？': 'Is it clever? Is its beak strong?', '可以这样说：我觉得它能，因为……': 'You could say: I think it can, because…', '我觉得它能，因为它很聪明。': 'I think it can, because it is very clever.', '我觉得它不能，因为盒子太难了。': 'I think it cannot, because the box is too hard.', '记住你猜的，最后我们再看看。': 'Remember your guess. We will look at it again at the end.',
   '是什么挡住了瓜子？': 'What is blocking the seeds?', '黄色的小棍子': 'the small yellow stick', '桌子的腿': 'the leg of the table', '鹦鹉的羽毛': 'the parrot’s feathers', '再读一读线索，找一找颜色。': 'Read the clue again and look for the color.', '小棍子一动，瓜子就掉下来一层。': 'Move the stick, and the seeds drop one level.',
   '第一步是什么？': 'What is the first step?', '推开小门': 'push the little door open', '吃瓜子': 'eat the seeds', '飞回家': 'fly home', '找一找线索里的“先”。': 'Look for the word “first” in the clue.', '先推门，再等瓜子掉下来，最后吃。': 'First push the door, then wait for the seeds to drop, and eat last.',
@@ -72,7 +118,7 @@ const CHALLENGE_EN = {
 };
 function stampBook(video, open) {   // the passport: a stamp for each question answered
   const n = video.gates, at = Math.min(open, n);
-  return `<svg viewBox="0 0 470 84" role="img" aria-label="护照有 ${n} 个章，盖了 ${at} 个" style="width:100%;max-width:470px;display:block">${video.stamps.map((s, i) => { const x = 40 + i * 78; return `<circle cx="${x}" cy="42" r="32" fill="${i < at ? '#fff2b8' : 'none'}" stroke="${i < at ? '#c2515f' : '#8fb7d8'}" stroke-width="4" ${i < at ? '' : 'stroke-dasharray="6 6"'}/><text x="${x}" y="${i < at ? 54 : 50}" font-size="${i < at ? 34 : 22}" text-anchor="middle" fill="currentColor">${i < at ? s : i + 1}</text>`; }).join('')}</svg>`;
+  return `<svg viewBox="0 0 470 84" role="img" aria-label="一共 ${n} 个章，盖了 ${at} 个" style="width:100%;max-width:470px;display:block">${video.stamps.map((s, i) => { const x = 40 + i * 78; return `<circle cx="${x}" cy="42" r="32" fill="${i < at ? '#fff2b8' : 'none'}" stroke="${i < at ? '#c2515f' : '#8fb7d8'}" stroke-width="4" ${i < at ? '' : 'stroke-dasharray="6 6"'}/><text x="${x}" y="${i < at ? 54 : 50}" font-size="${i < at ? 34 : 22}" text-anchor="middle" fill="currentColor">${i < at ? s : i + 1}</text>`; }).join('')}</svg>`;
 }
 function gateBox(open, video = CHALLENGE) {   // the box: opened doors are gone, and the seeds have dropped as far as they can
   if (video.stamps) return stampBook(video, open);

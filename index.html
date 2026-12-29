@@ -219,15 +219,15 @@ body.in #nav{background:var(--glow);border-color:var(--gold);font-size:22px;padd
 
 <div id="dial"><label><span class="lab">家长：多久问一题 Parents: how often</span><input id="often" type="range" min="0" max="3" step="1" aria-label="How often questions come in videos"></label><output id="oftenOut"></output></div>
 
-<script src="pinyin.js?v=36"></script>
-<script src="bank.js?v=36"></script>
-<script src="quest.js?v=36"></script>
-<script src="voice.js?v=36"></script>
-<script src="more.js?v=36"></script>
-<script src="challenge.js?v=36"></script>
-<script src="news.js?v=36"></script>
-<script src="warm.js?v=36"></script>
-<script src="game.js?v=36"></script>
+<script src="pinyin.js?v=37"></script>
+<script src="bank.js?v=37"></script>
+<script src="quest.js?v=37"></script>
+<script src="voice.js?v=37"></script>
+<script src="more.js?v=37"></script>
+<script src="challenge.js?v=37"></script>
+<script src="news.js?v=37"></script>
+<script src="warm.js?v=37"></script>
+<script src="game.js?v=37"></script>
 <script>
 /* ---------- Videos and their questions ----------
    Each video has two sets: cues (standard) and easier. A parent picks the level on each device.
@@ -1132,7 +1132,7 @@ let run = null;   // the video being watched
 Object.assign(EN, MORE_EN, CHALLENGE_EN, WARM_EN, GAME_EN); Object.assign(UI, NEWS_UI, WARM_UI, GAME_UI, SETS_EN, {'🔁 又见面了': '🔁 We meet again', '➕ 家长加的': '➕ Added by a parent', '🧩 长任务：一关一关往前走': '🧩 Long challenges, step by step'});
 /* New questions can reach a page that is already open: live.json holds {build, en: {...}, cues: {videoId: [cue, ...]}}.
    Raise BUILD here and "build" there together; an open page then loads the new version the next time it is on the home screen. */
-const BUILD = 36;
+const BUILD = 37;
 let live = {build: BUILD, en: {}, cues: {}};
 async function checkLive() {
   try {
