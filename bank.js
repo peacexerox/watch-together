@@ -81,6 +81,11 @@ const BANK = [
   {id:'g53',lv:4,focus:1,sk:'关联词',pic:'🎬',q:"只要做完作业，我们（　）可以看视频。哪个字对？",en:"As long as homework is done, we (   ) can watch a video. Which word fits?",o:[["就", "then"], ["才", "only then"], ["却", "yet"]],t:["“只要”的好朋友是“就”，“只有”的好朋友是“才”。", "“Zhǐyào” goes with “jiù”, and “zhǐyǒu” goes with “cái”."],w:["“只要……就……”是说：做到这件事，就可以了。", "“Zhǐyào… jiù…” means doing this one thing is enough."],e:["看清楚：是“只要”，不是“只有”。", "Look closely: it says “zhǐyào”, not “zhǐyǒu”."]},
   {id:'g54',lv:2,focus:1,sk:'阅读',pic:'😺',q:"小猫饿了，所以一直叫。小猫为什么叫？",en:"The kitten is hungry, so it keeps meowing. Why does it meow?",o:[["因为饿了", "because it is hungry"], ["因为困了", "because it is sleepy"], ["因为下雨了", "because it is raining"]],t:["“所以”前面的话，就是原因。", "The words before “suǒyǐ” are the reason."],w:["“所以”前面是原因，后面是结果。", "The reason comes before “suǒyǐ”, the result after it."],e:["找一找“所以”，再看它前面。", "Find “suǒyǐ”, then look before it."]},
   {id:'g55',lv:3,focus:1,sk:'成语',pic:'👯',q:"“一模一样”是什么意思？",en:"What does “yì mú yí yàng” mean?",o:[["完全一样", "exactly the same"], ["有一点像", "a little alike"], ["完全不一样", "completely different"]],t:["想一想两只长得一样的小猫。", "Think of two kittens that look the same."],w:["“一模一样”就是完全一样，找不到哪里不同。", "“Yì mú yí yàng” means exactly alike, with no difference to be found."],e:["这个词里有两个“一”，还有“一样”。", "The saying has “yī” twice, and “yíyàng”, the same."]},
+  {id:'g56',lv:3,focus:1,sk:'关联词',pic:'🌱',q:"只有天天浇水，小花（　）会开。哪个字对？",en:"Only with water every day (   ) the little flower opens. Which word fits?",o:[["才", "only then"], ["就", "then"], ["都", "all"]],t:["开头是“只有”。它的好朋友是谁？", "It starts with “zhǐyǒu”. Which word goes with it?"],w:["看到“只有”，后面就找“才”。", "When you see “zhǐyǒu”, look for “cái” after it."],e:["不浇水，花会开吗？不会。", "Without water, does it open? No."]},
+  {id:'g57',lv:3,focus:1,sk:'关联词',pic:'🚌',q:"（　）先买票，才能上车。哪个词对？",en:"(   ) you buy a ticket first can you get on the bus. Which word fits?",o:[["只有", "only if"], ["虽然", "although"], ["因为", "because"]],t:["后面有“才”。前面要用哪个词？", "“Cái” comes later. Which word comes first?"],w:["“只有……才……”：不买票，就不能上车。", "“Zhǐyǒu… cái…”: without a ticket you cannot get on."],e:["找一找“才”。谁是“才”的好朋友？", "Find “cái”. Which word is its friend?"]},
+  {id:'g58',lv:3,focus:1,sk:'读分数',pic:'🎩',q:"10 只小猫，3 只戴着帽子。戴帽子的小猫占多少？",en:"There are 10 cats and 3 wear hats. What fraction of the cats wear hats?",o:[["十分之三", "three tenths"], ["三分之十", "ten thirds"], ["十分之七", "seven tenths"]],t:["先说一共几只，再说戴帽子的几只。", "First say how many in all, then how many wear hats."],w:["一共 10 只，3 只戴帽子，就是十分之三。", "10 in all, 3 with hats: three tenths."],e:["一共有几只？这个数字先说。", "How many in all? Say that number first."]},
+  {id:'g59',lv:3,focus:1,sk:'读分数',pic:'🍫',q:"一块巧克力分成一样大的 6 份，吃了 1 份。还剩多少？",en:"A chocolate bar is split into 6 equal parts and 1 is eaten. How much is left?",o:[["六分之五", "five sixths"], ["六分之一", "one sixth"], ["五分之六", "six fifths"]],t:["还剩几份？先说一共几份。", "How many parts are left? Say how many in all first."],w:["一共 6 份，还剩 5 份，就是六分之五。", "6 parts in all, 5 left: five sixths."],e:["6 份吃了 1 份，还有 5 份。", "6 parts, 1 eaten, so 5 are left."]},
+  {id:'g60',lv:2,focus:1,sk:'好习惯',pic:'🥣',q:"小猫早上先喝热热的粥，再吃别的。为什么？",en:"In the morning the cat has hot porridge first, then other food. Why?",o:[["肚子会很舒服", "its tummy feels good"], ["粥是白色的", "porridge is white"], ["它不想睡觉", "it does not want to sleep"]],t:["早上的肚子是空的，还是饱的？", "Is your tummy empty or full in the morning?"],w:["早上肚子空空的，先吃热的，肚子舒服。", "Your tummy is empty in the morning. Hot food first makes it feel good."],e:["喝了热热的粥，肚子怎么样？", "How does your tummy feel after hot porridge?"]},
   {id:'jo1',lv:3,c:'jo',sk:'阅读',pic:'🛟',q:'为什么人在死海里不会沉下去？',en:'Why do people not sink in the Dead Sea?',o:[['因为水非常咸','because the water is very salty'],['因为水非常热','because the water is very hot'],['因为湖非常小','because the lake is very small']],t:['找一找短文里说水怎么样。','Find what the text says about the water.'],w:['水里的盐很多，人就容易浮起来。','With so much salt in the water, people float easily.'],e:['死海的水有什么特别？','What is special about the water of the Dead Sea?']},
   {id:'jo2',lv:5,c:'jo',sk:'阅读',pic:'📖',q:'这段短文主要说了什么？',en:'What is this text mainly about?',o:[['约旦有特别的自然和古老的城市','Jordan has special nature and an old city'],['怎么在石头上刻房子','how to carve houses in rock'],['为什么要多看书','why we should read more']],t:['短文说了沙漠、死海，还有古城。','It mentions the desert, the Dead Sea and the old city.'],w:['每一句都在介绍约旦，所以第一个最完整。','Every sentence introduces Jordan, so that choice covers it all.'],e:['每句话都在说哪个国家？说了它的什么？','Which country is every sentence about, and what about it?']},
   {id:'ja1',lv:3,c:'ja',sk:'阅读',pic:'🐟',q:'为什么日本人常常吃鱼？',en:'Why do people in Japan often eat fish?',o:[['因为四面都是海','because there is sea on every side'],['因为山上有雪','because there is snow on the mountain'],['因为春天有樱花','because there are blossoms in spring']],t:['看第一句的“所以”，原因在它前面。','Look at “so” in the first sentence. The reason comes before it.'],w:['日本是岛国，离海很近，鱼很多。','Japan is made of islands near the sea, with plenty of fish.'],e:['日本的旁边有什么？那里有很多鱼。','What is around Japan, with many fish in it?']},
@@ -122,6 +127,7 @@ const HABITS = [
     ['🌅','早上起床以后，先做什么？','After you get up in the morning, what do you do first?',[['穿衣服，吃早饭','get dressed and have breakfast'],['躺着看平板','lie there with the tablet'],['找零食吃','look for snacks']],'先穿好衣服，再吃温热的早饭，最后看视频。这样一天都有精神。','First get dressed, then have a warm breakfast, and watch videos last. Then you have energy all day.'],
     ['📱','早上，小猫刚刚醒来，就躺在床上看视频。这是好习惯，还是坏习惯？','As soon as the cat wakes up, it lies in bed watching videos. Good habit or bad habit?',BAD,'很早醒来，可以再睡一会儿，也可以起来穿衣服。眼睛和身体早上也要休息好。','If you wake up early, you can sleep a little more, or get up and get dressed. Eyes and body need good rest in the morning too.'],
     ['👕','小猫起床以后，先穿衣服，再吃早饭，最后看视频。这是好习惯，还是坏习惯？','After getting up, the cat gets dressed, then has breakfast, and watches videos last. Good habit or bad habit?',GOOD,'先做好早上的事，再看视频，心里很轻松。','When the morning things are done first, watching feels easy and free.'],
+    ['👀','小猫一醒来就看视频，眼睛累了，肚子也饿了。它应该先做什么？','The cat watched videos as soon as it woke up. Now its eyes are tired and it is hungry. What should it have done first?',[['穿衣服，吃早饭','get dressed and have breakfast'],['再看一个视频','watch one more video'],['去找零食','look for snacks']],'先穿衣服，再吃热热的早饭，眼睛也休息好了。视频最后看。','First get dressed, then have a hot breakfast, and your eyes have rested too. Videos come last.'],
     ['⏰','你很早就醒了，外面天很黑。怎么做最好？','You wake up very early and it is still dark. What is best to do?',[['闭上眼睛，再睡一会儿','close your eyes and sleep a bit more'],['躺着看视频','lie there watching videos'],['去吃冰淇淋','go and eat ice cream']],'多睡一会儿，身体休息好，白天才有精神。','With a bit more sleep your body rests well, and you have energy in the day.']]},
   {id:'cold', ask:[
     ['🧊','早上肚子空空的，小猫先吃冰冻的酸奶。这是好习惯，还是坏习惯？','In the morning, with an empty tummy, the cat has frozen yogurt first. Good habit or bad habit?',BAD,'早上肚子是空的，先吃凉的，肚子可能会不舒服。先吃温热的早饭。','In the morning your tummy is empty. Cold food first can upset it. Have a warm breakfast first.'],
@@ -182,7 +188,8 @@ const IDEAS = {
     ['n4','23 × 11 = 253。看中间的 5，它就是 2 + 3！','23 × 11 = 253. Look at the 5 in the middle: it is 2 + 3!'],
     ['n5','从 1 加到 10，先找朋友：1 和 10，2 和 9，3 和 8……五对都是 11，一共 55。','To add 1 up to 10, find partners: 1 and 10, 2 and 9, 3 and 8… five pairs of 11 make 55.'],
     ['n6','乘 4 就是翻一倍，再翻一倍。15 × 4：15，30，60！','Times 4 means double, then double again. 15 × 4: 15, 30, 60!'],
-    ['n7','“分之”就像一条楼板。先说楼下的数字，再说楼上的。四分之三：4 住楼下，3 住楼上。','“Fēn zhī” is like the floor between two levels. Say the number downstairs first, then the one upstairs. In three quarters, 4 lives downstairs and 3 lives upstairs.']
+    ['n7','“分之”就像一条楼板。先说楼下的数字，再说楼上的。四分之三：4 住楼下，3 住楼上。','“Fēn zhī” is like the floor between two levels. Say the number downstairs first, then the one upstairs. In three quarters, 4 lives downstairs and 3 lives upstairs.'],
+    ['n8','52 减 8，不够减？先减 2，到 50。再减 6，就是 44！','52 minus 8 looks hard? First take away 2 to reach 50. Then take away 6, and you have 44!']
   ],
   字词:[
     ['w1','“休”是一个人靠着一棵树。他在休息！','“Xiū” is a person leaning on a tree. They are resting!'],
@@ -219,17 +226,24 @@ const IDEAS = {
     ['r9','猜一猜：什么“人”不怕冷，最怕太阳？','Guess: which “person” is not afraid of the cold, but fears the sun most?','雪人！','A snowman! In Chinese it is a “snow person”.'],
     ['r10','猜一猜：什么东西有四条腿，却不会走路？','Guess: what has four legs but cannot walk?','桌子！','A table!'],
     ['r11','猜一猜：什么东西，打破了才能吃？','Guess: what do you have to break before you can eat it?','鸡蛋！','An egg!'],
-    ['r12','猜一猜：什么球最大，却没有人能拍？','Guess: which “ball” is the biggest, yet nobody can bounce it?','地球！','The Earth! In Chinese it is the “ground ball”.']
+    ['r12','猜一猜：什么球最大，却没有人能拍？','Guess: which “ball” is the biggest, yet nobody can bounce it?','地球！','The Earth! In Chinese it is the “ground ball”.'],
+    ['r13','猜一猜：什么东西，越洗越小？','Guess: what gets smaller the more you wash with it?','肥皂！','Soap!'],
+    ['r14','猜一猜：什么东西有很多牙，却从来不咬人？','Guess: what has many teeth but never bites?','梳子！','A comb!'],
+    ['r15','猜一猜：什么东西，你一说话，它就没有了？','Guess: what is gone as soon as you speak?','安静！','Silence!']
   ],
   笑话:[
     ['j1','为什么数学书不开心？','Why is the math book unhappy?','因为它有太多问题了！','Because it has too many problems!'],
     ['j2','小鱼为什么不敢上网？','Why is the little fish afraid to go online? (In Chinese, “go online” is “get on the net”.)','因为它怕被网住！','Because it is afraid of being caught in the net!'],
-    ['j3','0 看见了 8，它会说什么？','0 meets 8. What does it say?','你的腰带真好看！','Nice belt!']
+    ['j3','0 看见了 8，它会说什么？','0 meets 8. What does it say?','你的腰带真好看！','Nice belt!'],
+    ['j4','什么鸭子用两只脚走路？','Which ducks walk on two feet?','所有的鸭子！','All of them!'],
+    ['j5','两根香蕉一起走路。前面的太热，脱了外套。后来怎么样了？','Two bananas go for a walk. The one in front is hot and takes off its coat. What happens next?','后面的香蕉滑倒了！','The one behind slips on it!'],
+    ['j6','冰块为什么总是很冷静？','Why is an ice cube always calm? (In Chinese, “calm” is written “cold” and “quiet”.)','因为它又冷又安静！','Because it is both cold and quiet!']
   ],
   习惯:[
     ['b5','早上三步走：穿衣服，吃早饭，看视频。你能说一遍吗？','Three morning steps: get dressed, have breakfast, watch videos. Can you say it once?'],
     ['b6','早上的肚子刚刚醒来，喜欢温热的东西。凉的等一等再吃。','In the morning your tummy has just woken up and likes warm things. Cold things can wait.'],
     ['b7','平板锁上了，不是坏事。那是你的眼睛在放假！','A locked tablet is not a bad thing. Your eyes are on holiday!'],
+    ['b8','早上的肚子像一间空空的小房间。先喝一碗热热的粥，房间就暖和了。','In the morning your tummy is like an empty little room. A bowl of hot porridge first makes the room warm.'],
     ['b1','洗手要洗多久？唱两遍生日歌，时间刚刚好！','How long should you wash your hands? Sing the birthday song twice, and that is just right!'],
     ['b2','眼睛也要休息。看二十分钟，就看看远的地方。','Eyes need a rest too. After twenty minutes, look at something far away.'],
     ['b3','睡觉的时候，大脑还在工作，它在整理今天学过的东西。','While you sleep, your brain is still working. It sorts what you learned today.'],
