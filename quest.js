@@ -125,6 +125,10 @@ const MATH = {
     t:[`看千位上的数，是 ${k}。五或更大就进一。`, `Look at the thousands digit, ${k}. Five or more rounds up.`], w:[`千位是 ${k}，${k >= 5 ? '进一' : '不进'}，所以大约是 ${n * 1e4}。`, `The thousands digit is ${k}, so round ${k >= 5 ? 'up' : 'down'}: about ${n * 1e4}.`], e:['找离它最近的整万数，像 10000、20000、30000。','Find the nearest count of ten thousands, such as 10000, 20000 or 30000.']}; }},
   cmp:{lv:5, sk:'比较分数', make() { let a, b, c, d; do { b = oneOf([3,4,5,6,8]); d = oneOf([3,4,5,6,8]); a = R(1, b - 1); c = R(1, d - 1); } while (b === d || a * d === b * c || Math.abs(a / b - c / d) > .3); const big = a * d > b * c; return {pic:'🥧', q:`${a}/${b} 和 ${c}/${d}，哪个大？`, en:`Which is bigger, ${a}/${b} or ${c}/${d}?`, o:[big ? [`${a}/${b}`] : [`${c}/${d}`], big ? [`${c}/${d}`] : [`${a}/${b}`], ['一样大','the same size']], aid:frac(a, b) + frac(c, d, '#2f8f5b'),
     t:[`把下面的数都变成 ${b * d}，再比上面的数。`, `Make both bottoms ${b * d}, then compare the tops.`], w:[`${a}/${b} = ${a * d}/${b * d}，${c}/${d} = ${c * b}/${b * d}，所以 ${big ? `${a}/${b}` : `${c}/${d}`} 大。`, `${a}/${b} = ${a * d}/${b * d} and ${c}/${d} = ${c * b}/${b * d}, so ${big ? `${a}/${b}` : `${c}/${d}`} is bigger.`], e:['看图，哪一条涂了颜色的部分更长？','Look at the bars. Which colored part is longer?']}; }},
+  unit1:{lv:2, sk:'单位换算', make() { const a = R(2, 9); return {pic:'📏', q:`${a} 公里等于多少米？`, en:`How many meters are ${a} kilometers?`, num:a * 1000, eq:`${a} × 1000`,
+    t:['1 公里 = 1000 米。','1 kilometer = 1000 meters.'], w:[`${a} 个 1000 米，就是 ${a * 1000} 米。`, `${a} lots of 1000 meters make ${a * 1000} meters.`], e:[`1 公里是 1000 米。${a} 公里是 ${a} 个 1000 米。`, `1 kilometer is 1000 meters. ${a} kilometers are ${a} lots of 1000 meters.`]}; }},
+  unit2:{lv:3, sk:'单位换算', make() { const a = R(2, 9), b = R(1, 9) * 100; return {pic:'🐾', q:`小猫走了 ${a} 公里，又走了 ${b} 米。一共走了多少米？`, en:`The cat walked ${a} kilometers, and then ${b} more meters. How many meters is that in total?`, num:a * 1000 + b, eq:`${a * 1000} + ${b}`,
+    t:[`先把 ${a} 公里变成 ${a * 1000} 米。`, `First turn ${a} kilometers into ${a * 1000} meters.`], w:[`${a} 公里 = ${a * 1000} 米，${a * 1000} + ${b} = ${a * 1000 + b} 米。`, `${a} kilometers = ${a * 1000} meters, and ${a * 1000} + ${b} = ${a * 1000 + b} meters.`], e:['1 公里 = 1000 米。都变成米，再加起来。','1 kilometer = 1000 meters. Turn everything into meters, then add.']}; }},
   unit:{lv:4, sk:'单位换算', make(c) { const a = R(3, 28), b = R(2, 95) * 10; return {pic:'🥾', q:`在${c.zh}爬山，走了 ${a} 公里 ${b} 米。一共是多少米？`, en:`On a hike in ${c.en} we walked ${a} kilometers and ${b} meters. How many meters is that in total?`, num:a * 1000 + b, eq:`${a} × 1000 + ${b}`,
     t:['1 公里 = 1000 米。','1 kilometer = 1000 meters.'], w:[`${a} × 1000 = ${a * 1000}，再加 ${b}，是 ${a * 1000 + b} 米。`, `${a} × 1000 = ${a * 1000}, plus ${b} makes ${a * 1000 + b} meters.`], e:['先把公里变成米，再加上后面的米。','Turn the kilometers into meters, then add the extra meters.']}; }},
   trip:{lv:5, sk:'两步应用题', make(c) { const d = R(4, 9), a = R(36, 95), left = R(45, 380), all = a * d + left; return {pic:'🐪', q:`在${c.zh}旅行，全程 ${all} 公里。每天走 ${a} 公里，走了 ${d} 天，还剩多少公里？`, en:`A trip across ${c.en} is ${all} kilometers. We travel ${a} kilometers every day. How many are left after ${d} days?`, num:left, eq:`${all} − ${a} × ${d}`,
@@ -188,6 +192,13 @@ function progress() {
   if (p.v === 2 && p.start !== 18) Object.assign(p, {start: 18, vid: 'up', zh: 3, math: 3, probe: {zh: true, math: true}, run: {zh: 0, math: 0}, miss: {zh: 0, math: 0}});   // once: begin in the middle and check again
   return p.v === 2 ? {...fresh, ...p} : {...fresh, stamps: p.stamps || {}};
 }
+const lvsOf = sk => Object.values(MATH).filter(m => m.sk === sk && !m.kit).map(m => m.lv);
+function steps(p) {   // the hardest level each missed kind of math may have now; kinds with only one level are left out
+  if (!p.step) { p.step = {}; for (const r of p.again) { const m = r.key.startsWith('math:') && MATH[r.key.slice(5)]; if (m && !m.kit) stepDown(p, m.sk, m.lv); } }
+  return p.step;
+}
+function stepDown(p, sk, lv) { const below = lvsOf(sk).filter(x => x < lv); if (lvsOf(sk).length > 1) p.step[sk] = Math.min(p.step[sk] || 9, below.length ? Math.max(...below) : lv); }
+function stepUp(p, sk, lv) { if (!p.step[sk] || lv < p.step[sk]) return; const above = lvsOf(sk).filter(x => x > lv); if (above.length) p.step[sk] = Math.min(...above); else delete p.step[sk]; }
 const clamp = n => Math.min(Math.max(n, 1), TOP);
 function fill(c) {   // turn a bank item or a math maker into a question the page can ask
   for (const p of [c.t, c.w, c.e, c.p, ...(c.o || [])]) if (p && p[1]) EN[p[0]] = p[1];
@@ -209,11 +220,11 @@ function build(key, land) {
   return b && {...b, sub, key, p: b.c && PASSAGES[b.c]};
 }
 function nextQuestion(sub, land, avoid = []) {   // an old miss first, then something new at the current level
-  const p = progress(), fits = k => !avoid.includes(k) && (sub === 'math' || [undefined, land].includes((BANK.find(b => b.id === k.split(':')[1]) || {}).c));
-  const due = !p.probe[sub] && p.again.find(r => { const q = r.key.startsWith(sub + ':') && r.day !== today() && fits(r.key) && build(r.key, land); return q && q.lv <= p[sub] + 1; });   // it waits until it is within reach
+  const p = progress(), step = steps(p), fits = k => !avoid.includes(k) && (sub === 'math' || [undefined, land].includes((BANK.find(b => b.id === k.split(':')[1]) || {}).c));
+  const due = !p.probe[sub] && p.again.find(r => { const q = r.key.startsWith(sub + ':') && r.day !== today() && fits(r.key) && build(r.key, land); return q && q.lv <= p[sub] + 1 && !(sub === 'math' && q.lv > (step[q.sk] || 9)); });   // it waits until it is within reach
   if (due) return fill({...build(due.key, land), isReview: true});
-  const all = sub === 'math' ? Object.keys(MATH).filter(k => MATH[k].any || !!MATH[k].kit === (land === 'kit')).map(k => ({key: 'math:' + k, lv: MATH[k].lv, focus: MATH[k].focus})) : BANK.map(b => ({key: 'zh:' + b.id, lv: b.lv, c: b.c, focus: b.focus}));
-  const score = x => (x.lv > p[sub] ? 14 : 10) * Math.abs(x.lv - p[sub]) + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c === 'kit' ? 9 : x.c ? 4 : 0) - (x.focus && !p.seen[x.key] ? 8 : 0) + Math.random() * 4 + (run && !run.quest && !p.knows[sub + (sub === 'math' ? MATH[x.key.slice(5)].sk : BANK.find(b => 'zh:' + b.id === x.key).sk)] ? 9 : 0);   // videos prefer what was already shown
+  const all = sub === 'math' ? Object.keys(MATH).filter(k => MATH[k].any || !!MATH[k].kit === (land === 'kit')).filter(k => MATH[k].kit || MATH[k].lv <= (step[MATH[k].sk] || 9)).map(k => ({key: 'math:' + k, lv: MATH[k].lv, focus: MATH[k].focus, now: !MATH[k].kit && MATH[k].lv === step[MATH[k].sk]})) : BANK.map(b => ({key: 'zh:' + b.id, lv: b.lv, c: b.c, focus: b.focus}));
+  const score = x => (x.now ? 2 : x.lv > p[sub] ? 14 : 10) * Math.abs(x.lv - p[sub]) + (p.seen[x.key] || 0) * (sub === 'math' ? 3 : 12) + (p.last.includes(x.key) ? 8 : 0) - (x.c === 'kit' ? 9 : x.c ? 4 : 0) - (x.focus && !p.seen[x.key] ? 8 : 0) + Math.random() * 4 + (run && !run.quest && !p.knows[sub + (sub === 'math' ? MATH[x.key.slice(5)].sk : BANK.find(b => 'zh:' + b.id === x.key).sk)] ? 9 : 0);   // videos prefer what was already shown
   const pool = all.filter(x => fits(x.key));
   // while checking the level, ask exactly at that level
   const best = (pool.length ? pool : all.filter(x => sub === 'math' || !x.c)).map(x => [score(x), x.key]).sort((a, b) => a[0] - b[0])[0][1];
@@ -241,6 +252,7 @@ function settle(c, a) {   // called once, when a question is over: move the leve
   const words = c.sub === 'math' && (a.eq === '会' || !a.tries);   // the words were the trouble, or nothing was tried: that says nothing about the math
   p.seen[c.key] = (p.seen[c.key] || 0) + 1;
   p.last = [c.key, ...p.last.filter(k => k !== c.key)].slice(0, 6);
+  if (c.sub === 'math' && c.key && MATH[c.key.slice(5)] && !MATH[c.key.slice(5)].kit) { steps(p); if (clean) stepUp(p, c.sk, c.lv); else if (!words) stepDown(p, c.sk, c.lv); }
   const old = p.again.find(r => r.key === c.key);
   if (!clean) {
     delete p.knows[c.sub + c.sk];   // show how again next time

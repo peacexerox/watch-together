@@ -86,6 +86,10 @@ const BANK = [
   {id:'g58',lv:3,focus:1,sk:'读分数',pic:'🎩',q:"10 只小猫，3 只戴着帽子。戴帽子的小猫占多少？",en:"There are 10 cats and 3 wear hats. What fraction of the cats wear hats?",o:[["十分之三", "three tenths"], ["三分之十", "ten thirds"], ["十分之七", "seven tenths"]],t:["先说一共几只，再说戴帽子的几只。", "First say how many in all, then how many wear hats."],w:["一共 10 只，3 只戴帽子，就是十分之三。", "10 in all, 3 with hats: three tenths."],e:["一共有几只？这个数字先说。", "How many in all? Say that number first."]},
   {id:'g59',lv:3,focus:1,sk:'读分数',pic:'🍫',q:"一块巧克力分成一样大的 6 份，吃了 1 份。还剩多少？",en:"A chocolate bar is split into 6 equal parts and 1 is eaten. How much is left?",o:[["六分之五", "five sixths"], ["六分之一", "one sixth"], ["五分之六", "six fifths"]],t:["还剩几份？先说一共几份。", "How many parts are left? Say how many in all first."],w:["一共 6 份，还剩 5 份，就是六分之五。", "6 parts in all, 5 left: five sixths."],e:["6 份吃了 1 份，还有 5 份。", "6 parts, 1 eaten, so 5 are left."]},
   {id:'g60',lv:2,focus:1,sk:'好习惯',pic:'🥣',q:"小猫早上先喝热热的粥，再吃别的。为什么？",en:"In the morning the cat has hot porridge first, then other food. Why?",o:[["肚子会很舒服", "its tummy feels good"], ["粥是白色的", "porridge is white"], ["它不想睡觉", "it does not want to sleep"]],t:["早上的肚子是空的，还是饱的？", "Is your tummy empty or full in the morning?"],w:["早上肚子空空的，先吃热的，肚子舒服。", "Your tummy is empty in the morning. Hot food first makes it feel good."],e:["喝了热热的粥，肚子怎么样？", "How does your tummy feel after hot porridge?"]},
+  {id:'g61',lv:3,focus:1,sk:'关联词',pic:'☔',q:"外面下着大雨，他（　）没有带伞。哪个字最合适？",en:"It is raining hard outside, (   ) he has no umbrella. Which word fits best?",o:[["却", "yet"], ["就", "then"], ["才", "only then"]],t:["下大雨，应该带伞。可是他没有带。", "In heavy rain you should have an umbrella. But he does not."],w:["意思转弯了，就用“却”。它和“可是”差不多。", "When the meaning turns around, use “què”. It is close to “kěshì”."],e:["“却”就是“可是”的意思。", "“Què” means “but”."]},
+  {id:'g62',lv:3,focus:1,sk:'话里的意思',pic:'🍰',q:"蛋糕只剩一块了。弟弟看着蛋糕说：“好香啊！”弟弟真正的意思是什么？",en:"Only one piece of cake is left. Little brother looks at it and says, “It smells so good!” What does he really mean?",o:[["他想吃蛋糕", "he wants to eat the cake"], ["他想买花", "he wants to buy flowers"], ["他觉得很冷", "he feels cold"]],t:["他看着什么？他心里想做什么？", "What is he looking at? What does he want to do?"],w:["他没有直接说“我想吃”，可是他的话就是这个意思。", "He did not say “I want some” directly, but that is what he means."],e:["他一直看着蛋糕。", "He keeps looking at the cake."]},
+  {id:'g63',lv:3,focus:1,sk:'阅读',pic:'🥟',q:"小猫先洗菜，再包饺子，最后请朋友来吃。包饺子以前，小猫做了什么？",en:"The kitten washes the vegetables, then makes dumplings, and last invites friends to eat. What did it do before making dumplings?",o:[["洗菜", "washed the vegetables"], ["请朋友来吃", "invited friends to eat"], ["睡觉", "slept"]],t:["找到“包饺子”，再看它前面的事。", "Find “makes dumplings”, then look at what comes before it."],w:["“先洗菜，再包饺子”，所以洗菜在前面。", "“First wash, then make dumplings”, so washing comes before."],e:["“先”后面的事最早。", "What follows “xiān” happens first."]},
+  {id:'g64',lv:2,focus:1,sk:'关联词',pic:'🍋',q:"（　）柠檬很酸，所以小猫不想吃。哪个词对？",en:"(   ) the lemon is sour, so the kitten does not want it. Which word fits?",o:[["因为", "because"], ["虽然", "although"], ["只有", "only if"]],t:["后面有“所以”。它的好朋友是谁？", "“Suǒyǐ” comes later. Which word goes with it?"],w:["“因为”说原因，“所以”说后来怎么样。", "“Yīnwèi” gives the reason, and “suǒyǐ” tells what follows."],e:["为什么不想吃？先说原因。", "Why not? Say the reason first."]},
   {id:'jo1',lv:3,c:'jo',sk:'阅读',pic:'🛟',q:'为什么人在死海里不会沉下去？',en:'Why do people not sink in the Dead Sea?',o:[['因为水非常咸','because the water is very salty'],['因为水非常热','because the water is very hot'],['因为湖非常小','because the lake is very small']],t:['找一找短文里说水怎么样。','Find what the text says about the water.'],w:['水里的盐很多，人就容易浮起来。','With so much salt in the water, people float easily.'],e:['死海的水有什么特别？','What is special about the water of the Dead Sea?']},
   {id:'jo2',lv:5,c:'jo',sk:'阅读',pic:'📖',q:'这段短文主要说了什么？',en:'What is this text mainly about?',o:[['约旦有特别的自然和古老的城市','Jordan has special nature and an old city'],['怎么在石头上刻房子','how to carve houses in rock'],['为什么要多看书','why we should read more']],t:['短文说了沙漠、死海，还有古城。','It mentions the desert, the Dead Sea and the old city.'],w:['每一句都在介绍约旦，所以第一个最完整。','Every sentence introduces Jordan, so that choice covers it all.'],e:['每句话都在说哪个国家？说了它的什么？','Which country is every sentence about, and what about it?']},
   {id:'ja1',lv:3,c:'ja',sk:'阅读',pic:'🐟',q:'为什么日本人常常吃鱼？',en:'Why do people in Japan often eat fish?',o:[['因为四面都是海','because there is sea on every side'],['因为山上有雪','because there is snow on the mountain'],['因为春天有樱花','because there are blossoms in spring']],t:['看第一句的“所以”，原因在它前面。','Look at “so” in the first sentence. The reason comes before it.'],w:['日本是岛国，离海很近，鱼很多。','Japan is made of islands near the sea, with plenty of fish.'],e:['日本的旁边有什么？那里有很多鱼。','What is around Japan, with many fish in it?']},
@@ -189,7 +193,9 @@ const IDEAS = {
     ['n5','从 1 加到 10，先找朋友：1 和 10，2 和 9，3 和 8……五对都是 11，一共 55。','To add 1 up to 10, find partners: 1 and 10, 2 and 9, 3 and 8… five pairs of 11 make 55.'],
     ['n6','乘 4 就是翻一倍，再翻一倍。15 × 4：15，30，60！','Times 4 means double, then double again. 15 × 4: 15, 30, 60!'],
     ['n7','“分之”就像一条楼板。先说楼下的数字，再说楼上的。四分之三：4 住楼下，3 住楼上。','“Fēn zhī” is like the floor between two levels. Say the number downstairs first, then the one upstairs. In three quarters, 4 lives downstairs and 3 lives upstairs.'],
-    ['n8','52 减 8，不够减？先减 2，到 50。再减 6，就是 44！','52 minus 8 looks hard? First take away 2 to reach 50. Then take away 6, and you have 44!']
+    ['n8','52 减 8，不够减？先减 2，到 50。再减 6，就是 44！','52 minus 8 looks hard? First take away 2 to reach 50. Then take away 6, and you have 44!'],
+    ['n9','数字魔术！想一个两位数，比如 52。反过来是 25。大的减小的：52 − 25 = 27。这个答案，一定是几个 9！','Number magic! Think of a two-digit number, such as 52. Turn it around: 25. Take the small one from the big one: 52 − 25 = 27. The answer is always made of 9s!'],
+    ['n10','1 公里有多远？就是 1000 米。走路大约要十五分钟。','How far is 1 kilometer? It is 1000 meters, about a fifteen-minute walk.']
   ],
   字词:[
     ['w1','“休”是一个人靠着一棵树。他在休息！','“Xiū” is a person leaning on a tree. They are resting!'],
@@ -228,8 +234,9 @@ const IDEAS = {
     ['r11','猜一猜：什么东西，打破了才能吃？','Guess: what do you have to break before you can eat it?','鸡蛋！','An egg!'],
     ['r12','猜一猜：什么球最大，却没有人能拍？','Guess: which “ball” is the biggest, yet nobody can bounce it?','地球！','The Earth! In Chinese it is the “ground ball”.'],
     ['r13','猜一猜：什么东西，越洗越小？','Guess: what gets smaller the more you wash with it?','肥皂！','Soap!'],
-    ['r14','猜一猜：什么东西有很多牙，却从来不咬人？','Guess: what has many teeth but never bites?','梳子！','A comb!'],
-    ['r15','猜一猜：什么东西，你一说话，它就没有了？','Guess: what is gone as soon as you speak?','安静！','Silence!']
+    ['r15','猜一猜：什么东西，你一说话，它就没有了？','Guess: what is gone as soon as you speak?','安静！','Silence!'],
+    ['r16','猜一猜：什么东西，天越热，它爬得越高？','Guess: what climbs higher as the day gets hotter?','温度计！','A thermometer!'],
+    ['r17','猜一猜：什么东西，有时候圆圆的，有时候弯弯的，晚上挂在天上？','Guess: what is sometimes round and sometimes curved, and hangs in the sky at night?','月亮！','The moon!']
   ],
   笑话:[
     ['j1','为什么数学书不开心？','Why is the math book unhappy?','因为它有太多问题了！','Because it has too many problems!'],
@@ -237,7 +244,8 @@ const IDEAS = {
     ['j3','0 看见了 8，它会说什么？','0 meets 8. What does it say?','你的腰带真好看！','Nice belt!'],
     ['j4','什么鸭子用两只脚走路？','Which ducks walk on two feet?','所有的鸭子！','All of them!'],
     ['j5','两根香蕉一起走路。前面的太热，脱了外套。后来怎么样了？','Two bananas go for a walk. The one in front is hot and takes off its coat. What happens next?','后面的香蕉滑倒了！','The one behind slips on it!'],
-    ['j6','冰块为什么总是很冷静？','Why is an ice cube always calm? (In Chinese, “calm” is written “cold” and “quiet”.)','因为它又冷又安静！','Because it is both cold and quiet!']
+    ['j6','冰块为什么总是很冷静？','Why is an ice cube always calm? (In Chinese, “calm” is written “cold” and “quiet”.)','因为它又冷又安静！','Because it is both cold and quiet!'],
+    ['j7','小猫为什么喜欢坐在电脑旁边？','Why does the kitten like to sit by the computer? (In Chinese, a computer mouse is a “mouse” too.)','因为它要看着鼠标！','Because it has to watch the mouse!']
   ],
   习惯:[
     ['b5','早上三步走：穿衣服，吃早饭，看视频。你能说一遍吗？','Three morning steps: get dressed, have breakfast, watch videos. Can you say it once?'],
